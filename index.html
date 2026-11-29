@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="BODA Photography - تصوير احترافي يحوّل اللحظات إلى ذكريات خالدة.">
 <title>BODA Photography | Art of Photography</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --gold:#c6a15b;
@@ -18,6 +20,7 @@
   --panel:#141414;
   --muted:#a5a5a5;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -27,8 +30,10 @@ body{
   line-height:1.8;
 }
 a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
 .container{width:min(1120px,90%);margin:auto}
 .gold{color:var(--gold)}
+
 header{
   position:sticky;top:0;z-index:10;
   background:rgba(9,9,9,.94);
@@ -49,6 +54,7 @@ header{
 nav{display:flex;gap:24px;align-items:center}
 nav a{font-size:13px;color:#ddd;transition:.3s}
 nav a:hover{color:var(--gold)}
+
 .nav-btn,.button{
   display:inline-block;background:var(--gold);
   color:#111;padding:10px 23px;
@@ -59,6 +65,7 @@ nav a:hover{color:var(--gold)}
   background:transparent;color:var(--gold);
 }
 .menu{display:none;background:none;border:0;color:white;font-size:25px}
+
 .hero{
   min-height:590px;display:flex;align-items:center;
   position:relative;overflow:hidden;
@@ -81,6 +88,7 @@ nav a:hover{color:var(--gold)}
 .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
 .button.outline{background:transparent;color:white;border-color:#aaa}
 .button.outline:hover{border-color:var(--gold);color:var(--gold)}
+
 .section{padding:90px 0}
 .section-heading{text-align:center;margin-bottom:45px}
 .section-heading small{
@@ -90,6 +98,7 @@ nav a:hover{color:var(--gold)}
 }
 .section-heading h2{font-size:32px;margin:8px 0}
 .section-heading p{color:var(--muted);font-size:14px}
+
 .gallery{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:14px;
@@ -97,6 +106,8 @@ nav a:hover{color:var(--gold)}
 .photo{
   position:relative;overflow:hidden;
   height:300px;background:#222;
+  border:0;padding:0;width:100%;
+  text-align:right;color:white;
 }
 .photo img{
   width:100%;height:100%;object-fit:cover;
@@ -109,9 +120,8 @@ nav a:hover{color:var(--gold)}
   background:linear-gradient(transparent,rgba(0,0,0,.85));
   color:white;font-size:14px;
 }
-.services{
-  background:var(--panel);
-}
+
+.services{background:var(--panel)}
 .service-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
@@ -123,6 +133,7 @@ nav a:hover{color:var(--gold)}
 .service-icon{font-size:29px;color:var(--gold)}
 .service h3{font-size:19px;margin:12px 0 7px}
 .service p{color:var(--muted);font-size:13px}
+
 .about-grid{
   display:grid;grid-template-columns:1fr 1fr;
   gap:50px;align-items:center;
@@ -131,6 +142,7 @@ nav a:hover{color:var(--gold)}
 .about-image img{width:100%;height:100%;object-fit:cover}
 .about-text h2{font-size:32px;margin:12px 0}
 .about-text p{color:#bbb;margin:15px 0;font-size:15px}
+
 .quote{
   padding:65px 20px;text-align:center;
   background:linear-gradient(120deg,#19150f,#090909);
@@ -139,6 +151,7 @@ nav a:hover{color:var(--gold)}
 }
 .quote h2{font-size:clamp(22px,4vw,36px);margin-bottom:12px}
 .quote p{color:var(--gold-light);font-family:'Playfair Display',serif}
+
 .contact{text-align:center}
 .contact p{color:var(--muted);margin:10px auto 25px;max-width:500px}
 footer{
@@ -148,6 +161,107 @@ footer{
 }
 footer .brand{display:inline-block;margin-bottom:10px}
 .social{color:var(--gold);margin:12px}
+
+/* معرض الصور الداخلي */
+.gallery-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#090909;
+  overflow-y:auto;
+  padding:20px 0 45px;
+}
+.gallery-modal.active{display:block}
+
+.modal-header{
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:rgba(9,9,9,.97);
+  border-bottom:1px solid #292929;
+  padding:12px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.modal-header button{
+  background:none;
+  border:1px solid #555;
+  color:white;
+  padding:8px 15px;
+  border-radius:3px;
+}
+.modal-header button:hover{
+  color:var(--gold);
+  border-color:var(--gold);
+}
+.modal-title{
+  text-align:center;
+  padding:35px 15px;
+}
+.modal-title h2{
+  font-size:30px;
+  color:var(--gold);
+}
+.modal-title p{
+  color:var(--muted);
+  font-size:13px;
+}
+.gallery-photos{
+  width:min(1100px,92%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.gallery-photos button{
+  background:#151515;
+  border:0;
+  height:260px;
+  overflow:hidden;
+}
+.gallery-photos img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.4s;
+}
+.gallery-photos button:hover img{
+  transform:scale(1.06);
+}
+
+/* تكبير الصور */
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(0,0,0,.96);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.lightbox.active{display:flex}
+.lightbox img{
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+}
+.lightbox-close{
+  position:absolute;
+  top:15px;
+  left:20px;
+  background:none;
+  border:1px solid #777;
+  color:white;
+  font-size:25px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
 @media(max-width:760px){
   .nav{min-height:68px}
   nav{
@@ -166,6 +280,8 @@ footer .brand{display:inline-block;margin-bottom:10px}
   .about-grid{grid-template-columns:1fr;gap:25px}
   .about-image{height:280px}
   .section{padding:65px 0}
+  .gallery-photos{grid-template-columns:repeat(2,1fr)}
+  .gallery-photos button{height:200px}
 }
 @media(max-width:390px){
   .gallery{grid-template-columns:1fr}
@@ -173,6 +289,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -191,6 +308,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <div class="container">
     <div class="hero-content">
@@ -212,31 +330,39 @@ footer .brand{display:inline-block;margin-bottom:10px}
       <h2>معرض <span class="gold">أعمالنا</span></h2>
       <p>كل صورة تحكي قصة مختلفة</p>
     </div>
+
     <div class="gallery">
-      <div class="photo">
+
+      <button class="photo" onclick="openGallery('camera')">
         <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="كاميرا تصوير">
         <span>عالم التصوير</span>
-      </div>
-      <div class="photo">
+      </button>
+
+      <button class="photo" onclick="openGallery('nature')">
         <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="منظر طبيعي">
         <span>الطبيعة والمناظر</span>
-      </div>
-      <div class="photo">
+      </button>
+
+      <button class="photo" onclick="openGallery('portrait')">
         <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="بورتريه">
         <span>البورتريه</span>
-      </div>
-      <div class="photo">
+      </button>
+
+      <button class="photo" onclick="openGallery('street')">
         <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="رحلات">
         <span>الشارع والسفر</span>
-      </div>
-      <div class="photo">
+      </button>
+
+      <button class="photo" onclick="openGallery('events')">
         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="مناسبة">
         <span>المناسبات</span>
-      </div>
-      <div class="photo">
+      </button>
+
+      <button class="photo" onclick="openGallery('creative')">
         <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=700&q=80" alt="تصوير إبداعي">
         <span>لحظات إبداعية</span>
-      </div>
+      </button>
+
     </div>
   </div>
 </section>
@@ -262,7 +388,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
       <article class="service">
         <div class="service-icon">◎</div>
         <h3>تعديل الصور</h3>
-        <p>معالجة ألوان واحترافية وإخراج بصري يليق بصورتك.</p>
+        <p>معالجة ألوان احترافية وإخراج بصري يليق بصورتك.</p>
       </article>
     </div>
   </div>
@@ -301,6 +427,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
     <p class="social" dir="ltr">@bodaya.23</p>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -308,6 +435,188 @@ footer .brand{display:inline-block;margin-bottom:10px}
   <p>© 2026 BODA Photography. All Rights Reserved.</p>
   <p>Made with passion for photography.</p>
 </footer>
+
+<!-- نافذة المعرض الداخلي -->
+<div class="gallery-modal" id="galleryModal">
+
+  <div class="modal-header">
+    <button onclick="closeGallery()">← رجوع</button>
+    <span class="brand">BODA<span>.</span></span>
+    <button onclick="closeGallery()">✕ إغلاق</button>
+  </div>
+
+  <div class="modal-title">
+    <small class="gold">BODA PHOTOGRAPHY</small>
+    <h2 id="galleryTitle"></h2>
+    <p>مجموعة من أعمالنا الفوتوغرافية</p>
+  </div>
+
+  <div class="gallery-photos" id="galleryPhotos"></div>
+
+</div>
+
+<!-- نافذة تكبير الصورة -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="إغلاق">×</button>
+  <img id="lightboxImage" src="" alt="صورة مكبرة" onclick="event.stopPropagation()">
+</div>
+
+<script>
+
+// صور تجريبية مؤقتة لكل قسم
+const galleries = {
+
+  camera: {
+    title: "عالم التصوير",
+    images: [
+      "photo-1516035069371-29a1b244cc32",
+      "photo-1519183071298-a2962be90b8e",
+      "photo-1502982720700-bfff97f2ecac",
+      "photo-1516728778615-2d590ea1855e"
+    ]
+  },
+
+  nature: {
+    title: "الطبيعة والمناظر",
+    images: [
+      "photo-1470252649378-9c29740c9fa8",
+      "photo-1470770841072-f978cf4d019e",
+      "photo-1500530855697-b586d89ba3ee",
+      "photo-1441974231531-c6227db76b6e"
+    ]
+  },
+
+  portrait: {
+    title: "البورتريه",
+    images: [
+      "photo-1517841905240-472988babdf9",
+      "photo-1500648767791-00dcc994a43e",
+      "photo-1506794778202-cad84cf45f1d",
+      "photo-1534528741775-53994a69daeb"
+    ]
+  },
+
+  street: {
+    title: "الشارع والسفر",
+    images: [
+      "photo-1500530855697-b586d89ba3ee",
+      "photo-1470770841072-f978cf4d019e",
+      "photo-1519608487953-e999c86e7455",
+      "photo-1464822759023-fed622ff2c3b"
+    ]
+  },
+
+  events: {
+    title: "المناسبات",
+    images: [
+      "photo-1519741497674-611481863552",
+      "photo-1537633552985-df8429e8048b",
+      "photo-1511285560929-80b456fea0bc",
+      "photo-1519225421980-715cb0215aed"
+    ]
+  },
+
+  creative: {
+    title: "لحظات إبداعية",
+    images: [
+      "photo-1490730141103-6cac27aaab94",
+      "photo-1470252649378-9c29740c9fa8",
+      "photo-1500534623283-312aade485b7",
+      "photo-1470770841072-f978cf4d019e"
+    ]
+  }
+
+};
+
+// فتح القسم المختار
+function openGallery(category) {
+
+  const gallery = galleries[category];
+
+  if (!gallery) return;
+
+  document.getElementById("galleryTitle").textContent = gallery.title;
+
+  const container = document.getElementById("galleryPhotos");
+
+  container.innerHTML = "";
+
+  gallery.images.forEach((photo) => {
+
+    const imageUrl =
+      "https://images.unsplash.com/" +
+      photo +
+      "?auto=format&fit=crop&w=1000&q=85";
+
+    const button = document.createElement("button");
+
+    const img = document.createElement("img");
+
+    img.src = imageUrl;
+    img.alt = gallery.title;
+    img.loading = "lazy";
+
+    button.appendChild(img);
+
+    button.addEventListener("click", function() {
+      openLightbox(imageUrl);
+    });
+
+    container.appendChild(button);
+
+  });
+
+  document.getElementById("galleryModal").classList.add("active");
+
+  document.body.style.overflow = "hidden";
+
+  window.scrollTo(0,0);
+
+}
+
+// إغلاق المعرض والرجوع
+function closeGallery() {
+
+  document.getElementById("galleryModal").classList.remove("active");
+
+  document.body.style.overflow = "";
+
+}
+
+// تكبير الصورة
+function openLightbox(imageUrl) {
+
+  document.getElementById("lightboxImage").src = imageUrl;
+
+  document.getElementById("lightbox").classList.add("active");
+
+}
+
+// إغلاق الصورة المكبرة
+function closeLightbox() {
+
+  document.getElementById("lightbox").classList.remove("active");
+
+  document.getElementById("lightboxImage").src = "";
+
+}
+
+// إغلاق النوافذ بزر الرجوع
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+
+    if (document.getElementById("lightbox").classList.contains("active")) {
+      closeLightbox();
+    } else if (document.getElementById("galleryModal").classList.contains("active")) {
+      closeGallery();
+    }
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
