@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="BODA Photography - تصوير احترافي يحوّل اللحظات إلى ذكريات خالدة.">
+<title>BODA Photography | Art of Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#c6a15b;
+  --gold-light:#e5c98e;
+  --black:#090909;
+  --panel:#141414;
+  --muted:#a5a5a5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:#fff;
+  font-family:'Cairo',sans-serif;
+  line-height:1.8;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+.gold{color:var(--gold)}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(9,9,9,.94);
+  border-bottom:1px solid #292929;
+  backdrop-filter:blur(12px);
+}
+.nav{
+  min-height:76px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  direction:ltr;text-align:left;
+  font-family:'Playfair Display',serif;
+  font-size:27px;font-weight:700;letter-spacing:4px;
+}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:24px;align-items:center}
+nav a{font-size:13px;color:#ddd;transition:.3s}
+nav a:hover{color:var(--gold)}
+.nav-btn,.button{
+  display:inline-block;background:var(--gold);
+  color:#111;padding:10px 23px;
+  border-radius:3px;font-weight:700;
+  transition:.3s;border:1px solid var(--gold);
+}
+.nav-btn:hover,.button:hover{
+  background:transparent;color:var(--gold);
+}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+  min-height:590px;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.88)),
+  url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:650px;padding:100px 0}
+.eyebrow{
+  color:var(--gold-light);letter-spacing:4px;
+  font-family:'Playfair Display',serif;font-size:13px;
+  direction:ltr;text-align:right;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,72px);
+  line-height:1.35;margin:18px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;max-width:520px;font-size:16px;margin-bottom:30px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.button.outline{background:transparent;color:white;border-color:#aaa}
+.button.outline:hover{border-color:var(--gold);color:var(--gold)}
+.section{padding:90px 0}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small{
+  color:var(--gold);letter-spacing:3px;
+  font-family:'Playfair Display',serif;
+  direction:ltr;display:block;
+}
+.section-heading h2{font-size:32px;margin:8px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.photo{
+  position:relative;overflow:hidden;
+  height:300px;background:#222;
+}
+.photo img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s;display:block;
+}
+.photo:hover img{transform:scale(1.08)}
+.photo span{
+  position:absolute;bottom:0;right:0;left:0;
+  padding:30px 15px 14px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  color:white;font-size:14px;
+}
+.services{
+  background:var(--panel);
+}
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.service{
+  border:1px solid #303030;padding:30px 23px;
+  transition:.3s;background:#101010;
+}
+.service:hover{border-color:var(--gold);transform:translateY(-5px)}
+.service-icon{font-size:29px;color:var(--gold)}
+.service h3{font-size:19px;margin:12px 0 7px}
+.service p{color:var(--muted);font-size:13px}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:50px;align-items:center;
+}
+.about-image{height:400px;overflow:hidden}
+.about-image img{width:100%;height:100%;object-fit:cover}
+.about-text h2{font-size:32px;margin:12px 0}
+.about-text p{color:#bbb;margin:15px 0;font-size:15px}
+.quote{
+  padding:65px 20px;text-align:center;
+  background:linear-gradient(120deg,#19150f,#090909);
+  border-top:1px solid #302719;
+  border-bottom:1px solid #302719;
+}
+.quote h2{font-size:clamp(22px,4vw,36px);margin-bottom:12px}
+.quote p{color:var(--gold-light);font-family:'Playfair Display',serif}
+.contact{text-align:center}
+.contact p{color:var(--muted);margin:10px auto 25px;max-width:500px}
+footer{
+  border-top:1px solid #292929;
+  padding:30px 0;text-align:center;
+  color:#888;font-size:12px;
+}
+footer .brand{display:inline-block;margin-bottom:10px}
+.social{color:var(--gold);margin:12px}
+@media(max-width:760px){
+  .nav{min-height:68px}
+  nav{
+    display:none;position:absolute;top:68px;right:0;left:0;
+    background:#111;padding:20px;
+    flex-direction:column;border-bottom:1px solid #333;
+  }
+  nav.open{display:flex}
+  .menu{display:block}
+  .nav-btn{display:none}
+  .hero{min-height:520px}
+  .hero-content{padding:80px 0}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:9px}
+  .photo{height:210px}
+  .service-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:25px}
+  .about-image{height:280px}
+  .section{padding:65px 0}
+}
+@media(max-width:390px){
+  .gallery{grid-template-columns:1fr}
+  .photo{height:270px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand">BODA<span>.</span></a>
+    <nav id="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#portfolio">معرض الأعمال</a>
+      <a href="#services">الخدمات</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a class="nav-btn" href="#contact">احجز جلسة</a>
+    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="فتح القائمة">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">THE ART OF PHOTOGRAPHY</div>
+      <h1>كل لحظة لها<br><span>حكاية تستحق أن تُروى</span></h1>
+      <p>نلتقط التفاصيل، نوثّق المشاعر، ونحوّل اللحظات العابرة إلى صور تبقى معك للأبد.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="button">اكتشف أعمالنا</a>
+        <a href="#contact" class="button outline">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-heading">
+      <small>OUR PORTFOLIO</small>
+      <h2>معرض <span class="gold">أعمالنا</span></h2>
+      <p>كل صورة تحكي قصة مختلفة</p>
+    </div>
+    <div class="gallery">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="كاميرا تصوير">
+        <span>عالم التصوير</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="منظر طبيعي">
+        <span>الطبيعة والمناظر</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="بورتريه">
+        <span>البورتريه</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="رحلات">
+        <span>الشارع والسفر</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="مناسبة">
+        <span>المناسبات</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=700&q=80" alt="تصوير إبداعي">
+        <span>لحظات إبداعية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHAT WE DO</small>
+      <h2>خدمات <span class="gold">التصوير</span></h2>
+      <p>رؤية فنية واهتمام بكل تفصيلة</p>
+    </div>
+    <div class="service-grid">
+      <article class="service">
+        <div class="service-icon">◈</div>
+        <h3>تصوير البورتريه</h3>
+        <p>صور شخصية تبرز التفاصيل والشخصية بأسلوب فني مميز.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon">✧</div>
+        <h3>تصوير المناسبات</h3>
+        <p>توثيق اللحظات الجميلة والذكريات التي تستحق البقاء.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon">◎</div>
+        <h3>تعديل الصور</h3>
+        <p>معالجة ألوان واحترافية وإخراج بصري يليق بصورتك.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=85" alt="مصوّر فوتوغرافي">
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">ABOUT BODA</div>
+      <h2>وراء كل صورة<br><span class="gold">رؤية مختلفة</span></h2>
+      <p>BODA Photography مساحة للإبداع البصري، نهتم فيها بالتفاصيل والضوء واللحظة، لنقدم صورًا تحمل إحساسًا وهوية.</p>
+      <p>هدفنا أن تكون كل صورة أكثر من مجرد لقطة، وأن تظل ذكراها حاضرة مع مرور الوقت.</p>
+      <a href="#contact" class="button">ابدأ حكايتك معنا</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container">
+    <h2>Photography is the art of making moments <span class="gold">timeless.</span></h2>
+    <p>Let’s create something timeless.</p>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <small>GET IN TOUCH</small>
+      <h2>خلينا نبدأ <span class="gold">حكايتك</span></h2>
+    </div>
+    <p>عندك فكرة لجلسة تصوير أو محتاج خدمة تعديل صور؟ يسعدنا تواصلك معنا.</p>
+    <a class="button" href="https://www.instagram.com/bodaya.23/" target="_blank" rel="noopener">تواصل عبر Instagram ↗</a>
+    <p class="social" dir="ltr">@bodaya.23</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#home" class="brand">BODA<span>.</span></a>
+  <p>© 2026 BODA Photography. All Rights Reserved.</p>
+  <p>Made with passion for photography.</p>
+</footer>
+
+</body>
+</html>
