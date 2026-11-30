@@ -344,7 +344,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
       </button>
 
       <button class="photo" onclick="openGallery('portrait')">
-        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="بورتريه">
+        <img src="https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_000000000c687246b6f06eb0280e9a6b.png" alt="بورتريه">
         <span>البورتريه</span>
       </button>
 
@@ -463,7 +463,7 @@ footer .brand{display:inline-block;margin-bottom:10px}
 
 <script>
 
-// صور تجريبية مؤقتة لكل قسم
+// صور المعارض
 const galleries = {
 
   camera: {
@@ -489,10 +489,10 @@ const galleries = {
   portrait: {
     title: "البورتريه",
     images: [
-      "photo-1517841905240-472988babdf9",
-      "photo-1500648767791-00dcc994a43e",
-      "photo-1506794778202-cad84cf45f1d",
-      "photo-1534528741775-53994a69daeb"
+      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_000000000c687246b6f06eb0280e9a6b.png",
+      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000ae607246bd186868fe25280f.png",
+      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000b064720abffe9eaa2eb1ecd3.png",
+      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000bbf47246a8cb96b38ca00647.png"
     ]
   },
 
@@ -543,10 +543,9 @@ function openGallery(category) {
 
   gallery.images.forEach((photo) => {
 
-    const imageUrl =
-      "https://images.unsplash.com/" +
-      photo +
-      "?auto=format&fit=crop&w=1000&q=85";
+    const imageUrl = photo.startsWith("http")
+      ? photo
+      : "https://images.unsplash.com/" + photo + "?auto=format&fit=crop&w=1000&q=85";
 
     const button = document.createElement("button");
 
