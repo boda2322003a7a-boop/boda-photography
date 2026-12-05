@@ -193,6 +193,19 @@ tr td:first-child{font-weight:800;white-space:nowrap}
 .quiz-opts button.wrong{border-color:var(--danger);background:rgba(224,101,90,.14);color:#ffb4a8}
 .quiz-fb{margin-top:10px;font-weight:700;display:none}
 .quiz-score{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal)}
+.quiz-tabs{display:flex;gap:10px;margin-bottom:18px}
+.quiz-tabs a{flex:1;text-align:center;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:12px;padding:12px 10px;font-weight:800;color:var(--ink);text-decoration:none}
+.quiz-tabs a.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(227,172,28,.25)}
+.quiz-result{margin-top:18px;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.quiz-level{font-family:"Cairo";font-weight:900;font-size:26px;margin-bottom:4px}
+.lvl-pro{color:#ffd94d}.lvl-mid{color:#8fd3ff}.lvl-beg{color:#a9e5ae}
+.quiz-bigscore{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal);margin-bottom:8px}
+.quiz-result h4{margin:14px 0 8px;font-size:18px}
+.quiz-focus{list-style:none;padding:0;display:grid;gap:10px}
+.quiz-focus li{background:rgba(227,172,28,.08);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.8}
+.quiz-lesson{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#3a2a08,#241a04);border:1.5px solid var(--gold);color:var(--gold);border-radius:10px;padding:6px 12px;font-weight:800;text-decoration:none}
+.quiz-retry{margin-top:16px;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid var(--gold);color:var(--gold);border-radius:12px;padding:12px 18px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.quiz-perfect{color:#a9e5ae;font-weight:800}
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:10px 0}
@@ -323,6 +336,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <a href="#editing">التعديل</a>
     <a href="#plan">خطة التدريب</a>
     <a href="#quiz">اختبر نفسك</a>
+    <a href="#quiz2">🎯 اختبار متقدم</a>
     <a href="#gallery" class="gold-link">🖼️ المعرض</a>
     <a href="#service">تعديل صورك</a>
   </nav>
@@ -943,15 +957,28 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   </div>
 </section>
 
-<!-- اختبار -->
+<!-- اختبار 1 — الأساسيات -->
 <section id="quiz" data-search="اختبار اسئلة امتحان">
   <div class="sec-head">
     <span class="num">اختبر نفسك</span>
-    <h2>اختبار سريع — ٧ أسئلة</h2>
-    <p>اختار إجابة كل سؤال وهتعرف نتيجتك فوراً.</p>
+    <h2>اختبار ١ — الأساسيات · ٧ أسئلة</h2>
+    <p>اختار إجابة كل سؤال وهتعرف نتيجتك ومستواك فوراً.</p>
   </div>
+  <div class="quiz-tabs"><a href="#quiz" class="active">📝 اختبار الأساسيات</a><a href="#quiz2">🎯 اختبار متقدم</a></div>
   <div id="quizBox"></div>
-  <p class="quiz-score" id="quizScore"></p>
+  <div id="quizResult1"></div>
+</section>
+
+<!-- اختبار 2 — متقدم -->
+<section id="quiz2" data-search="اختبار متقدم اسئلة امتحان مستوى">
+  <div class="sec-head">
+    <span class="num">اختبر نفسك</span>
+    <h2>اختبار ٢ — متقدم · ٧ أسئلة</h2>
+    <p>٧ أسئلة أصعب: إضاءة، تكوين، نجوم، شارع، حركة، تعديل، وإعدادات. خلّصه وهتعرف مستواك وإيه اللي تركّز عليه.</p>
+  </div>
+  <div class="quiz-tabs"><a href="#quiz">📝 اختبار الأساسيات</a><a href="#quiz2" class="active">🎯 اختبار متقدم</a></div>
+  <div id="quiz2Box"></div>
+  <div id="quizResult2"></div>
 </section>
 
 <!-- أسئلة شائعة -->
@@ -1826,40 +1853,78 @@ thirdsBtn.addEventListener('click', function(){
 var baBox = document.getElementById('baBox'), baRange = document.getElementById('baRange');
 baRange.addEventListener('input', function(){ baBox.style.setProperty('--pos', baRange.value + '%'); });
 
-// ===== Quiz =====
-var quizData = [
-  { q:'عايز تصوّر طائر بيطير وصورك بتطلع مهزوزة. أول حاجة تعملها؟', opts:['أرفع سرعة الغالق لـ 1/1600 أو أسرع','أقلّل الآيزو لـ 100','أقفل الفتحة لـ f/16'], a:0, why:'الاهتزاز مع الحركة علاجه سرعة غالق أعلى — هي اللي بتجمّد الحركة.' },
-  { q:'أنهي فتحة تدّي عزل خلفية (بوكيه) أقوى للبورتريه؟', opts:['f/11','f/5.6','f/1.8'], a:2, why:'الرقم الأصغر = فتحة أوسع = عمق ميدان أضيق وعزل أقوى.' },
-  { q:'أحسن وقت لتصوير الطبيعة والبورتريه برّه؟', opts:['الساعة الذهبية بعد الشروق وقبل الغروب','الظهر والشمس في نص السما','أي وقت — النور مش بيفرق'], a:0, why:'نور الساعة الذهبية دافي وناعم وظلاله طويلة وجميلة.' },
-  { q:'بتصوّر فرح في قاعة نورها ضعيف والناس بتتحرك. إعداد البداية الأنسب؟', opts:['ISO 100 وغالق 1/30','فتحة واسعة + غالق 1/125 + ISO 1600–3200','زوم رقمي لأقصى حد'], a:1, why:'في القاعة: أوسع فتحة، غالق لا يقل عن 1/125 لتجميد الحركة، وارفع الآيزو على قد النور.' },
-  { q:'صورتك بالموبايل طالعة ضبابية وناعمة. أول حاجة تتحقق منها؟', opts:['أشتري موبايل جديد','أنضّف العدسة وأثبّت إيدي','أزوّد فلتر في التعديل'], a:1, why:'بصمة على العدسة واهتزاز الإيد هما أشهر سببين للضبابية — وحلهم مجاني وفوري.' },
-  { q:'عايز تصوّر شلال وميّته تبان حريرية ناعمة. تعمل إيه؟', opts:['غالق سريع 1/2000','غالق بطيء على ترايبود مع مؤقّت','أرفع الآيزو لأقصى حد'], a:1, why:'التعريض الطويل بيخلي المية تتحرك أثناء التصوير فتبان حريرية — وبس بشرط التثبيت الكامل.' },
-  { q:'أنهي عدسة/زوم أنسب لتصوير الطيور من بعيد؟', opts:['الواسعة 0.6x','الأساسية 1x','التيليفوتو — أطول زوم متاح'], a:2, why:'البعد البؤري الطويل (تيليفوتو) بيقرّب البعيد وبيعزل الخلفية — هو اختيار مصوّري الطيور والرياضة.' }
-];
-var quizBox = document.getElementById('quizBox'), quizScore = document.getElementById('quizScore');
-var answered = 0, correctCount = 0;
-quizData.forEach(function(item, qi){
-  var div = document.createElement('div'); div.className = 'quiz-q';
-  var h = document.createElement('h3'); h.textContent = (qi+1) + '- ' + item.q; div.appendChild(h);
-  var opts = document.createElement('div'); opts.className = 'quiz-opts';
-  var fb = document.createElement('div'); fb.className = 'quiz-fb';
-  item.opts.forEach(function(opt, oi){
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
-    b.addEventListener('click', function(){
-      if (div.dataset.done) return; div.dataset.done = '1'; answered++;
-      var btns = opts.querySelectorAll('button');
-      btns[item.a].classList.add('correct');
-      if (oi === item.a) { correctCount++; fb.textContent = '✅ صح! ' + item.why; }
-      else { b.classList.add('wrong'); fb.textContent = '❌ مش دي. ' + item.why; }
-      fb.style.display = 'block';
-      if (answered === quizData.length) {
-        quizScore.textContent = 'نتيجتك: ' + correctCount + ' من ' + quizData.length + (correctCount === quizData.length ? ' — ممتاز، إنت جاهز تنزل تصوّر! 📸' : correctCount >= 3 ? ' — كويس جداً، راجع الدرس الأول وكمّل.' : ' — ارجع لدرس الأساسيات وجرّب المحاكي، وهتظبط معاك.');
-      }
+// ===== Quizzes: 1 = basics, 2 = advanced =====
+function quizLevel(n){
+  if (n >= 6) return {name:'🏆 محترف', cls:'lvl-pro', msg:'مستوى ممتاز! إنت فاهم كويس، كمّل تدريب عملي وجرّب أنواع جديدة.'};
+  if (n >= 4) return {name:'⭐ متوسط', cls:'lvl-mid', msg:'مستوى كويس جداً! فاضل خطوات بسيطة وتوصل للاحتراف.'};
+  return {name:'🌱 مبتدئ', cls:'lvl-beg', msg:'بداية كويسة! راجع الدروس اللي تحت وجرّب المحاكيات، وهتظبط معاك بسرعة.'};
+}
+function buildQuiz(data, boxId, resultId){
+  var box = document.getElementById(boxId), result = document.getElementById(resultId);
+  var answered = 0, correctCount = 0, wrongTopics = [];
+  box.innerHTML = ''; result.innerHTML = '';
+  data.forEach(function(item, qi){
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    var h = document.createElement('h3'); h.textContent = (qi+1) + '- ' + item.q; div.appendChild(h);
+    var opts = document.createElement('div'); opts.className = 'quiz-opts';
+    var fb = document.createElement('div'); fb.className = 'quiz-fb';
+    item.opts.forEach(function(opt, oi){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+      b.addEventListener('click', function(){
+        if (div.dataset.done) return; div.dataset.done = '1'; answered++;
+        var btns = opts.querySelectorAll('button');
+        btns[item.a].classList.add('correct');
+        if (oi === item.a) { correctCount++; fb.textContent = '✅ صح! ' + item.why; }
+        else { b.classList.add('wrong'); fb.textContent = '❌ مش دي. ' + item.why; wrongTopics.push(item.topic); }
+        fb.style.display = 'block';
+        if (answered === data.length) showQuizResult();
+      });
+      opts.appendChild(b);
     });
-    opts.appendChild(b);
+    div.appendChild(opts); div.appendChild(fb); box.appendChild(div);
   });
-  div.appendChild(opts); div.appendChild(fb); quizBox.appendChild(div);
-});
+  function showQuizResult(){
+    var lvl = quizLevel(correctCount);
+    var html = '<div class="quiz-result"><div class="quiz-level ' + lvl.cls + '">' + lvl.name + '</div>'
+      + '<div class="quiz-bigscore">نتيجتك: ' + correctCount + ' من ' + data.length + '</div>'
+      + '<p>' + lvl.msg + '</p>';
+    if (wrongTopics.length) {
+      html += '<h4>🎯 ركّز على:</h4><ul class="quiz-focus">';
+      var seen = {};
+      wrongTopics.forEach(function(t){
+        if (seen[t.name]) return; seen[t.name] = 1;
+        html += '<li><b>' + t.name + '</b> — ' + t.tip + '<br><a class="quiz-lesson" href="' + t.link + '">' + t.linkLabel + ' ←</a></li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p class="quiz-perfect">🎉 علامة كاملة! ولا غلطة — إنت جاهز تنزل تصوّر! 📸</p>';
+    }
+    html += '<button type="button" class="quiz-retry">🔄 إعادة الاختبار</button></div>';
+    result.innerHTML = html;
+    result.querySelector('.quiz-retry').addEventListener('click', function(){ buildQuiz(data, boxId, resultId); });
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+var quizData = [
+  { q:'عايز تصوّر طائر بيطير وصورك بتطلع مهزوزة. أول حاجة تعملها؟', opts:['أرفع سرعة الغالق لـ 1/1600 أو أسرع','أقلّل الآيزو لـ 100','أقفل الفتحة لـ f/16'], a:0, why:'الاهتزاز مع الحركة علاجه سرعة غالق أعلى — هي اللي بتجمّد الحركة.', topic:{name:'سرعة الغالق وتجميد الحركة', tip:'جرّب محاكي الحركة وارفع سرعة الغالق مع الأجسام السريعة.', link:'#lab-motion', linkLabel:'محاكي الحركة'} },
+  { q:'أنهي فتحة تدّي عزل خلفية (بوكيه) أقوى للبورتريه؟', opts:['f/11','f/5.6','f/1.8'], a:2, why:'الرقم الأصغر = فتحة أوسع = عمق ميدان أضيق وعزل أقوى.', topic:{name:'الفتحة والعزل (البوكيه)', tip:'افتح الفتحة (رقم f صغير) لما تعوز خلفية معزولة في البورتريه.', link:'#basics', linkLabel:'درس الأساسيات'} },
+  { q:'أحسن وقت لتصوير الطبيعة والبورتريه برّه؟', opts:['الساعة الذهبية بعد الشروق وقبل الغروب','الظهر والشمس في نص السما','أي وقت — النور مش بيفرق'], a:0, why:'نور الساعة الذهبية دافي وناعم وظلاله طويلة وجميلة.', topic:{name:'الإضاءة والساعة الذهبية', tip:'صوّر بعد الشروق وقبل الغروب — النور الدافي بيغيّر الصورة كلها.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { q:'بتصوّر فرح في قاعة نورها ضعيف والناس بتتحرك. إعداد البداية الأنسب؟', opts:['ISO 100 وغالق 1/30','فتحة واسعة + غالق 1/125 + ISO 1600–3200','زوم رقمي لأقصى حد'], a:1, why:'في القاعة: أوسع فتحة، غالق لا يقل عن 1/125 لتجميد الحركة، وارفع الآيزو على قد النور.', topic:{name:'تصوير الأفراح في القاعات', tip:'في القاعة: فتحة واسعة + غالق 1/125 + ارفع الآيزو على قد النور.', link:'#types', linkLabel:'وصفات الأفراح'} },
+  { q:'صورتك بالموبايل طالعة ضبابية وناعمة. أول حاجة تتحقق منها؟', opts:['أشتري موبايل جديد','أنضّف العدسة وأثبّت إيدي','أزوّد فلتر في التعديل'], a:1, why:'بصمة على العدسة واهتزاز الإيد هما أشهر سببين للضبابية — وحلهم مجاني وفوري.', topic:{name:'التصوير بالموبايل', tip:'نضّف العدسة وثبّت إيدك قبل أي حاجة — أغلب الضبابية منهم.', link:'#mobile', linkLabel:'درس الموبايل'} },
+  { q:'عايز تصوّر شلال وميّته تبان حريرية ناعمة. تعمل إيه؟', opts:['غالق سريع 1/2000','غالق بطيء على ترايبود مع مؤقّت','أرفع الآيزو لأقصى حد'], a:1, why:'التعريض الطويل بيخلي المية تتحرك أثناء التصوير فتبان حريرية — وبس بشرط التثبيت الكامل.', topic:{name:'التعريض الطويل', tip:'الغالق البطيء على ترايبود بيحوّل المية لحرير.', link:'#lab-longexp', linkLabel:'محاكي التعريض الطويل'} },
+  { q:'أنهي عدسة/زوم أنسب لتصوير الطيور من بعيد؟', opts:['الواسعة 0.6x','الأساسية 1x','التيليفوتو — أطول زوم متاح'], a:2, why:'البعد البؤري الطويل (تيليفوتو) بيقرّب البعيد وبيعزل الخلفية — هو اختيار مصوّري الطيور والرياضة.', topic:{name:'العدسات والزوم', tip:'التيليفوتو (أطول زوم) هو صاحبك في الطيور والبعيد.', link:'#lab-focal', linkLabel:'محاكي البعد البؤري'} }
+];
+var quiz2Data = [
+  { q:'بتصوّر بورتريه والشمس ورا الشخص مباشرة، فالوجه طالع غامق. أحسن حل؟', opts:['أصوّر زي ما أنا وأصلّحها بالفلاتر بعدين','أشغّل الفلاش كفلاش تعبئة أو أغيّر الزاوية بحيث النور ييجي على الوجه','أقلّل الآيزو لـ 100'], a:1, why:'النور الخلفي القوي بيخلي الكاميرا تعرّض للخلفية والوجه يغمق — فلاش التعبئة أو تغيير الزاوية بيحلها فوراً.', topic:{name:'الإضاءة', tip:'النور الخلفي بيغمّق الوجه — استخدم فلاش تعبئة أو غيّر الزاوية.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { q:'كل صورك العنصر المهم فيها في نص الكادر بالظبط وبتطلع مملة. إيه أول قاعدة تجرّبها؟', opts:['قاعدة الأثلاث — حط العنصر على خطوط الشبكة أو تقاطعاتها','زوّد الزوم لأقصى حد','صوّر من فوق دايماً'], a:0, why:'قاعدة الأثلاث بتكسر التماثل الممل وبتخلي العين تتحرك في الصورة.', topic:{name:'التكوين', tip:'فعّل الشبكة وحط العنصر المهم على تقاطع من تقاطعات الأثلاث.', link:'#composition', linkLabel:'درس التكوين'} },
+  { q:'عايز تصوّر النجوم والسماء تبان واضحة ومليانة نجوم. أنهي إعداد بداية صح؟', opts:['غالق 1/500 و ISO 100 بإيدي','فتحة واسعة + غالق 20 ثانية + ISO 1600 على ترايبود','فلاش قوي وغالق 1/60'], a:1, why:'النجوم محتاجة تعريض طويل على ترايبود وآيزو عالي — والفلاش مش بيوصل للسما.', topic:{name:'تصوير النجوم', tip:'ترايبود + فتحة واسعة + غالق طويل + آيزو عالي، وابعد عن نور المدينة.', link:'#lab-stars', linkLabel:'محاكي تصوير النجوم'} },
+  { q:'بتصوّر في الشارع وعايز اللحظة تبان طبيعية من غير ما الناس تنتبه للكاميرا. أحسن أسلوب؟', opts:['أوقّف كل واحد وأطلب منه يبتسم للكاميرا','أصوّر بسرعة وبهدوء من غير ما ألفت النظر، وخليك جاهز دايماً','أستخدم الفلاش عشان الصورة تطلع واضحة'], a:1, why:'تصوير الشارع لعبة لحظة — جهّز إعداداتك قبل ما ترفع الكاميرا وصوّر بهدوء.', topic:{name:'تصوير الشارع', tip:'جهّز إعداداتك قبل ما ترفع الكاميرا، وصوّر اللحظة بهدوء وسرعة.', link:'#lab-street', linkLabel:'محاكي تصوير الشارع'} },
+  { q:'عايز تصوّر عربية ماشية بسرعة فتبان حادة والخلفية ضبابية متحركة. تعمل إيه؟', opts:['غالق 1/2000 وانت واقف ثابت','بانينج: غالق حوالي 1/60 وتتبّع العربية بالكاميرا وهي ماشية','ترايبود وغالق 5 ثواني'], a:1, why:'البانينج بيخلي الجسم المتحرك حاد والخلفية تتحرك معاه — إحساس السرعة بييجي من الحركة دي.', topic:{name:'الحركة السريعة', tip:'جرّب البانينج: غالق بطيء نسبياً وتتبّع الجسم المتحرك بسلاسة.', link:'#lab-motion', linkLabel:'محاكي الحركة'} },
+  { q:'صورتك ألوانها باهتة والتباين ضعيف. إيه الترتيب الصح قبل ما تحط أي فلتر؟', opts:['أحط فلتر جاهز على طول','أظبط التعريض والتباين وتوازن الأبيض الأول، وبعدين الألوان','أزوّد التشبع لأقصى حد'], a:1, why:'التعديل الصح بيبدأ بالأساس (تعريض، تباين، توازن أبيض) — الفلتر آخر خطوة مش أولها.', topic:{name:'التعديل', tip:'ابدأ بالتعريض والتباين وتوازن الأبيض، وبعدين الألوان والفلتر.', link:'#editing', linkLabel:'درس التعديل'} },
+  { q:'في وضع Pro بالموبايل لقيت الصورة مظلمة رغم إن النور كويس. أول حاجة تراجعها؟', opts:['قيمة التعريض EV وسرعة الغالق والآيزو — واحد منهم مقفول على قيمة مظلمة','أغيّر الفلتر','أمسح الصورة وأصوّر تاني بنفس الإعدادات'], a:0, why:'في الوضع الاحترافي إنت اللي بتتحكم — راجع مثلث التعريض (غالق، فتحة، آيزو) وقيمة EV قبل أي حاجة.', topic:{name:'إعدادات الكاميرا', tip:'راجع مثلث التعريض وقيمة EV في وضع Pro قبل ما تصوّر.', link:'#basics', linkLabel:'درس الأساسيات'} }
+];
+buildQuiz(quizData, 'quizBox', 'quizResult1');
+buildQuiz(quiz2Data, 'quiz2Box', 'quizResult2');
 
 // ===== Portfolio gallery: 6 folders + lightbox (no per-photo titles) =====
 (function(){
