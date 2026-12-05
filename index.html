@@ -198,6 +198,10 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:10px 0}
 details p{color:var(--muted);margin:0 0 14px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+.visits{margin:22px auto 0;max-width:340px;text-align:center;border:1px solid #e8b93a;border-radius:14px;padding:12px 16px;background:linear-gradient(180deg,#241b08,#120d04);box-shadow:0 0 14px rgba(232,185,58,.25)}
+.visits .v-label{color:#f2c94c;font-size:15px}
+.visits .v-num{display:block;color:#ffe082;font-size:34px;font-weight:800;line-height:1.15}
+.visits .v-note{color:var(--muted);font-size:12.5px}
 .foot-sign{display:flex;align-items:center;gap:16px;justify-content:center;margin:4px 0 18px}
 .foot-sign i{flex:1;max-width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal));box-shadow:0 0 8px rgba(227,172,28,.4)}
 .foot-sign i:last-child{background:linear-gradient(90deg,var(--teal),transparent)}
@@ -1678,6 +1682,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <p>الصور الفوتوغرافية المستخدمة كأمثلة تعليمية: منظر الغروب من Laurent Photography، والبورتريه من Martinez Portraits عبر Pixieset، وصورة القاعة من Pro360، والبلشون وانعكاسه عبر Pexels، ولقطة الغروب بالموبايل عبر Blacklane، وصورة الشارع عبر 35photo، وفلات لاي الأكل عبر YummyPic، والشلال الحريري عبر Fine Art America، وبورتريه مختبر البورتريه عبر Grapsan، وصورة نجوم مختبر الليل من تصوير بودا نفسه ومن معرض أعماله هنا. الرسومات التوضيحية (المصوّر والبلشون، والماكرو، والعدسات، ونور الليل، والنور الخلفي، والطفل والقطة) رسوم مُعدّة خصيصاً لهذا الدليل.</p>
     <p>أحسن طريقة تستفيد: افتح درس، وجرّب اللي فيه بموبايلك في نفس اليوم. 📸</p>
     <p>للتواصل وطلب تعديل الصور: <a href="https://wa.me/201069897614" target="_blank" rel="noopener"><strong>كلمني واتساب</strong></a></p>
+    <div class="visits" id="visitsBox">
+      <span class="v-label">👁️ زار الموقع</span>
+      <span class="v-num" id="visitCount">…</span>
+      <span class="v-note">زائر من أول ما اتحط العداد</span>
+    </div>
   </div>
 </footer>
 
@@ -2353,6 +2362,26 @@ function $(id){return document.getElementById(id)}
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) sweep(); });
   window.addEventListener('online', sweep);
   sweep();
+})();
+</script>
+<!-- Visitor counter (free, no signup): CountAPI — key "boda-ar-lens-visits".
+     Counts one visit per browser session. Total: https://countapi.mileshilliard.com/api/v1/get/boda-ar-lens-visits
+     For detailed stats (countries, pages) later: create a free Google Analytics account,
+     replace G-XXXXXXXXXX below with your Measurement ID and uncomment the two lines. -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> -->
+<script>
+(function(){
+  var el=document.getElementById('visitCount'); if(!el) return;
+  var key='boda-ar-lens-visits', counted=false;
+  try{ counted=sessionStorage.getItem('ar-lens-counted')==='1'; }catch(e){}
+  var url='https://countapi.mileshilliard.com/api/v1/'+(counted?'get':'hit')+'/'+key;
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    if(d && typeof d.value==='number'){
+      el.textContent=d.value.toLocaleString('en-US');
+      try{ sessionStorage.setItem('ar-lens-counted','1'); }catch(e){}
+    } else { el.textContent='—'; }
+  }).catch(function(){ el.textContent='—'; });
 })();
 </script>
 </body>
