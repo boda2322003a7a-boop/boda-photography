@@ -2120,6 +2120,51 @@ function $(id){return document.getElementById(id)}
 //    they near the screen, at most 4 at a time in scroll order, so
 //    opening a 53-photo folder cannot flood a weak connection.
 (function(){
+  // --- Direct key resolution (fix for folder covers + lesson/lab photos) ---
+  // Every non-gallery photo carries a literal "__IMG_123__" key as its src.
+  // The browser requests that literal URL (404 on GitHub Pages) and the old
+  // recovery only retried photos that had *finished* failing (complete +
+  // naturalWidth 0) and were near the screen. A photo whose 404 request is
+  // still queued / in flight on a slow connection stays complete=false, so
+  // it was never retried and stayed a black box — while gallery photos
+  // (data-src, set straight to the data URI) worked fine.
+  // So resolve every literal key to its data URI immediately, no matter
+  // what state the photo is in: assigning a data URI aborts the pending
+  // 404 request and the photo loads at once. Re-run on a timer and on
+  // visibility/online so any late-arriving photo is caught too.
+  function resolveKeysNow(){
+    if(!window.__IMGS) return 0;
+    var n = 0;
+    document.querySelectorAll('img').forEach(function(img){
+      var s = img.getAttribute('src');
+      if(s && s.indexOf('__IMG_') === 0){
+        var d = window.__IMGS[s];
+        if(d){ img.src = d; n++; }
+      }
+      var ds = img.getAttribute('data-src');
+      if(ds && ds.indexOf('__IMG_') === 0){
+        var d2 = window.__IMGS[ds];
+        if(d2){ img.setAttribute('data-src', d2); n++; }
+      }
+    });
+    return n;
+  }
+  resolveKeysNow();
+  window.__resolveImgKeys = resolveKeysNow;
+  var __rkTries = 0;
+  var __rkTimer = setInterval(function(){
+    __rkTries++;
+    var left = 0;
+    document.querySelectorAll('img').forEach(function(img){
+      var s = img.getAttribute('src');
+      if(s && s.indexOf('__IMG_') === 0) left++;
+    });
+    if(left === 0 || __rkTries > 15){ clearInterval(__rkTimer); return; }
+    resolveKeysNow();
+  }, 2000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) resolveKeysNow(); });
+  window.addEventListener('online', resolveKeysNow);
+
   var DELAYS = [1500, 4000, 9000, 20000, 30000];
   var MAX_PARALLEL = 4;
   var inFlight = 0;
