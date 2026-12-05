@@ -1,621 +1,2236 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="BODA Photography - تصوير احترافي يحوّل اللحظات إلى ذكريات خالدة.">
-<title>BODA Photography | Art of Photography</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>A.R. Lens — شرح التصوير كله | دليلك الكامل من الصفر للاحتراف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cinzel:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --gold:#c6a15b;
-  --gold-light:#e5c98e;
-  --black:#090909;
-  --panel:#141414;
-  --muted:#a5a5a5;
+:root{
+  --bg:#060503; --bg2:#0d0a05; --card:#171106; --ink:#f7efdb; --muted:#c9b992;
+  --teal:#e3ac1c; --teal2:#ffd94d; --amber:#f0b41f; --amber2:#ffe082;
+  --gold-grad:linear-gradient(180deg,#ffd94d,#df9f06);
+  --line:#4a3a14; --soft:#241a08; --danger:#e0655a; --ok:#6fbf73;
+  --shadow:0 12px 34px rgba(0,0,0,.55); --radius:18px;
 }
-
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:var(--black);
-  color:#fff;
-  font-family:'Cairo',sans-serif;
-  line-height:1.8;
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-.container{width:min(1120px,90%);margin:auto}
-.gold{color:var(--gold)}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px}
+h1,h2,h3,h4{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+button,[role="button"],select,summary,input{ min-height:44px }
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* nav — slim bar with one big hamburger button */
+.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s ease;will-change:transform}
+.topnav.nav-hidden{transform:translateY(-110%)}
+.topnav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{font-family:"Cinzel","Cairo",serif;font-weight:800;font-size:22px;letter-spacing:.04em;color:var(--ink);text-decoration:none;direction:ltr}
+.brand span{color:var(--amber)}
+.menu-btn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:12px;background:var(--gold-grad);color:#171106;border:1.5px solid #ffe082;border-radius:14px;padding:10px 20px;min-height:58px;cursor:pointer;font-family:inherit;font-weight:900;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(120,72,0,.35),0 8px 20px rgba(0,0,0,.5)}
+.menu-btn .bars{display:flex;flex-direction:column;gap:5px}
+.menu-btn .bars i{display:block;width:32px;height:5px;border-radius:5px;background:#171106}
+.menu-btn:active{transform:scale(.97)}
+/* slide-in side menu */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:90}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;height:100dvh;width:min(350px,88vw);background:var(--bg2);border-right:1px solid var(--line);z-index:100;transform:translateX(-110%);pointer-events:none;transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:18px 0 44px rgba(0,0,0,.5)}
+.drawer.open{transform:translateX(0);pointer-events:auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head strong{font-family:"Cairo";font-size:20px;color:var(--ink)}
+.drawer-close{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:48px;height:48px;min-height:48px;font-size:20px;cursor:pointer;line-height:1}
+.drawer nav{overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:4px}
+.drawer nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;padding:14px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(227,172,28,.28);background:linear-gradient(180deg,#1a1206,#0f0a04);box-shadow:inset 0 1px 0 rgba(255,217,77,.18),0 4px 10px rgba(0,0,0,.4);margin-bottom:2px}
+.drawer nav a::after{content:"‹";color:var(--amber);font-size:24px;line-height:1}
+.drawer nav a:hover,.drawer nav a:active{background:var(--soft)}
+.drawer nav a.gold-link{color:var(--amber2)}
+body.menu-open{overflow:hidden}
+/* hero — plain intro, no photo background */
+.hero{position:relative;padding:34px 0 10px;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.hero-content{padding-top:10px;padding-bottom:26px;max-width:780px}
+.hero-kicker{display:inline-block;position:relative;font-family:"Cinzel",serif;font-weight:700;letter-spacing:.5em;color:var(--amber);font-size:clamp(12px,2.4vw,15px);margin:0 0 18px;text-transform:uppercase;padding-bottom:10px}
+.hero-kicker::after{content:"";position:absolute;bottom:0;right:0;left:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal) 30%,var(--teal2) 50%,var(--teal) 70%,transparent);box-shadow:0 0 8px rgba(227,172,28,.5)}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:900;color:#fff}
+.hero h1 em{font-style:normal;color:var(--amber2)}
+.hero h1 .gold-line{color:var(--amber);display:inline-block;margin-top:8px}
+.lead{font-size:19px;color:#ece1c6;margin:18px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{background:linear-gradient(180deg,#221806,#130d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;border:1.5px solid transparent;border-radius:14px;padding:10px 16px;font-weight:800;font-size:14.5px;color:var(--amber2);box-shadow:inset 0 1px 0 rgba(255,217,77,.35),inset 0 0 14px rgba(227,172,28,.13),0 6px 16px rgba(0,0,0,.5)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* embossed gold-outline buttons — dark raised face, gold gradient rim, soft inner glow */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#241a08,#120d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;color:var(--amber2);text-decoration:none;font-weight:800;padding:12px 22px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,217,77,.4),inset 0 0 16px rgba(227,172,28,.15),0 7px 18px rgba(0,0,0,.55);transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,217,77,.3),inset 0 0 10px rgba(227,172,28,.18),0 3px 8px rgba(0,0,0,.55)}
+.btn.gold{background:var(--gold-grad);color:#171106;border:1.5px solid #ffe082;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(120,72,0,.3),0 7px 18px rgba(0,0,0,.5)}
+.btn.ghost{background:linear-gradient(180deg,#241a08,#120d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;color:var(--amber2);border:1.5px solid transparent}
+.btn.light{background:linear-gradient(180deg,#241a08,#120d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;color:var(--amber2);border:1.5px solid transparent}
+.btn.amber{background:var(--gold-grad);color:#231600;border:1.5px solid #ffe082}
+/* search */
+.searchbar{margin:26px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.searchbar label{font-weight:800;display:block;margin-bottom:8px}
+.searchbar input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #6e5414;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,217,77,.15),inset 0 0 12px rgba(227,172,28,.06)}
+.searchbar input:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(227,172,28,.28),inset 0 0 12px rgba(227,172,28,.08)}
+.search-note{font-size:14px;color:var(--muted);margin-top:6px}
+/* sections */
+section{padding:34px 0 8px}
+.sec-head{margin-bottom:18px}
+.sec-head .num{display:inline-block;background:linear-gradient(180deg,#221806,#130d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;border:1.5px solid transparent;color:var(--amber2);font-weight:900;border-radius:999px;padding:3px 14px;font-size:13.5px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,217,77,.35),inset 0 0 12px rgba(227,172,28,.13),0 5px 12px rgba(0,0,0,.5)}
+.sec-head h2{position:relative;padding-bottom:14px}
+.sec-head h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:150px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--teal2),var(--teal) 55%,transparent);box-shadow:0 0 10px rgba(227,172,28,.45)}
+.sec-head.centered h2::after{inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(90deg,transparent,var(--teal) 25%,var(--teal2) 50%,var(--teal) 75%,transparent);width:210px}
+.sec-kicker{display:block;font-family:"Cinzel",serif;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:var(--amber);font-size:13px;margin-bottom:10px}
+.sec-head.centered{text-align:center}
+.sec-head.centered p{margin-inline:auto}
+.sec-head h2 .gold{color:var(--amber)}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:760px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p,.card li{color:var(--muted)}
+.card ul{margin:8px 0;padding-inline-start:20px}
+.card li{margin:6px 0}
+.lesson{border-top:4px solid var(--amber)}
+.lesson.teal{border-top-color:var(--teal)}
+.big-num{font-family:"Cairo";font-size:30px;font-weight:900;color:var(--amber)}
+/* learning path — compact horizontal cards: gold-framed photo, gold number tab, arrow button */
+.path-list{display:flex;flex-direction:column;gap:14px}
+.path-card{position:relative;display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#1d1507,#100b04);border:1.5px solid #6e5414;border-radius:18px;padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,217,77,.28),inset 0 0 18px rgba(227,172,28,.07),0 8px 20px rgba(0,0,0,.5);overflow:hidden}
+.path-card img{width:148px;height:94px;object-fit:cover;border-radius:12px;border:1.5px solid #c49a2e;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.path-num{position:absolute;top:0;inset-inline-start:0;background:var(--gold-grad);color:#171106;font-family:"Cairo";font-weight:900;font-size:16px;line-height:1;padding:5px 16px 7px;border-end-end-radius:14px;border:1px solid #ffe082;border-top:0;border-inline-start:0;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.path-body{flex:1;min-width:0;padding-top:14px}
+.path-body b{display:block;font-family:"Cairo";font-size:21px;line-height:1.35}
+.path-body span{color:var(--muted);font-size:15px;line-height:1.6;display:block}
+.path-arrow{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--amber2);background:linear-gradient(180deg,#221806,#120d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;border:1.5px solid transparent;box-shadow:inset 0 1px 0 rgba(255,217,77,.35),0 5px 12px rgba(0,0,0,.5)}
+@media (max-width:560px){ .path-card{gap:12px;padding:12px 12px} .path-card img{width:104px;height:74px} .path-body b{font-size:18px} .path-body span{font-size:13.5px} .path-arrow{width:40px;height:40px;font-size:20px} }
+/* simulator */
+.sim{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.sim-preview{position:relative;border-radius:14px;overflow:hidden;background:#0d0a05;aspect-ratio:4/3}
+.sim-preview img{width:100%;height:100%;object-fit:cover;transition:filter .25s}
+.sim-readout{position:absolute;bottom:0;right:0;left:0;background:rgba(0,0,0,.62);color:#fff;padding:8px 12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.slider-row{margin:16px 0}
+.slider-row label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}
+.slider-row label output{color:var(--teal);font-family:"Cairo"}
+.slider-row input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.slider-hint{font-size:14px;color:var(--muted);margin:2px 0 0}
+.sim-verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:700;background:var(--soft)}
+/* composition */
+.comp-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.comp-wrap img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.thirds{position:absolute;inset:0;display:none;pointer-events:none}
+.thirds.on{display:block}
+.thirds i{position:absolute;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.thirds i:nth-child(1){top:0;bottom:0;left:33.33%;width:2px}
+.thirds i:nth-child(2){top:0;bottom:0;left:66.66%;width:2px}
+.thirds i:nth-child(3){left:0;right:0;top:33.33%;height:2px}
+.thirds i:nth-child(4){left:0;right:0;top:66.66%;height:2px}
+.thirds b{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--amber);border:2px solid #fff;transform:translate(-50%,-50%)}
+/* types */
+.type-card{padding:0;overflow:hidden}
+.type-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.type-card .inner{padding:18px 20px 20px}
+.recipe{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:10px}
+.recipe strong{color:var(--teal)}
+/* example photos */
+figure.example{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+figure.example img{width:100%;aspect-ratio:16/9;object-fit:cover}
+figure.example figcaption{padding:10px 16px;font-size:15px;color:var(--muted)}
+figure.example figcaption strong{color:var(--teal)}
+.card .topimg{margin:-20px -20px 16px;overflow:hidden}
+.card .topimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* before after */
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);--pos:50%}
+.ba img.base{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.55) contrast(.88) brightness(1.04)}
+.ba .after{position:absolute;inset:0;overflow:hidden;width:var(--pos)}
+.ba .after img{width:100vw;max-width:1120px;height:100%;object-fit:cover;filter:saturate(1.25) contrast(1.08)}
+.ba input[type=range]{width:100%;accent-color:var(--amber);margin-top:12px;min-height:36px}
+.ba-tag{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;z-index:2}
+.ba-tag.before{inset-inline-start:10px}.ba-tag.after{inset-inline-end:10px}
+/* table */
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{background:var(--teal);color:#171106;text-align:right;padding:12px 14px;font-family:"Cairo"}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr td:first-child{font-weight:800;white-space:nowrap}
+/* checklist */
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.checklist li:last-child{border-bottom:0}
+.tick{flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:4px}
+.checklist b{display:block}
+.checklist span{color:var(--muted);font-size:15px}
+/* quiz */
+.quiz-q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.quiz-q h3{font-size:18px;margin-bottom:10px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opts button{text-align:right;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,217,77,.22),inset 0 0 12px rgba(227,172,28,.08),0 5px 12px rgba(0,0,0,.45)}
+.quiz-opts button.correct{border-color:var(--ok);background:rgba(111,191,115,.14);color:#a9e5ae}
+.quiz-opts button.wrong{border-color:var(--danger);background:rgba(224,101,90,.14);color:#ffb4a8}
+.quiz-fb{margin-top:10px;font-weight:700;display:none}
+.quiz-score{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal)}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:10px 0}
+details p{color:var(--muted);margin:0 0 14px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+.foot-sign{display:flex;align-items:center;gap:16px;justify-content:center;margin:4px 0 18px}
+.foot-sign i{flex:1;max-width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal));box-shadow:0 0 8px rgba(227,172,28,.4)}
+.foot-sign i:last-child{background:linear-gradient(90deg,var(--teal),transparent)}
+.foot-sign span{font-family:"Cinzel",serif;letter-spacing:.28em;font-size:15px;color:var(--amber2);white-space:nowrap}
+.foot-sign span strong{color:var(--teal2);font-weight:800}
+.hidden-by-search{display:none !important}
 
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(9,9,9,.94);
-  border-bottom:1px solid #292929;
-  backdrop-filter:blur(12px);
-}
-.nav{
-  min-height:76px;display:flex;
-  align-items:center;justify-content:space-between;
-  gap:20px;
-}
-.brand{
-  direction:ltr;text-align:left;
-  font-family:'Playfair Display',serif;
-  font-size:27px;font-weight:700;letter-spacing:4px;
-}
-.brand span{color:var(--gold)}
-nav{display:flex;gap:24px;align-items:center}
-nav a{font-size:13px;color:#ddd;transition:.3s}
-nav a:hover{color:var(--gold)}
+/* ===== Practical Labs ===== */
+.lab{margin-bottom:22px}
+.lab-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lab-badge{background:var(--gold-grad);color:#171106;font-weight:900;border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap;border:1px solid #ffe082;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px rgba(0,0,0,.45)}
+.chip-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip-btn{background:linear-gradient(180deg,#221806,#120d04) padding-box,linear-gradient(180deg,#e9bc45,#8a5f06) border-box;border:1.5px solid transparent;color:var(--amber2);border-radius:999px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,217,77,.3),inset 0 0 12px rgba(227,172,28,.12),0 5px 12px rgba(0,0,0,.5)}
+.chip-btn.active{background:var(--gold-grad);color:#171106;border:1.5px solid #ffe082;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 12px rgba(0,0,0,.5)}
+.try-steps{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px}
+.try-steps b{color:var(--teal2)}
+.try-steps ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted)}
+.sky-preview{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#020617 0%,#0b1026 55%,#111827 78%,#030712 78%);aspect-ratio:4/3}
+.star-dot{position:absolute;background:#fff;border-radius:999px;box-shadow:0 0 6px #fff;transition:all .3s}
+.sky-ground{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#0f172a,#020617);clip-path:polygon(0 55%,18% 35%,38% 50%,58% 25%,78% 42%,100% 30%,100% 100%,0 100%)}
+.milky{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 48%,rgba(147,197,253,.18) 52%,transparent 68%);transition:opacity .3s;pointer-events:none}
+.noise-layer{position:absolute;inset:0;opacity:0;pointer-events:none;background-image:radial-gradient(rgba(255,100,100,.7) 1px,transparent 1px),radial-gradient(rgba(100,200,255,.7) 1px,transparent 1px);background-size:7px 7px,11px 11px}
+.light-overlay{position:absolute;inset:0;pointer-events:none;transition:background .3s}
+.lab-preview{position:relative;border-radius:14px;overflow:hidden;background:#0d0a05;aspect-ratio:4/3}
+.lab-preview>img{width:100%;height:100%;object-fit:cover;transition:filter .3s,transform .4s}
+/* portrait lab: sharp subject layer masked over a blur-able background layer */
+.portrait-stage>img{position:absolute;inset:0}
+.portrait-stage #streetImg{-webkit-mask-image:radial-gradient(ellipse 37% 53% at 50% 42%,#000 58%,transparent 80%);mask-image:radial-gradient(ellipse 37% 53% at 50% 42%,#000 58%,transparent 80%)}
+.portrait-stage .sim-readout{z-index:3}
+/* motion lab: bird-only layer + motion-trail ghosts over the background */
+.motion-stage .motion-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter .3s,opacity .3s,transform .3s;clip-path:ellipse(27% 25% at 38% 30%);-webkit-clip-path:ellipse(27% 25% at 38% 30%)}
+.motion-stage .sim-readout{z-index:3}
+.move-stage{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.move-stage>img{width:100%;height:100%;object-fit:cover}
+.movable{position:absolute;font-size:46px;transform:translate(-50%,-50%);transition:left .2s,top .2s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.movable-photo{width:86px;height:86px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.55);padding:0;background:#000}
+.movable-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.zoom-stage{overflow:hidden}
+.zoom-stage>img{transition:filter .3s,transform .55s ease}
+.zoom-map{position:absolute;bottom:46px;inset-inline-start:10px;width:118px;aspect-ratio:1600/873;border:2px solid rgba(255,255,255,.75);border-radius:8px;overflow:hidden;background:#000;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.zoom-map img{width:100%;height:100%;object-fit:cover;display:block}
+.zoom-map i{position:absolute;border:2px solid var(--amber);background:rgba(255,217,77,.18);border-radius:3px;transition:all .55s ease}
+#starImg{transition:filter .3s}
+.lab{margin-top:6px}
+/* ===== Portfolio gallery ===== */
+.gallery-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-item{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);cursor:pointer;margin:0}
+.g-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease;background:#221806}
+.g-item:hover img{transform:scale(1.05)}
+.g-item figcaption{position:absolute;right:0;left:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));color:#fff}
+.g-item figcaption b{display:block;font-family:"Cairo";font-size:16px;line-height:1.4}
+.g-item figcaption span{font-size:13px;color:#e9cd6d;font-weight:700}
+.g-item.g-hide{display:none}
+.folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.folder-card{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid #8a6a1c;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,217,77,.3),0 12px 28px rgba(0,0,0,.6);cursor:pointer;padding:0;text-align:right;font-family:inherit;color:var(--ink);width:100%}
+.folder-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.folder-card .folder-meta{position:absolute;right:0;left:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.86));color:#fff}
+.folder-card .folder-meta b{display:block;font-family:"Cairo";font-size:20px;line-height:1.35}
+.folder-card .folder-meta span{font-size:14px;color:#e9cd6d;font-weight:700}
+.folder-card .folder-open{font-size:13px;color:#fff;opacity:.9;font-weight:700}
+.folder-view-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.folder-view-head h3{font-size:26px}
+.folder-view-head .folder-count{color:var(--teal2);font-weight:800;font-size:15px}
+#folderView[hidden]{display:none}
+@media (max-width:860px){ .folder-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .folder-grid{grid-template-columns:1fr} }
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1000px,100%);max-height:78vh;border-radius:14px;border:1px solid var(--line);object-fit:contain}
+.lightbox p{color:var(--ink);font-weight:800;margin:14px 0 0;text-align:center;font-family:"Cairo"}
+.lightbox button{position:absolute;top:14px;inset-inline-end:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer}
+@media (max-width:480px){ .g-grid{grid-template-columns:1fr} }
+/* ===== Editing service + WhatsApp ===== */
+.btn.wa{background:linear-gradient(180deg,#2bd46b,#1da851);color:#fff;border:1.5px solid #7deea6;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 7px 18px rgba(0,0,0,.5)}
+.price-card{text-align:center}
+.price-big{font-family:"Cairo";font-size:44px;font-weight:900;color:var(--amber2);line-height:1.1;margin:6px 0}
+.price-big small{font-size:17px;color:var(--muted);font-weight:700}
+.price-save{display:inline-block;background:var(--soft);border:1px solid var(--line);color:var(--teal2);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-top:6px}
 
-.nav-btn,.button{
-  display:inline-block;background:var(--gold);
-  color:#111;padding:10px 23px;
-  border-radius:3px;font-weight:700;
-  transition:.3s;border:1px solid var(--gold);
+@media (max-width:860px){
+  .grid2,.grid3,.sim-grid{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:1fr 1fr}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  td{border-top:0;padding:6px 14px}
+  tr td:first-child{white-space:normal;color:var(--teal)}
 }
-.nav-btn:hover,.button:hover{
-  background:transparent;color:var(--gold);
-}
-.menu{display:none;background:none;border:0;color:white;font-size:25px}
-
-.hero{
-  min-height:590px;display:flex;align-items:center;
-  position:relative;overflow:hidden;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.88)),
-  url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-.hero-content{max-width:650px;padding:100px 0}
-.eyebrow{
-  color:var(--gold-light);letter-spacing:4px;
-  font-family:'Playfair Display',serif;font-size:13px;
-  direction:ltr;text-align:right;
-}
-.hero h1{
-  font-size:clamp(38px,7vw,72px);
-  line-height:1.35;margin:18px 0;
-}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#ddd;max-width:520px;font-size:16px;margin-bottom:30px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.button.outline{background:transparent;color:white;border-color:#aaa}
-.button.outline:hover{border-color:var(--gold);color:var(--gold)}
-
-.section{padding:90px 0}
-.section-heading{text-align:center;margin-bottom:45px}
-.section-heading small{
-  color:var(--gold);letter-spacing:3px;
-  font-family:'Playfair Display',serif;
-  direction:ltr;display:block;
-}
-.section-heading h2{font-size:32px;margin:8px 0}
-.section-heading p{color:var(--muted);font-size:14px}
-
-.gallery{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.photo{
-  position:relative;overflow:hidden;
-  height:300px;background:#222;
-  border:0;padding:0;width:100%;
-  text-align:right;color:white;
-}
-.photo img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .6s;display:block;
-}
-.photo:hover img{transform:scale(1.08)}
-.photo span{
-  position:absolute;bottom:0;right:0;left:0;
-  padding:30px 15px 14px;
-  background:linear-gradient(transparent,rgba(0,0,0,.85));
-  color:white;font-size:14px;
-}
-
-.services{background:var(--panel)}
-.service-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.service{
-  border:1px solid #303030;padding:30px 23px;
-  transition:.3s;background:#101010;
-}
-.service:hover{border-color:var(--gold);transform:translateY(-5px)}
-.service-icon{font-size:29px;color:var(--gold)}
-.service h3{font-size:19px;margin:12px 0 7px}
-.service p{color:var(--muted);font-size:13px}
-
-.about-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:50px;align-items:center;
-}
-.about-image{height:400px;overflow:hidden}
-.about-image img{width:100%;height:100%;object-fit:cover}
-.about-text h2{font-size:32px;margin:12px 0}
-.about-text p{color:#bbb;margin:15px 0;font-size:15px}
-
-.quote{
-  padding:65px 20px;text-align:center;
-  background:linear-gradient(120deg,#19150f,#090909);
-  border-top:1px solid #302719;
-  border-bottom:1px solid #302719;
-}
-.quote h2{font-size:clamp(22px,4vw,36px);margin-bottom:12px}
-.quote p{color:var(--gold-light);font-family:'Playfair Display',serif}
-
-.contact{text-align:center}
-.contact p{color:var(--muted);margin:10px auto 25px;max-width:500px}
-footer{
-  border-top:1px solid #292929;
-  padding:30px 0;text-align:center;
-  color:#888;font-size:12px;
-}
-footer .brand{display:inline-block;margin-bottom:10px}
-.social{color:var(--gold);margin:12px}
-
-/* معرض الصور الداخلي */
-.gallery-modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#090909;
-  overflow-y:auto;
-  padding:20px 0 45px;
-}
-.gallery-modal.active{display:block}
-
-.modal-header{
-  position:sticky;
-  top:0;
-  z-index:3;
-  background:rgba(9,9,9,.97);
-  border-bottom:1px solid #292929;
-  padding:12px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.modal-header button{
-  background:none;
-  border:1px solid #555;
-  color:white;
-  padding:8px 15px;
-  border-radius:3px;
-}
-.modal-header button:hover{
-  color:var(--gold);
-  border-color:var(--gold);
-}
-.modal-title{
-  text-align:center;
-  padding:35px 15px;
-}
-.modal-title h2{
-  font-size:30px;
-  color:var(--gold);
-}
-.modal-title p{
-  color:var(--muted);
-  font-size:13px;
-}
-.gallery-photos{
-  width:min(1100px,92%);
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.gallery-photos button{
-  background:#151515;
-  border:0;
-  height:260px;
-  overflow:hidden;
-}
-.gallery-photos img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:.4s;
-}
-.gallery-photos button:hover img{
-  transform:scale(1.06);
-}
-
-/* تكبير الصور */
-.lightbox{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:200;
-  background:rgba(0,0,0,.96);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.lightbox.active{display:flex}
-.lightbox img{
-  max-width:100%;
-  max-height:85vh;
-  object-fit:contain;
-}
-.lightbox-close{
-  position:absolute;
-  top:15px;
-  left:20px;
-  background:none;
-  border:1px solid #777;
-  color:white;
-  font-size:25px;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-}
-
-@media(max-width:760px){
-  .nav{min-height:68px}
-  nav{
-    display:none;position:absolute;top:68px;right:0;left:0;
-    background:#111;padding:20px;
-    flex-direction:column;border-bottom:1px solid #333;
-  }
-  nav.open{display:flex}
-  .menu{display:block}
-  .nav-btn{display:none}
-  .hero{min-height:520px}
-  .hero-content{padding:80px 0}
-  .gallery{grid-template-columns:repeat(2,1fr);gap:9px}
-  .photo{height:210px}
-  .service-grid{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr;gap:25px}
-  .about-image{height:280px}
-  .section{padding:65px 0}
-  .gallery-photos{grid-template-columns:repeat(2,1fr)}
-  .gallery-photos button{height:200px}
-}
-@media(max-width:390px){
-  .gallery{grid-template-columns:1fr}
-  .photo{height:270px}
-}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="#home" class="brand">BODA<span>.</span></a>
-    <nav id="nav">
-      <a href="#home">الرئيسية</a>
-      <a href="#portfolio">معرض الأعمال</a>
-      <a href="#services">الخدمات</a>
-      <a href="#about">من نحن</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <a class="nav-btn" href="#contact">احجز جلسة</a>
-    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="فتح القائمة">☰</button>
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top">A.R. Lens<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="افتح قائمة أقسام الموقع" aria-expanded="false" aria-controls="siteDrawer">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>القائمة</span>
+    </button>
+  </div>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="siteDrawer" aria-label="أقسام الموقع" inert>
+  <div class="drawer-head">
+    <strong>أقسام الموقع</strong>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="اقفل القائمة">✕</button>
+  </div>
+  <nav>
+    <a href="#basics">الأساسيات</a>
+    <a href="#light">الإضاءة</a>
+    <a href="#composition">التكوين</a>
+    <a href="#mobile">الموبايل</a>
+    <a href="#types">أنواع التصوير</a>
+    <a href="#more">دروس إضافية</a>
+    <a href="#editing">التعديل</a>
+    <a href="#plan">خطة التدريب</a>
+    <a href="#quiz">اختبر نفسك</a>
+    <a href="#gallery" class="gold-link">🖼️ المعرض</a>
+    <a href="#service">تعديل صورك</a>
+  </nav>
+</aside>
+
+<header class="hero" id="top">
+  <div class="wrap hero-content">
+    <div>
+      <p class="hero-kicker">The Art of Photography</p>
+      <h1>كل لحظة تستاهل <em>كادر</em>…<br><span class="gold-line">اتعلّم تصوّرها صح</span></h1>
+      <p class="lead">دليل عربي كامل ومبسّط: هتفهم الكاميرا والموبايل، مثلث التعريض، الإضاءة، التكوين، وتصوير الطبيعة والبورتريه والأفراح والماكرو — وبعدها التعديل وخطة تدريب عملية. كل درس فيه أمثلة وإعدادات جاهزة تقدر تجرّبها فوراً.</p>
+      <div class="chips">
+        <span class="chip">📷 كاميرا + موبايل</span>
+        <span class="chip">☀️ إضاءة وتكوين</span>
+        <span class="chip">🌿 طبيعة وبورتريه وأفراح</span>
+        <span class="chip">🎛️ محاكي تعريض تفاعلي</span>
+        <span class="chip">🧪 محاكيات عملية جوه كل درس: نجوم وبورتريه وحركة سريعة</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn gold" href="#gallery">اكتشف المعرض</a>
+        <a class="btn light" href="#basics">ابدأ التعلّم</a>
+        <a class="btn light" href="#simulator">جرّب المحاكي</a>
+        <a class="btn light" href="https://wa.me/201069897614" target="_blank" rel="noopener">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="searchbar">
+      <label for="searchInput">🔎 دور على درس أو موضوع</label>
+      <input id="searchInput" type="search" placeholder="مثال: ISO، غروب، بورتريه، فرح، ماكرو، اهتزاز…" autocomplete="off">
+      <div class="search-note" id="searchNote">اكتب كلمة وهيظهر لك الدروس اللي فيها الكلمة دي بس.</div>
+    </div>
   </div>
 </header>
 
-<main>
+<main class="wrap">
 
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow">THE ART OF PHOTOGRAPHY</div>
-      <h1>كل لحظة لها<br><span>حكاية تستحق أن تُروى</span></h1>
-      <p>نلتقط التفاصيل، نوثّق المشاعر، ونحوّل اللحظات العابرة إلى صور تبقى معك للأبد.</p>
-      <div class="hero-actions">
-        <a href="#portfolio" class="button">اكتشف أعمالنا</a>
-        <a href="#contact" class="button outline">تواصل معنا</a>
+<!-- طريق التعلم -->
+<section id="path">
+  <div class="sec-head">
+    <h2>طريق التعلم — ٨ محطات بالترتيب</h2>
+    <p>لو لسه مبتدئ، امشِ بالترتيب ده. ولو عندك أساس، اقفز على طول للمحطة اللي ناقصاك.</p>
+  </div>
+  <div class="path-list">
+    <a class="path-card" href="#basics"><span class="path-num">١</span><img src="__IMG_218__" alt="حمامة على صخرة وسط خضرة — مثال لدرس مثلث التعريض"><span class="path-body"><b>مثلث التعريض</b><span>فتحة العدسة وسرعة الغالق والآيزو — قلب التصوير كله.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#light"><span class="path-num">٢</span><img src="__IMG_223__" alt="فتاة في حقل وقت الغروب والنور وراها — مثال لدرس الإضاءة"><span class="path-body"><b>الإضاءة</b><span>الصورة هي نور قبل أي حاجة. اتعلم تقرا النور وتختار وقتك.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#composition"><span class="path-num">٣</span><img src="__IMG_213__" alt="منظر غروب فوق تلال وبحيرة — مثال لدرس التكوين"><span class="path-body"><b>التكوين</b><span>إزاي ترتّب العناصر جوه الكادر عشان العين ترتاح وتوصل الرسالة.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#mobile"><span class="path-num">٤</span><img src="__IMG_211__" alt="ست تصوّر غروب البحر بالموبايل — مثال لدرس تصوير الموبايل"><span class="path-body"><b>تصوير الموبايل</b><span>كل اللي موبايلك يقدر يعمله — والوضع الاحترافي Pro خطوة بخطوة.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#types"><span class="path-num">٥</span><img src="__IMG_214__" alt="بلشون أبيض واقف في المية وانعكاسه تحتها — مثال لدرس أنواع التصوير"><span class="path-body"><b>أنواع التصوير</b><span>طبيعة، بورتريه، أفراح، ماكرو، شارع — إعدادات ووصفات لكل نوع.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#editing"><span class="path-num">٦</span><img src="__IMG_000__" alt="غروب فوق بحيرة وجبال — مثال لدرس التعديل"><span class="path-body"><b>التعديل + التدريب</b><span>تعديل نضيف من غير مبالغة، وخطة ٣٠ يوم ترفع مستواك فعلاً.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#more"><span class="path-num">٧</span><img src="__IMG_224__" alt="مجموعة عدسات كاميرا — مثال لدرس العدسات والبعد البؤري"><span class="path-body"><b>العدسات والبعد البؤري</b><span>الواسعة والتيليفوتو والبرايم — العدسة بتغيّر شكل الصورة قبل أي إعداد.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+    <a class="path-card" href="#more"><span class="path-num">٨</span><img src="__IMG_210__" alt="بلشون رمادي بيطير فوق المية — مثال لدروس التعمق"><span class="path-body"><b>تعمّق أكتر</b><span>طيور وحياة برية، تعريض طويل، وأطفال وحيوانات أليفة — دروس إضافية بصور أمثلة.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+  </div>
+</section>
+
+<!-- 1 الأساسيات -->
+<section id="basics" data-search="اساسيات تعريض فتحة عدسة غالق ايزو iso مثلث كاميرا">
+  <div class="sec-head">
+    <span class="num">الدرس ١</span>
+    <h2>الأساسيات: مثلث التعريض</h2>
+    <p>أي صورة في الدنيا بتتظبط بثلاثة إعدادات بس. لو فهمت التلاتة دول وعلاقتهم ببعض، فهمت ٧٠٪ من التصوير.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>١) فتحة العدسة — Aperture ‏(f)</h3>
+      <p>هي «عين» العدسة: بتفتح وتقفل عشان تدخّل نور. وتتحكم كمان في <strong>عزل الخلفية</strong>.</p>
+      <ul>
+        <li><strong>رقم صغير</strong> زي f/1.8 = فتحة واسعة = نور أكتر + خلفية معزولة وضبابية (بوكيه) — ممتاز للبورتريه.</li>
+        <li><strong>رقم كبير</strong> زي f/11 = فتحة ضيقة = نور أقل + كل حاجة واضحة من قريب لبعيد — ممتاز للطبيعة.</li>
+        <li>القاعدة اللي تتلخبط: الرقم أصغر = الفتحة أكبر.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>٢) سرعة الغالق — Shutter Speed</h3>
+      <p>الوقت اللي الحساس بيفضل معرّض للنور فيه. وتتحكم في <strong>تجميد الحركة أو إظهارها</strong>.</p>
+      <ul>
+        <li><strong>سريعة</strong> زي 1/1000 = تجمّد الحركة: طائر بيطير، رياضة، رشة مية.</li>
+        <li><strong>بطيئة</strong> زي 1/30 أو ثانية كاملة = حركة ضبابية: شلال حريري، أضواء عربيات — بس لازم ترايبود.</li>
+        <li>لو صورت بإيدك أبطأ من 1/60 غالباً الصورة هتهتز.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>٣) الآيزو — ISO</h3>
+      <p>حساسية الحساس للنور. هو «المنقذ» لما النور قليل، بس له تمن.</p>
+      <ul>
+        <li><strong>ISO 100</strong> = أنضف صورة — استخدمه في النهار والشمس.</li>
+        <li><strong>ISO 800–3200</strong> = ينفع بالليل وداخل القاعات، بس بيظهر <strong>نويز (تحبّب)</strong> في الصورة.</li>
+        <li>القاعدة: خلي الآيزو أقل ما يمكن، وارفعه بس لما تضطر.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="sim" id="simulator">
+    <h3 style="font-size:24px;margin-bottom:6px">🎛️ محاكي التعريض — جرّب بإيدك</h3>
+    <p style="color:var(--muted);margin-top:0">حرّك السلايدرز وشوف الصورة بتتغير إزاي: الإضاءة، عزل الخلفية، واهتزاز الحركة. ده نفس اللي بيحصل في الكاميرا والموبايل في الوضع الاحترافي.</p>
+    <div class="sim-grid">
+      <div class="sim-preview">
+        <img id="simImg" src="__IMG_218__" alt="صورة حقيقية لحمامة واقفة على صخرة وسط خضرة طبيعية">
+        <div class="sim-readout"><span id="simReadout">f/8 · 1/250 · ISO 100</span><span id="simEv">تعريض متوازن ✅</span></div>
+      </div>
+      <div>
+        <div class="slider-row">
+          <label>فتحة العدسة <output id="apOut">f/8</output></label>
+          <input type="range" id="apRange" min="0" max="6" step="1" value="3">
+          <p class="slider-hint">شمال = فتحة واسعة (عزل أكتر) · يمين = فتحة ضيقة (حدة أكتر)</p>
+        </div>
+        <div class="slider-row">
+          <label>سرعة الغالق <output id="shOut">1/250</output></label>
+          <input type="range" id="shRange" min="0" max="7" step="1" value="4">
+          <p class="slider-hint">سريع = يجمّد الطائر · بطيء = الطائر يهتز ويبان متحرك</p>
+        </div>
+        <div class="slider-row">
+          <label>الآيزو ISO <output id="isoOut">100</output></label>
+          <input type="range" id="isoRange" min="0" max="5" step="1" value="0">
+          <p class="slider-hint">أعلى = صورة أنور بس نويز أكتر</p>
+        </div>
+        <div class="sim-verdict" id="simVerdict">إعدادات متوازنة لتصوير طبيعة بالنهار. جرّب تنزّل السرعة لـ 1/15 وشوف الاهتزاز.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>أوضاع الكاميرا والموبايل — تستخدم أنهي؟</h3>
+      <ul>
+        <li><strong>Auto:</strong> الكاميرا تقرر كل حاجة. حلو للبداية واللقطات السريعة.</li>
+        <li><strong>Av / A (أولوية الفتحة):</strong> إنت تختار الفتحة وهي تظبط الباقي — الأفضل للبورتريه والطبيعة.</li>
+        <li><strong>Tv / S (أولوية الغالق):</strong> إنت تختار السرعة — الأفضل للحركة والطيور والرياضة.</li>
+        <li><strong>M (يدوي كامل):</strong> إنت تتحكم في الكل — للأفراح والنور الصعب والتجارب الإبداعية.</li>
+        <li><strong>Pro في الموبايل:</strong> هو نفسه الوضع اليدوي: هتلاقي ISO وسرعة الغالق (S) وتوازن الأبيض (WB) والفوكس اليدوي (MF).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>الفوكس والقياس — نص الصورة الحلوة</h3>
+      <ul>
+        <li><strong>الفوكس على العين دايماً</strong> في البورتريه وتصوير الطيور والحيوانات. عين حادة = صورة ناجحة.</li>
+        <li>في الموبايل: دوس على الشاشة على أهم عنصر عشان تعمل فوكس وتظبط النور منه، واسحب الشمس الصغيرة لفوق/لتحت لتفتيح أو تغميق الصورة.</li>
+        <li>ضغطة طويلة على الشاشة بتقفل الفوكس والتعريض (AF/AE Lock) — مفيدة جداً مع الطيور اللي بتتحرك.</li>
+        <li>فعّل <strong>التصوير المتتابع (Burst)</strong> مع أي حركة: صوّر ١٠ صور واختار الحادة.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 الإضاءة -->
+<section id="light" data-search="اضاءة نور شمس غروب ساعة ذهبية ظل فلاش قاعة">
+  <div class="sec-head">
+    <span class="num">الدرس ٢</span>
+    <h2>الإضاءة: الصورة بتتبني بالنور</h2>
+    <p>نفس المكان ممكن يطلع صورة عادية الساعة ١٢ الظهر، وصورة عالمية قبل الغروب بساعة. المصوّر الشاطر بيصوّر النور، مش المكان. <a href="#lab-lightdir"><strong>جرّب محاكي اتجاه النور عمليًا ↓</strong></a></p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>☀️ الساعة الذهبية</h3>
+      <p>الساعة اللي بعد الشروق وقبل الغروب. النور دافي وناعم وطويل الظل — أحسن وقت للطبيعة والبورتريه والطيور على النيل.</p>
+      <p><strong>نصيحة:</strong> روح بدري بربع ساعة، وجهّز كادرك قبل ما اللحظة تيجي.</p>
+    </div>
+    <div class="card">
+      <h3>🌤️ النور الناعم vs القاسي</h3>
+      <ul>
+        <li>شمس الظهر المباشرة = ظلال حادة تحت العين والمناخير — أسوأ نور للوجوه.</li>
+        <li>يوم مغيّم أو ظل شجرة أو جنب شباك = نور ناعم موزّع — صديق البورتريه.</li>
+        <li>لو مضطر تصوّر الظهر: حط ضهر الشخص للشمس وافتح التعريض شوية، أو استخدم الفلاش تعبئة خفيف.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔦 جوه القاعات والأماكن الضلمة</h3>
+      <ul>
+        <li>ارفع ISO لحد 1600–3200 وخليك على أوسع فتحة عندك.</li>
+        <li>خلي سرعة الغالق 1/125 على الأقل مع الناس اللي بتتحرك (رقص، دخول عرسان).</li>
+        <li>لو معاك فلاش خارجي: وجّهه للسقف أو الحائط عشان النور يرتد ناعم، مش في وش الناس على طول.</li>
+        <li>صوّر RAW لو متاح عشان تنقذ النور والألوان في التعديل.</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="example">
+    <img src="__IMG_223__" alt="رسمة لفتاة واقفة في حقل وقت الغروب والشمس وراها فتتكوّن هالة ذهبية حوالين شعرها وكتافها">
+    <figcaption><strong>مثال — النور الخلفي وقت الغروب:</strong> الشمس ورا البنت على طول، فاتعملت هالة دهبية حوالين شعرها وكتافها (Rim Light) والوش فضل في ظل ناعم. ده أجمل نور للبورتريه برّه — جرّبه قبل الغروب بنص ساعة.</figcaption>
+  </figure>
+  <div class="card" style="margin-top:18px">
+    <h3>اتجاهات النور الثلاثة اللي لازم تعرفها</h3>
+    <div class="grid3" style="box-shadow:none">
+      <p><strong>نور أمامي</strong> (الشمس وراك): وش الشخص منوّر وكله واضح، بس الصورة مسطّحة شوية. آمن وسهل.</p>
+      <p><strong>نور جانبي</strong> (الشمس على جنب): بيبرز الملامح والملمس ويدي عمق — الأجمل للبورتريه والطبيعة.</p>
+      <p><strong>نور خلفي</strong> (الشمس ورا الشخص): هالة دهبية حوالين الشعر والجسم (Rim Light) — سحري وقت الغروب، بس راقب التعريض عشان الوش ميضلمش.</p>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="sim lab" id="lab-lightdir" data-search="اتجاه نور اضاءة بورتريه محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٥</span><h3 style="font-size:24px">💡 محاكي اتجاه النور ووقت اليوم</h3></div>
+    <p style="color:var(--muted)">نفس البورتريه، ٥ أنوار مختلفة. دوس على كل اتجاه وشوف الوش والظل والهالة بيتغيروا إزاي — كده هتعرف تختار مكانك قبل ما تصوّر:</p>
+    <div class="sim-grid">
+      <div class="lab-preview"><img id="lightImg" src="__IMG_001__" alt="صورة حقيقية لبورتريه ست جنب شباك بنور جانبي طبيعي"><div class="light-overlay" id="lightOverlay"></div><div class="sim-readout"><span id="lightReadout">نور جانبي</span><span>الأجمل للملامح</span></div></div>
+      <div>
+        <div class="chip-btns">
+          <button type="button" class="chip-btn light-btn" data-k="front">☀️ أمامي</button>
+          <button type="button" class="chip-btn light-btn active" data-k="side">◐ جانبي</button>
+          <button type="button" class="chip-btn light-btn" data-k="back">🌅 خلفي / غروب</button>
+          <button type="button" class="chip-btn light-btn" data-k="noon">🌞 ظهر قاسي</button>
+          <button type="button" class="chip-btn light-btn" data-k="cloud">☁️ مغيّم ناعم</button>
+        </div>
+        <div class="sim-verdict" id="lightVerdict"></div>
+        <div class="try-steps"><b>جرّب عملي:</b> صوّر نفس الشخص ٣ مرات حوالين الشمس: مرة الشمس وراك، ومرة على جنبه، ومرة وراه وقت الغروب. قارن التلاتة واختار اتجاهك المفضل لكل نوع صورة.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="portfolio">
-  <div class="container">
-    <div class="section-heading">
-      <small>OUR PORTFOLIO</small>
-      <h2>معرض <span class="gold">أعمالنا</span></h2>
-      <p>كل صورة تحكي قصة مختلفة</p>
+<!-- 3 التكوين -->
+<section id="composition" data-search="تكوين قاعدة اثلاث كادر خطوط اطار زاوية قاعدة">
+  <div class="sec-head">
+    <span class="num">الدرس ٣</span>
+    <h2>التكوين: رتّب الكادر قبل ما تدوس</h2>
+    <p>التكوين هو إجابة سؤال: «أحط إيه فين جوه الصورة؟» شغّل الشبكة على الصورة اللي تحت ولاحظ إزاي العناصر المهمة قاعدة على الخطوط ونقط التقاطع. <a href="#lab-comp"><strong>وبعدين العب تمرين التكوين وحط الطائر على نقطة القوة ↓</strong></a></p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="comp-wrap">
+        <img src="__IMG_213__" alt="منظر غروب فوق تلال وبحيرة يُستخدم لشرح قاعدة الأثلاث">
+        <div class="thirds" id="thirdsBox"><i></i><i></i><i></i><i></i><b style="left:33.33%;top:33.33%"></b><b style="left:66.66%;top:33.33%"></b><b style="left:33.33%;top:66.66%"></b><b style="left:66.66%;top:66.66%"></b></div>
+      </div>
+      <div class="cta-row"><button class="btn" id="thirdsBtn" type="button">شغّل شبكة الأثلاث</button></div>
+      <p style="color:var(--muted);font-size:15px">فعّل الشبكة دي أصلاً في كاميرا موبايلك: الإعدادات ← شبكة / Grid — وخليها شغالة على طول.</p>
     </div>
+    <div class="card">
+      <h3>أهم ٦ قواعد تكوين</h3>
+      <ul>
+        <li><strong>قاعدة الأثلاث:</strong> حط الأفق على خط الثلث، والعنصر المهم على نقطة تقاطع — مش في النص بالظبط.</li>
+        <li><strong>مساحة للحركة والنظر:</strong> لو طائر أو شخص بيبص لليمين، سيب مسافة فاضية ناحية اليمين.</li>
+        <li><strong>الخطوط القائدة:</strong> طريق، سور، ضفة نهر — خطوط بتسحب عين المشاهد لقلب الصورة.</li>
+        <li><strong>إطار جوه إطار:</strong> صوّر من ورا باب أو شباك أو أغصان شجرة عشان تدي عمق.</li>
+        <li><strong>نضّف الخلفية والحواف:</strong> قبل اللقطة، بص على الأربع أركان: فيه عمود طالع من راس حد؟ سلك مقصوص؟ شيّل رجلك خطوتين وخلص.</li>
+        <li><strong>غيّر زاويتك:</strong> انزل لمستوى الطائر أو الطفل، أو اطلع فوق. الزاوية العادية من مستوى العين هي أكتر زاوية مملة.</li>
+      </ul>
+    </div>
+  </div>
 
-    <div class="gallery">
-
-      <button class="photo" onclick="openGallery('camera')">
-        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="كاميرا تصوير">
-        <span>عالم التصوير</span>
-      </button>
-
-      <button class="photo" onclick="openGallery('nature')">
-        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="منظر طبيعي">
-        <span>الطبيعة والمناظر</span>
-      </button>
-
-      <button class="photo" onclick="openGallery('portrait')">
-        <img src="https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_000000000c687246b6f06eb0280e9a6b.png" alt="بورتريه">
-        <span>البورتريه</span>
-      </button>
-
-      <button class="photo" onclick="openGallery('street')">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="رحلات">
-        <span>الشارع والسفر</span>
-      </button>
-
-      <button class="photo" onclick="openGallery('events')">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="مناسبة">
-        <span>المناسبات</span>
-      </button>
-
-      <button class="photo" onclick="openGallery('creative')">
-        <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=700&q=80" alt="تصوير إبداعي">
-        <span>لحظات إبداعية</span>
-      </button>
-
+  <div style="height:18px"></div>
+  <div class="sim lab" id="lab-comp" data-search="تكوين اثلاث تمرين كادر محاكي">
+    <div class="lab-head"><span class="lab-badge">تمرين ٨ • تحدّي</span><h3 style="font-size:24px">🎯 تمرين التكوين — حط الطائر على نقطة القوة</h3></div>
+    <p style="color:var(--muted)">حرّك صورة العصفور يمين وشمال وفوق وتحت، وبعدين دوس «قيّم الكادر». هدفك تحطه على نقطة تقاطع من نقاط الأثلاث، وتسيب مساحة فاضية قدامه في اتجاه نظره:</p>
+    <div class="sim-grid">
+      <div class="move-stage"><img src="__IMG_217__" alt="صورة حقيقية لشجرة وحيدة في بحيرة هادية وجبال وراها"><div class="thirds on" style="display:block"><i></i><i></i><i></i><i></i><b style="left:33.33%;top:33.33%"></b><b style="left:66.66%;top:33.33%"></b><b style="left:33.33%;top:66.66%"></b><b style="left:66.66%;top:66.66%"></b></div><div class="movable movable-photo" id="compBird" style="left:50%;top:50%"><img src="__IMG_219__" alt="صورة حقيقية لعصفور صغير واقف على غصن"></div></div>
+      <div>
+        <div class="slider-row"><label>يمين ↔ شمال <output id="compXOut">50%</output></label><input type="range" id="compX" min="5" max="95" value="50"></div>
+        <div class="slider-row"><label>فوق ↔ تحت <output id="compYOut">50%</output></label><input type="range" id="compY" min="10" max="90" value="50"></div>
+        <button type="button" class="btn" id="compCheck" style="width:100%">قيّم الكادر بتاعي</button>
+        <div class="sim-verdict" id="compVerdict">النقط الذهبية اللي على التقاطعات هي أماكن القوة — قرّب الطائر من واحدة منها.</div>
+        <div class="try-steps"><b>جرّب عملي:</b> فعّل الشبكة في موبايلك، وصوّر أي عنصر ٣ مرات: مرة في النص، ومرة على نقطة أثلاث، ومرة على نقطة أثلاث مع مساحة قدامه. قارن إحساسك بالتلاتة.</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section services" id="services">
-  <div class="container">
-    <div class="section-heading">
-      <small>WHAT WE DO</small>
-      <h2>خدمات <span class="gold">التصوير</span></h2>
-      <p>رؤية فنية واهتمام بكل تفصيلة</p>
+<!-- 4 الموبايل -->
+<section id="mobile" data-search="موبايل هاتف برو pro هاتف ذكي ريلمي وضع احترافي">
+  <div class="sec-head">
+    <span class="num">الدرس ٤</span>
+    <h2>تصوير الموبايل: كاميرتك اللي معاك دايماً</h2>
+    <p>أحسن كاميرا هي اللي في جيبك. أغلب الصور الحلوة اللي بتشوفها على السوشيال متصورة بموبايل — الفرق في اللي ماسكه.</p>
+  </div>
+  <figure class="example" style="margin:0 0 18px">
+    <img src="__IMG_211__" alt="ست تصوّر غروب الشمس على البحر بالموبايل وهي ماسكاه بإيديها الاتنين وشاشة الموبايل باين فيها نفس مشهد الغروب">
+    <figcaption><strong>مثال — لقطة موبايل ناجحة:</strong> ماسكة الموبايل بإيدين، والغروب قدامها في الساعة الذهبية. مفيش زوم رقمي، مفيش فلاش — بس توقيت صح ومسكة ثابتة. كده بتطلع صورة «موبايل» تنافس الكاميرات.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card">
+      <h3>عادات فورية تفرق من أول يوم</h3>
+      <ul>
+        <li><strong>نضّف العدسة</strong> بقماشة ناعمة قبل كل تصوير — نص ضبابية الصور سببها بصمة على العدسة.</li>
+        <li>امسك الموبايل <strong>بإيدينك الاتنين</strong> وسنّد كوعك على جسمك أو حيطة. الاهتزاز عدو الحدة الأول.</li>
+        <li>متستخدمش <strong>الزوم الرقمي</strong> (التكبير بالأصابع): بيقص الصورة ويدمر جودتها. قرّب برجلك، أو قصّ بعدين في التعديل.</li>
+        <li>استخدم العدسة الأساسية (1x) لأعلى جودة، والواسعة (0.6x) للمناظر والمساحات الضيقة بس.</li>
+        <li>صوّر بالزر الجانبي (زر الصوت) لو بيهزّك لمس الشاشة.</li>
+        <li>لو الصورة طالعة مهزوزة: النور قليل غالباً. قرّب من مصدر نور، أو ثبّت الموبايل على سور/ترايبود واستخدم المؤقّت ثانيتين.</li>
+      </ul>
     </div>
-    <div class="service-grid">
-      <article class="service">
-        <div class="service-icon">◈</div>
-        <h3>تصوير البورتريه</h3>
-        <p>صور شخصية تبرز التفاصيل والشخصية بأسلوب فني مميز.</p>
-      </article>
-      <article class="service">
-        <div class="service-icon">✧</div>
-        <h3>تصوير المناسبات</h3>
-        <p>توثيق اللحظات الجميلة والذكريات التي تستحق البقاء.</p>
-      </article>
-      <article class="service">
-        <div class="service-icon">◎</div>
-        <h3>تعديل الصور</h3>
-        <p>معالجة ألوان احترافية وإخراج بصري يليق بصورتك.</p>
-      </article>
+    <div class="card">
+      <h3>الوضع الاحترافي Pro — شرح سريع</h3>
+      <ul>
+        <li><strong>ISO:</strong> خليه 100 بالنهار، وارفعه بالليل بس على قد ما تحتاج.</li>
+        <li><strong>S (الغالق):</strong> للطيور والحركة 1/500 أو أسرع · للشلالات والمية الحريرية 1/10 مع تثبيت الموبايل.</li>
+        <li><strong>EV (تعويض التعريض):</strong> أسرع طريقة: صوّر الغروب بـ ‎-0.7‎ عشان الألوان تشبع، وافتح ‎+0.7‎ للوجوه في الظل.</li>
+        <li><strong>WB (توازن الأبيض):</strong> سيبه Auto غالباً، واختار «غائم» لو الصور طالعة زرقا وباردة.</li>
+        <li><strong>MF (فوكس يدوي):</strong> للماكرو والأجسام القريبة أوي لما الفوكس التلقائي يتلخبط.</li>
+        <li><strong>وضع البورتريه:</strong> حلو للعزل، بس ابعد متر ونص–مترين عن الشخص وخلي وراه مسافة فاضية عشان العزل يطلع طبيعي.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="about">
-  <div class="container about-grid">
-    <div class="about-image">
-      <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=85" alt="مصوّر فوتوغرافي">
+<!-- 5 أنواع التصوير -->
+<section id="types">
+  <div class="sec-head">
+    <span class="num">الدرس ٥</span>
+    <h2>أنواع التصوير — وصفات جاهزة لكل نوع</h2>
+    <p>كل نوع له طبعه وإعداداته. دي أهم الأنواع بوصفة بداية تقدر تبني عليها — وكل نوع له محاكي عملي تحت شرح النوع على طول: جرّب <a href="#lab-street">البورتريه</a> و<a href="#lab-motion">الحركة السريعة</a> و<a href="#lab-stars">نجوم الليل</a> بإيدك قبل ما تنزل تصوّر.</p>
+  </div>
+  <div class="grid2">
+    <article class="card type-card" data-search="طبيعة مناظر غروب نيل بحيرة طيور بلشون">
+      <img src="__IMG_213__" alt="منظر طبيعي وقت الغروب فوق تلال وبحيرة">
+      <div class="inner">
+        <h3>🌿 تصوير الطبيعة والمناظر</h3>
+        <p>الصبر هو العدسة الأهم هنا. روح وقت الساعة الذهبية، اختار نقطة اهتمام واضحة (شجرة وحيدة، طائر، انعكاس على المية)، وخلي الأفق مستقيم دايماً.</p>
+        <p>للطيور زي البلشون: اتحرك ببطء، متعملش حركات مفاجئة، صوّر متتابع، والفوكس على العين، وسيب مساحة قدام الطائر في اتجاه نظره.</p>
+        <div class="recipe"><strong>وصفة بداية:</strong> فتحة f/8–f/11 للمناظر · سرعة 1/500+ للطيور الطايرة · ISO أقل ما يمكن · وضع متتابع Burst</div>
+      </div>
+    </article>
+    <article class="card type-card" data-search="بورتريه اشخاص وجه عزل بوكيه">
+      <img src="__IMG_215__" alt="بورتريه لفتاة في حقل وقت الغروب بإضاءة خلفية دافئة وخلفية معزولة">
+      <div class="inner">
+        <h3>👤 تصوير البورتريه</h3>
+        <p>العين هي البطل. صوّر من مستوى عين الشخص، خلّي النور ناعم (ظل أو ساعة ذهبية)، وبعّد الشخص عن الخلفية عشان العزل يزيد. كلّم اللي بتصوّره وريّحه — التعبير الطبيعي أهم من أي إعداد.</p>
+        <div class="recipe"><strong>وصفة بداية:</strong> فتحة f/1.8–f/2.8 أو وضع بورتريه بالموبايل · سرعة 1/200+ · فوكس على العين الأقرب · عدسة 2x بالموبايل بتجمّل الوجوه أكتر من 1x</div>
+      </div>
+    </article>
+    <article class="card type-card" data-search="افراح فرح زفاف عرسان قاعة زفة رقصة">
+      <img src="__IMG_003__" alt="عروسان في قاعة أفراح وقت الاحتفال">
+      <div class="inner">
+        <h3>💍 تصوير الأفراح في القاعات</h3>
+        <p>الفرح بيحصل مرة واحدة — مفيش إعادة. حضّر قايمة لقطاتك من قبلها: دخول العرسان، الزفة، أول رقصة، تفاصيل (الخواتم، البوكيه، التورتة)، وصورة جماعية منظمة في الآخر.</p>
+        <ul>
+          <li>اشحن بطارياتك وفرّغ كروتك من الليلة اللي قبلها، وخد كارت وبطارية احتياطي.</li>
+          <li>اتفق مع العرسان على مكانك وقت اللحظات المهمة عشان متبقاش واقف قدام الضيوف ولا ضايع بره الكادر.</li>
+          <li>نور القاعة متغير وملوّن: ثبّت توازن الأبيض يدوياً لو الألوان بتتقلب، وارفع ISO بدل ما تنزّل السرعة تحت 1/125.</li>
+          <li>صوّر متتابع في الزفة والرقص — أحلى تعبير بيعدي في ثانية.</li>
+        </ul>
+        <div class="recipe"><strong>وصفة بداية:</strong> فتحة أوسع ما عندك f/1.8–f/2.8 · سرعة 1/125–1/250 · ISO 1600–3200 حسب نور القاعة · فلاش مرتد من السقف لو متاح</div>
+      </div>
+    </article>
+    <article class="card type-card" data-search="ماكرو قريب حشرات ورد قطرة ماء تفاصيل">
+      <img src="__IMG_222__" alt="رسمة ماكرو لقطرة ماء وحشرة صغيرة على ورقة شجرة خضراء">
+      <div class="inner">
+        <h3>🔍 تصوير الماكرو — عالم صغير قريب</h3>
+        <p>قطرة ندى، عين حشرة، تفاصيل وردة. الماكرو بيعلّمك الصبر والدقة: أي اهتزاز صغير بيبان كبير، وعمق الميدان بيبقى مليمترات.</p>
+        <ul>
+          <li>بالموبايل: قرّب بالعدسة الأساسية وفعّل وضع الماكرو لو موجود، أو ركّب عدسة ماكرو خارجية رخيصة بتفرق جداً.</li>
+          <li>ثبّت إيدك أو الموبايل على حاجة ثابتة، واستخدم المؤقّت.</li>
+          <li>أحسن وقت: الصبح بدري (ندى وهدوء وحشرات لسه هادية).</li>
+        </ul>
+        <div class="recipe"><strong>وصفة بداية:</strong> فتحة f/5.6–f/8 عشان التفاصيل تبان · فوكس يدوي MF · نور ناعم من غير فلاش مباشر</div>
+      </div>
+    </article>
+  </div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card" data-search="شارع حياة ناس مدينة وثائقي">
+      <div class="topimg"><img src="__IMG_004__" alt="صورة شارع بالأبيض والأسود لناس ماشية في حارة سوق قديمة حجرية"></div>
+      <h3>🏙️ تصوير الشارع</h3>
+      <p>لقطات عفوية من الحياة اليومية. خليك خفيف وسريع، صوّر من بعيد بعدسة واسعة، واستنى اللحظة عند ركن نوره حلو. احترم خصوصية الناس — ولو حد اعترض، امسح الصورة بابتسامة.</p>
+      <div class="recipe"><strong>وصفة:</strong> f/5.6–f/8 · 1/250+ · ISO تلقائي بحد أقصى 1600</div>
     </div>
-    <div class="about-text">
-      <div class="eyebrow">ABOUT BODA</div>
-      <h2>وراء كل صورة<br><span class="gold">رؤية مختلفة</span></h2>
-      <p>BODA Photography مساحة للإبداع البصري، نهتم فيها بالتفاصيل والضوء واللحظة، لنقدم صورًا تحمل إحساسًا وهوية.</p>
-      <p>هدفنا أن تكون كل صورة أكثر من مجرد لقطة، وأن تظل ذكراها حاضرة مع مرور الوقت.</p>
-      <a href="#contact" class="button">ابدأ حكايتك معنا</a>
+    <div class="card" data-search="طعام اكل منتجات تصوير تجاري">
+      <div class="topimg"><img src="__IMG_226__" alt="تصوير أكل من فوق بأسلوب فلات لاي: مكونات وخضار وفاكهة مرتبة حوالين مساحة فاضية على سطح غامق ونور جانبي ناعم"></div>
+      <h3>🍽️ تصوير الأكل والمنتجات</h3>
+      <p>النور الجانبي من شباك هو سرك. صوّر من زاوية 45° للأطباق ومن فوق (Flat Lay) للمكونات المرتبة. خلفية بسيطة، لون واحد مكرر، ومفيش فلاش مباشر أبداً.</p>
+      <div class="recipe"><strong>وصفة:</strong> f/2.8–f/4 · نور شباك جانبي · ترايبود لو النور قليل</div>
+    </div>
+    <div class="card" data-search="ليل نجوم اضواء مدينة تعريض طويل">
+      <div class="topimg"><img src="__IMG_221__" alt="رسمة لشارع مدينة بالليل بخطوط نور دهبية طويلة من العربيات وكاميرا على ترايبود في المقدمة"></div>
+      <h3>🌙 التصوير الليلي</h3>
+      <p>الليل محتاج ثبات ووقت: ترايبود أساسي، غالق بطيء، وآيزو قليل. جرّب رسم النور بتحريك كشاف، وصوّر المدينة في «الساعة الزرقاء» بعد الغروب بـ ٢٠ دقيقة لما السما تبقى زرقا غامقة وأنوار الشوارع ولّعت.</p>
+      <div class="recipe"><strong>وصفة:</strong> ISO 100 · ثواني طويلة على ترايبود · مؤقّت ثانيتين</div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="sim lab" id="lab-street" data-search="بورتريه وجه عزل بوكيه بعد بؤري محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٢ • بورتريه</span><h3 style="font-size:24px">👤 محاكي البورتريه — شخص واحد قدام الكاميرا</h3></div>
+    <p style="color:var(--muted)">دي صورة بورتريه عادية: شخص واحد باصص للكاميرا على طول. حرّك التلات إعدادات وشوف الصورة نفسها بتتغيّر قدامك زي ما بيحصل في الكاميرا بالظبط: <strong>الفتحة بتدوّب الخلفية حوالين الوش، البعد البؤري بيقرّبك منه وبيضغط الخلفية، والغالق البطيء بيهزّ الحدة.</strong></p>
+    <div class="sim-grid">
+      <div class="lab-preview portrait-stage"><img id="streetBg" src="__IMG_212__" alt="" aria-hidden="true"><img id="streetImg" src="__IMG_212__" alt="صورة بورتريه حقيقية لشاب واحد باصص للكاميرا على طول وخلفه شارع ضبابي"><div class="sim-readout"><span id="streetReadout">50mm · f/2.8 · 1/250</span><span id="streetEv">عزل حلو</span></div></div>
+      <div>
+        <div class="slider-row"><label>العدسة / البعد البؤري <output id="streetFocalOut">50mm</output></label><input type="range" id="streetFocal" min="0" max="3" step="1" value="2"><p class="slider-hint">24mm واسعة: بتقرّبك أوي وبتشوّه ملامح الوش · 50mm طبيعية زي العين · 85mm أجمل عدسة بورتريه: بتقرّب الخلفية وبتدوّبها</p></div>
+        <div class="slider-row"><label>فتحة العدسة <output id="streetApOut">f/2.8</output></label><input type="range" id="streetAp" min="0" max="3" step="1" value="1"><p class="slider-hint">f/1.8 = الخلفية تدوب والوش يعزل تمامًا (بوكيه) · f/8 = الوش والشارع وراه واضحين — بص الخلفية بتتغيّر والوش ثابت حاد</p></div>
+        <div class="slider-row"><label>سرعة الغالق <output id="streetShOut">1/250</output></label><input type="range" id="streetSh" min="0" max="4" step="1" value="3"><p class="slider-hint">الشخص ثابت: 1/125 كفاية لحدة كاملة · أبطأ من 1/60 هزة إيدك إنت هتبهدل الوش حتى لو هو ما اتحركش</p></div>
+        <div class="sim-verdict" id="streetVerdict"></div>
+        <div class="try-steps"><b>نفّذها عملي في بورتريه حقيقي:</b><ol><li>حط الشخص قدام خلفية بعيدة عنه بمترين على الأقل — كل ما الخلفية تبعد، العزل يزيد من غير ما تغيّر أي إعداد.</li><li>استخدم أطول زوم عندك (2x في الموبايل) وارجع خطوتين لورا بدل ما تقرّب بجسمك — الوش هيطلع طبيعي والخلفية هتدوب.</li><li>الفوكس على العين الأقرب دايمًا، وغالق 1/125 أو أسرع، وصوّر ٣–٤ لقطات واختار أحدة تعبير.</li></ol></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim lab" id="lab-motion" data-search="حركة سريعة بانينج تجميد طائر محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٣ • سرعة وتتبّع</span><h3 style="font-size:24px">🏃 محاكي الحركة السريعة — تجميد وبانينج</h3></div>
+    <p style="color:var(--muted)">عندك طريقتين للحركة: <strong>تجمّدها</strong> بغالق سريع جدًا، أو <strong>تحسّس المشاهد بيها</strong> بالبانينج: تتبّع العنصر وانت بتصوّر بغالق متوسط فالخلفية تجري وهو يفضل حاد. جرّب الطريقتين:</p>
+    <div class="sim-grid">
+      <div class="lab-preview motion-stage"><img id="motionBg" src="__IMG_210__" alt="صورة حقيقية لبلشون رمادي بيطير فوق سطح المية"><img class="motion-layer" id="motionGhost2" src="__IMG_210__" alt="" aria-hidden="true"><img class="motion-layer" id="motionGhost1" src="__IMG_210__" alt="" aria-hidden="true"><img class="motion-layer" id="motionBird" src="__IMG_210__" alt="" aria-hidden="true"><div class="sim-readout"><span id="motionReadout">تجميد · 1/2000</span><span id="motionEv">حركة متجمدة ❄️</span></div></div>
+      <div>
+        <div class="chip-btns"><button type="button" class="chip-btn active" id="modeFreeze">❄️ تجميد الحركة</button><button type="button" class="chip-btn" id="modePan">🎥 بانينج (تتبّع)</button></div>
+        
+        <div class="slider-row"><label>سرعة الغالق <output id="motionShOut">1/2000</output></label><input type="range" id="motionSh" min="0" max="6" step="1" value="6"><p class="slider-hint">للتجميد: 1/1600+ للطيور والرياضة · للبانينج: 1/30–1/60 وانت بتتبّع بسلاسة</p></div>
+        <div class="sim-verdict" id="motionVerdict"></div>
+        <div class="try-steps"><b>نفّذها عملي:</b><ol><li><strong>للتجميد:</strong> غالق 1/1600، فوكس مستمر، Burst، وتتبّع الطائر/اللاعب قبل ما يدخل كادرك مش بعده.</li><li><strong>للبانينج:</strong> غالق 1/60، لفّ بوسطك مع العربية/العدّاء بنفس سرعته، دوس في نص الحركة، وكمّل اللفة بعد اللقطة — هتاخد ١٠ محاولات عشان واحدة تظبط، ده طبيعي.</li></ol></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim lab" id="lab-stars" data-search="نجوم ليل سماء عادية محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ١ • الأهم بالليل</span><h3 style="font-size:24px">🌌 محاكي تصوير النجوم — سما عادية زي اللي فوق أي مكان ضلمة</h3></div>
+    <p style="color:var(--muted)">الصورة دي نجوم عادية متناثرة في السما فوق أفق صحراوي — من تصوير بودا نفسه، ودي النجوم اللي أي حد يقدر يصوّرها من مكان ضلمة بموبايله. لعبتها ٣ حاجات: غالق طويل + فتحة واسعة + ترايبود. جرّب تشيل الترايبود أو تقصّر الغالق وشوف النجوم بتختفي أو تتهز إزاي.</p>
+    <div class="sim-grid">
+      <div class="lab-preview"><img id="starImg" src="__IMG_002__" alt="صورة حقيقية لنجوم عادية متناثرة في سماء الليل فوق أفق صحراوي وبرج — من تصوير بودا"><div class="noise-layer" id="starNoise"></div><div class="sim-readout"><span id="starReadout">f/1.8 · 20s · ISO 3200</span><span id="starEv">سماء صافية ✨</span></div></div>
+      <div>
+        <div class="chip-btns" role="group" aria-label="وصفات نجوم جاهزة">
+          <button type="button" class="chip-btn preset-star" data-a="0" data-s="5" data-i="4">وصفة النجوم العادية</button>
+          <button type="button" class="chip-btn preset-star" data-a="0" data-s="3" data-i="3">نجوم كنقط حادة</button>
+          <button type="button" class="chip-btn preset-star" data-a="2" data-s="7" data-i="2">خطوط نجوم Trails</button>
+        </div>
+        <div class="slider-row"><label>فتحة العدسة <output id="starApOut">f/1.8</output></label><input type="range" id="starAp" min="0" max="4" step="1" value="0"><p class="slider-hint">أوسع فتحة عندك هي سر النجوم — كل ما الرقم يصغر، نجوم أكتر تبان</p></div>
+        <div class="slider-row"><label>سرعة الغالق <output id="starShOut">20 ثانية</output></label><input type="range" id="starSh" min="0" max="7" step="1" value="5"><p class="slider-hint">1s = مفيش نجوم تقريبًا · 15–20s = نجوم نقط · 60s+ = النجوم تعمل خطوط بسبب دوران الأرض</p></div>
+        <div class="slider-row"><label>ISO <output id="starIsoOut">3200</output></label><input type="range" id="starIso" min="0" max="4" step="1" value="4"><p class="slider-hint">بالليل لازم ISO عالي، بس فوق 3200 النويز بياكل التفاصيل</p></div>
+        <div class="chip-btns"><button type="button" class="chip-btn active" id="tripodOn">✅ على ترايبود</button><button type="button" class="chip-btn" id="tripodOff">🤚 ماسك بإيدي</button></div>
+        <div class="sim-verdict" id="starVerdict"></div>
+        <div class="try-steps"><b>نفّذها عملي بموبايلك الليلة:</b><ol><li>اخرج لمكان ضلمة بعيد عن أنوار الشارع، وحط الموبايل على ترايبود أو سنّده على حجر ثابت.</li><li>افتح الوضع الاحترافي Pro: ISO 3200، غالق 15–20 ثانية، فوكس يدوي MF على ألمع نجمة لحد ما تبقى نقطة صغيرة حادة.</li><li>فعّل المؤقّت ثانيتين عشان لمسة إيدك متهزش البداية، وصوّر ومتلمسش الموبايل لحد ما يخلّص.</li></ol></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="quote">
-  <div class="container">
-    <h2>Photography is the art of making moments <span class="gold">timeless.</span></h2>
-    <p>Let’s create something timeless.</p>
+<!-- دروس إضافية -->
+<section id="more">
+  <div class="sec-head">
+    <span class="num">دروس إضافية</span>
+    <h2>شرح أكتر — دروس جديدة بصور أمثلة</h2>
+    <p>أربعة دروس بيكمّلوا الصورة: العدسات، تصوير الطيور والحياة البرية، التعريض الطويل، وتصوير الأطفال والحيوانات الأليفة. كل درس بصورة مثال ووصفة جاهزة.</p>
+  </div>
+  <div class="grid2">
+    <article class="card type-card" data-search="عدسات بعد بؤري واسعة تيليفوتو برايم زوم focal lens">
+      <img src="__IMG_224__" alt="رسمة لمجموعة عدسات كاميرا بأحجام مختلفة جنب جسم كاميرا على ترابيزة غامقة بإضاءة ذهبية">
+      <div class="inner">
+        <h3>🔭 العدسات والبعد البؤري — العدسة بترسم الصورة</h3>
+        <p>البعد البؤري (الرقم اللي بالمليمتر mm) هو اللي بيحدد زاوية الرؤية وشكل الصورة، وأحياناً بيفرق أكتر من جسم الكاميرا نفسه:</p>
+        <ul>
+          <li><strong>واسعة (14–35mm)</strong> — في الموبايل هي عدسة 0.6x: بتاخد مساحة كبيرة، ممتازة للمناظر والأماكن الضيقة، بس بتقرّب الحواف وبتشوّه الوشوش لو قرّبت بيها من حد.</li>
+          <li><strong>قياسية (35–50mm)</strong> — عدسة الموبايل الأساسية 1x: شبه رؤية العين الطبيعية، أنضف جودة، وتنفع لكل حاجة تقريباً.</li>
+          <li><strong>تيليفوتو (85mm وأعلى)</strong> — في الموبايل عدسات 2x و3x و5x: بتقرّب البعيد وبتضغط الخلفية وبتعزلها — ملكة البورتريه والطيور والرياضة.</li>
+          <li><strong>برايم (ثابتة) vs زوم:</strong> البرايم بعد بؤري واحد بس فتحة واسعة ونور أكتر وحدة أعلى · الزوم أريح وأسرع في الشغل. ابدأ بالزوم، وهات برايم 50mm f/1.8 لما تيجي تشتري أول عدسة.</li>
+        </ul>
+        <div class="recipe"><strong>قاعدة عملية:</strong> للوجوه استخدم أطول بعد بؤري عندك وابعد خطوتين — النتيجة وش طبيعي وعزل أحلى من أي فلتر.</div>
+      </div>
+    </article>
+  </div>
+    <article class="card type-card" data-search="طيور حياة برية بلشون حيوانات طبيعة صيد">
+      <img src="__IMG_214__" alt="طائر بلشون أبيض واقف في مية هادية وانعكاسه واضح تحتها">
+      <div class="inner">
+        <h3>🦢 تصوير الطيور والحياة البرية — لعبة الصبر</h3>
+        <p>بص على صورة البلشون اللي فوق: الطائر واقف في مية هادية وانعكاسه مرسوم تحتها. صورة زي دي مش حظ — دي صبر وتجهيز:</p>
+        <ul>
+          <li><strong>روح بدري:</strong> الطيور أنشط ما يمكن أول ساعة بعد الشروق، والنور في صالحك كمان.</li>
+          <li><strong>قرّب ببطء وبزحف:</strong> حركات صغيرة ومتقطعة، ومتقربش وانت واقف بطولك — انزل على ركبك أو اقعد، وخليك بين الطائر والشمس لو تقدر.</li>
+          <li><strong>استنّى الانعكاس واللحظة:</strong> المية الهادية الصبح بتعمل مراية طبيعية. ركّز كادرك واصبر لحد ما الطائر يدخل فيه، بدل ما تجري وراه.</li>
+          <li><strong>الفوكس على العين والتصوير متتابع،</strong> وسيب مساحة فاضية قدام الطائر في اتجاه نظره أو طيرانه.</li>
+          <li><strong>احترم الطائر:</strong> لو طار منك مرتين، إنت قريب زيادة. ابعد وخليه هو اللي يقرب.</li>
+        </ul>
+        <div class="recipe"><strong>وصفة بداية:</strong> أطول زوم عندك · فتحة أوسع ما يمكن · 1/500 للواقف و1/2000 للطاير · Burst + فوكس مستمر AF-C لو متاح</div>
+      </div>
+    </article>
+    <article class="card type-card" data-search="تعريض طويل شلال حريري ترايبود خطوط نور long exposure">
+      <img src="__IMG_220__" alt="شلال مصوّر بتعريض طويل فبانت الميّة ناعمة وحريرية وهي نازلة على الصخور">
+      <div class="inner">
+        <h3>🌊 التعريض الطويل — ارسم بالزمن والنور</h3>
+        <p>في صورة الشلال اللي فوق، الميّة باينة حرير ناعم مش قطرات — لأن الغالق فضل مفتوح ثواني والمية اتحركت وهو بيصوّر. نفس الفكرة بتعمل خطوط النور الذهبية في صور شوارع الليل:</p>
+        <ul>
+          <li><strong>الترايبود مش اختياري:</strong> أي اهتزاز في ثواني التصوير بيبوّظ كل حاجة. مفيش ترايبود؟ حط الموبايل على سور أو صخرة ثابتة.</li>
+          <li><strong>المؤقّت ثانيتين</strong> أو ريموت، عشان لمسة إيدك نفسها متهزش أول اللقطة.</li>
+          <li><strong>بالنهار هتحتاج فلتر ND</strong> (نضارة شمس للعدسة) عشان تقدر تبطّئ الغالق من غير ما الصورة تتحرق — أو صوّر وقت الغيم والغروب.</li>
+          <li>بالموبايل: وضع «الليل / Night» بيجمع تعريضات طويلة لوحده، وبعض الموبايلات فيها وضع Light Trails جاهز.</li>
+        </ul>
+        <div class="recipe"><strong>وصفة بداية:</strong> ISO 100 · فتحة f/8–f/11 · غالق 1/4–ثانيتين للشلالات و10–30 ثانية لخطوط نور العربيات · ترايبود + مؤقّت</div>
+      </div>
+    </article>
+    <article class="card type-card" data-search="اطفال حيوانات اليفة قطة كلب عائلة kids pets">
+      <img src="__IMG_227__" alt="رسمة لطفل قاعد على الأرض في جنينة بيصوّر قطة برتقالية بالموبايل من مستواها">
+      <div class="inner">
+        <h3>🐱 تصوير الأطفال والحيوانات الأليفة — انزل لمستواهم</h3>
+        <p>أهم سر في الصورة اللي فوق: الولد نزل قعد على الأرض وبقى في مستوى القطة، مش واقف بيصوّرها من فوق. ده الفرق بين لقطة عادية وصورة تدخل القلب:</p>
+        <ul>
+          <li><strong>انزل لمستوى العين دايماً:</strong> اقعد أو نام على الأرض لو لزم — العالم من مستوى الطفل أو الحيوان أجمل وأقرب.</li>
+          <li><strong>مفيش توجيه ومفيش «ابتسم»:</strong> سيبهم يلعبوا ويتحركوا، وخليك إنت جاهز. اللحظات العفوية هي الكنز.</li>
+          <li><strong>سرعة غالق عالية وتصوير متتابع:</strong> الأطفال والحيوانات مبيقفوش — 1/500 على الأقل وصوّر كتير واختار بعدين.</li>
+          <li><strong>خلي حد يلفت انتباههم</strong> بلعبة أو صوت من وراك، عشان يبصوا ناحية الكاميرا طبيعي من غير ما يمثّلوا.</li>
+          <li>نور شباك أو ظل ناعم، ومن غير فلاش مباشر في وشوشهم أبداً.</li>
+        </ul>
+        <div class="recipe"><strong>وصفة بداية:</strong> غالق 1/500+ · فتحة واسعة أو وضع بورتريه · فوكس على العين · Burst شغال على طول</div>
+      </div>
+    </article>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="sim lab" id="lab-focal" data-search="بعد بؤري زوم عدسات تيليفوتو محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٤</span><h3 style="font-size:24px">🔭 محاكي البعد البؤري والزوم</h3></div>
+    <p style="color:var(--muted)">اسحب الزوم وشوف البلشون بيقرب بجد: الزوم هنا بيقصّ من نفس الصورة الحقيقية عالية الدقة وبيقرّبك من راس البلشون وعينه، فالتفاصيل اللي بتبان هي تفاصيل الصورة نفسها — والمربّع الصغير اللي تحت بيوريك الجزء اللي إنت شايفه دلوقتي من الكادر الأصلي. ده الفرق بين عدسات موبايلك 0.6x و1x و5x:</p>
+    <div class="sim-grid">
+      <div class="lab-preview zoom-stage"><img id="focalImg" src="__IMG_225__" alt="صورة حقيقية عالية الدقة لبلشون رمادي واقف في المية بين الأعشاب"><div class="zoom-map" aria-hidden="true"><img src="__IMG_225__" alt=""><i id="zoomFrame"></i></div><div class="sim-readout"><span id="focalReadout">1x · 26mm</span><span id="focalCrop">الكادر كامل ١٠٠٪</span></div></div>
+      <div>
+        <div class="slider-row"><label>الزوم / البعد البؤري <output id="focalOut">1x</output></label><input type="range" id="focalRange" min="0" max="4" step="1" value="1"><p class="slider-hint">0.6x واسعة للمكان · 1x طبيعية · 2x–5x تيليفوتو للطيور والبورتريه من بعيد</p></div>
+        <div class="sim-verdict" id="focalVerdict"></div>
+        <div class="try-steps"><b>جرّب عملي:</b> صوّر نفس العنصر بـ 0.6x و1x و2x وانت واقف مكانك، وقارن: أنهي واحدة الخلفية فيها أقرب وأجمل؟ وبعدين صوّره بـ 1x وانت قرّبت برجلك — لاحظ الفرق في الشكل.</div>
+      </div>
+    </div>
+
+  <div class="sim lab" id="lab-longexp" data-search="تعريض طويل شلال حريري ترايبود محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٦</span><h3 style="font-size:24px">🌊 محاكي التعريض الطويل — الشلال الحريري</h3></div>
+    <p style="color:var(--muted)">بطّئ الغالق وشوف المية بتتحول لحرير. وجرّب تبطّئ وانت من غير ترايبود عشان تشوف ليه التثبيت شرط أساسي:</p>
+    <div class="sim-grid">
+      <div class="lab-preview"><img id="wfImg" src="__IMG_216__" alt="صورة حقيقية لشلال وميته نازلة على صخور غامقة"><div class="sim-readout"><span id="wfReadout">1/250 · مية طبيعية</span><span id="wfEv">قطرات واضحة</span></div></div>
+      <div>
+        <div class="slider-row"><label>سرعة الغالق <output id="wfOut">1/250</output></label><input type="range" id="wfRange" min="0" max="5" step="1" value="1"><p class="slider-hint">1/500 قطرات متجمدة · 1/4 بداية الحرير · ثانيتين حرير كامل</p></div>
+        <div class="chip-btns"><button type="button" class="chip-btn active" id="wfTripodOn">✅ على ترايبود</button><button type="button" class="chip-btn" id="wfTripodOff">🤚 بإيدي</button></div>
+        <div class="sim-verdict" id="wfVerdict"></div>
+        <div class="try-steps"><b>جرّب عملي:</b> على حنفية أو دش أو أي مية جارية: ثبّت الموبايل، Pro، ISO 100، غالق 1/4 وبعدين ثانيتين، وقارن شكل المية في الصورتين.</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section contact" id="contact">
-  <div class="container">
-    <div class="section-heading">
-      <small>GET IN TOUCH</small>
-      <h2>خلينا نبدأ <span class="gold">حكايتك</span></h2>
+
+
+
+
+<!-- 6 التعديل -->
+<section id="editing" data-search="تعديل ايديت لايت روم الوان قص تشبع فلاتر">
+  <div class="sec-head">
+    <span class="num">الدرس ٦</span>
+    <h2>التعديل: لمسة أخيرة، مش عملية إنقاذ</h2>
+    <p>الصورة الحلوة بتتعمل في الكاميرا، والتعديل بيكمّلها. اسحب السلايدر وقارن: قبل (خام وباهت) وبعد (ألوان وتوازن مظبوطين) — من غير مبالغة.</p>
+  </div>
+  <div class="ba" id="baBox">
+    <span class="ba-tag before">قبل</span><span class="ba-tag after">بعد</span>
+    <img class="base" src="__IMG_213__" alt="نفس منظر الغروب قبل التعديل بألوان باهتة">
+    <div class="after"><img src="__IMG_213__" alt="نفس منظر الغروب بعد التعديل بألوان مشبعة وتباين أوضح"></div>
+  </div>
+  <input type="range" id="baRange" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد التعديل" style="width:100%;accent-color:var(--amber);min-height:36px">
+  <div class="grid3">
+    <div class="card"><h3>ترتيب التعديل الصح</h3><ul><li>١- قصّ واستقامة الأفق</li><li>٢- التعريض وتوازن الأبيض</li><li>٣- التباين والهايلايت والظلال</li><li>٤- الألوان والتشبع باعتدال</li><li>٥- الحدة وتقليل النويز آخر حاجة</li></ul></div>
+    <div class="card"><h3>أدوات مجانية كفاية جداً</h3><ul><li><strong>Lightroom Mobile</strong> — الأقوى للتعريض والألوان والأقنعة</li><li><strong>Snapseed</strong> — سهل وممتاز للتعديلات الموضعية</li><li><strong>تطبيق صور الموبايل نفسه</strong> — يكفي للقص والاستقامة ولمسات سريعة</li></ul></div>
+    <div class="card"><h3>علامات المبالغة</h3><ul><li>سما زرقا لدرجة غير طبيعية</li><li>بشرة برتقالية أو ناعمة زي البلاستيك</li><li>هالات بيضا حوالين المباني من زيادة الحدة</li><li>القاعدة: لو حد لاحظ «التعديل» قبل الصورة، قلّله للنص</li></ul></div>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="sim lab" id="lab-editing" data-search="تعديل حي الوان تعريض تشبع محاكي">
+    <div class="lab-head"><span class="lab-badge">محاكي ٧</span><h3 style="font-size:24px">🎨 مختبر التعديل الحي — عدّل بإيدك</h3></div>
+    <p style="color:var(--muted)">ده نفس اللي بيحصل في Lightroom: حرّك التعريض والتباين والتشبع والدفء وشوف الصورة بتتظبط — وجرّب توصل للمبالغة عشان تعرف حدّك فين:</p>
+    <div class="sim-grid">
+      <div class="lab-preview"><img id="editImg" src="__IMG_000__" alt="صورة حقيقية لغروب ملون فوق بحيرة وجبال وانعكاسه على المية"><div class="sim-readout"><span>عدّل بالسلايدرز 👉</span><span id="editEv">أصلي</span></div></div>
+      <div>
+        <div class="chip-btns"><button type="button" class="chip-btn edit-preset" data-p="natural">طبيعي</button><button type="button" class="chip-btn edit-preset" data-p="cinema">سينمائي دافئ</button><button type="button" class="chip-btn edit-preset" data-p="sunset">غروب مشبع</button><button type="button" class="chip-btn edit-preset" data-p="reset">↩️ إعادة ضبط</button></div>
+        <div class="slider-row"><label>التعريض <output id="expOut">0</output></label><input type="range" id="editExp" min="-40" max="40" value="0"></div>
+        <div class="slider-row"><label>التباين <output id="conOut">0</output></label><input type="range" id="editCon" min="-40" max="40" value="0"></div>
+        <div class="slider-row"><label>التشبع <output id="satOut">0</output></label><input type="range" id="editSat" min="-60" max="80" value="0"></div>
+        <div class="slider-row"><label>الدفء <output id="warmOut">0</output></label><input type="range" id="editWarm" min="-30" max="30" value="0"></div>
+        <div class="sim-verdict" id="editVerdict">ابدأ دايمًا بالتعريض، وبعدين التباين، والألوان آخر حاجة وباعتدال.</div>
+      </div>
     </div>
-    <p>عندك فكرة لجلسة تصوير أو محتاج خدمة تعديل صور؟ يسعدنا تواصلك معنا.</p>
-    <a class="button" href="https://www.instagram.com/bodaya.23/" target="_blank" rel="noopener">تواصل عبر Instagram ↗</a>
-    <p class="social" dir="ltr">@bodaya.23</p>
   </div>
 </section>
+
+<!-- ورقة الغش -->
+<section id="cheatsheet" data-search="اعدادات جاهزة جدول ملخص سريع">
+  <div class="sec-head">
+    <span class="num">مرجع سريع</span>
+    <h2>ورقة الإعدادات الجاهزة</h2>
+    <p>نقطة بداية لكل موقف — ظبط منها حسب النور اللي قدامك.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الموقف</th><th>الفتحة</th><th>الغالق</th><th>ISO</th><th>ملحوظة</th></tr></thead>
+      <tbody>
+        <tr><td>منظر طبيعي بالنهار</td><td>f/8 – f/11</td><td>1/125+</td><td>100</td><td>أفق مستقيم + قاعدة أثلاث</td></tr>
+        <tr><td>طائر واقف (بلشون)</td><td>أوسع فتحة</td><td>1/500</td><td>100–400</td><td>فوكس على العين + Burst</td></tr>
+        <tr><td>طائر طاير / رياضة</td><td>أوسع فتحة</td><td>1/1600 – 1/2500</td><td>حسب النور</td><td>تتبّع الحركة وانت بتصوّر</td></tr>
+        <tr><td>بورتريه بالنهار</td><td>f/1.8 – f/2.8</td><td>1/250+</td><td>100</td><td>ظل أو ساعة ذهبية</td></tr>
+        <tr><td>فرح في قاعة</td><td>f/1.8 – f/2.8</td><td>1/125 – 1/250</td><td>1600–3200</td><td>فلاش مرتد + Burst في الزفة</td></tr>
+        <tr><td>ماكرو</td><td>f/5.6 – f/8</td><td>1/200+</td><td>100–400</td><td>فوكس يدوي + تثبيت</td></tr>
+        <tr><td>ليل ومدينة</td><td>f/8</td><td>ثواني (ترايبود)</td><td>100</td><td>الساعة الزرقاء أجمل وقت</td></tr>
+        <tr><td>شلال حريري</td><td>f/11 – f/16</td><td>1/4 – ثانيتين</td><td>100</td><td>ترايبود أساسي + مؤقّت</td></tr>
+        <tr><td>خطوط نور بالليل</td><td>f/8 – f/11</td><td>10 – 30 ثانية</td><td>100</td><td>ترايبود + مؤقّت، والعربيات هي اللي بترسم</td></tr>
+        <tr><td>أطفال وحيوانات أليفة</td><td>أوسع فتحة</td><td>1/500+</td><td>حسب النور</td><td>انزل لمستوى عينهم + Burst</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- أخطاء -->
+<section id="mistakes" data-search="اخطاء شائعة اهتزاز مهزوز مشاكل حلول">
+  <div class="sec-head">
+    <span class="num">تنبيهات</span>
+    <h2>أشهر ٦ أخطاء — وحل كل واحد</h2>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>١- الصورة مهزوزة</h3><p>السبب غالباً غالق بطيء مع نور قليل. الحل: ارفع ISO، قرّب من النور، ثبّت إيدك/الموبايل، أو ارفع سرعة الغالق فوق 1/125 للحركة العادية.</p></div>
+    <div class="card"><h3>٢- الصورة غامقة أو محروقة</h3><p>راقب تعويض التعريض EV، ودوس على الشاشة على أهم عنصر. في الشمس القوية صوّر في الظل، وفي الغروب قلّل EV لـ ‎-0.7‎.</p></div>
+    <div class="card"><h3>٣- الأفق مايل</h3><p>فعّل الشبكة وخط الأفق في الكاميرا، ولو حصل، الاستقامة أول خطوة في التعديل.</p></div>
+    <div class="card"><h3>٤- الفوكس على الخلفية</h3><p>الموبايل اختار العنصر الغلط. دوس بإصبعك على العنصر المهم واقفل الفوكس بضغطة طويلة قبل اللقطة.</p></div>
+    <div class="card"><h3>٥- زوم رقمي يدمر الجودة</h3><p>قرّب بجسمك، أو صوّر بالعدسة الأساسية وقصّ بعدين — النتيجة أنضف بكتير.</p></div>
+    <div class="card"><h3>٦- تعديل مبالغ فيه</h3><p>ارجع بص على الصورة بعد ساعة بعيون مرتاحة. لو الألوان «بتصرخ»، قلّل التشبع والتباين للنص.</p></div>
+  </div>
+</section>
+
+<!-- خطة التدريب -->
+<section id="plan" data-search="خطة تدريب 30 يوم تحدي ممارسة تعلم">
+  <div class="sec-head">
+    <span class="num">الدرس ٧</span>
+    <h2>خطة تدريب ٣٠ يوم</h2>
+    <p>التصوير مهارة إيد وعين — بتتبني بالتكرار، مش بالقراية بس. مهمة صغيرة كل يوم:</p>
+  </div>
+  <div class="card">
+    <ul class="checklist">
+      <li><span class="tick">١</span><div><b>الأسبوع الأول — عينك والكاميرا</b><span>يوم ١: ٢٠ صورة لمكان واحد من زوايا مختلفة · يوم ٢: نفس المشهد في ٣ أوقات من اليوم · يوم ٣: فعّل الشبكة وصوّر بقاعدة الأثلاث بس · يوم ٤: جرّب الوضع الاحترافي Pro وبدّل ISO بس · يوم ٥: بدّل سرعة الغالق بس على مية جارية أو عربية ماشية · يوم ٦: بدّل الفتحة/وضع البورتريه على نفس العنصر · يوم ٧: اختار أحسن ٣ صور من الأسبوع وقول لنفسك ليه هم الأحسن.</span></div></li>
+      <li><span class="tick">٢</span><div><b>الأسبوع الثاني — النور والتكوين</b><span>صوّر نفس العنصر بنور أمامي وجانبي وخلفي · دور على خطوط قائدة في شارعك · صوّر من تحت ومن فوق · املأ الكادر بعنصر واحد قريب · جرّب إطار جوه إطار من شباك أو باب.</span></div></li>
+      <li><span class="tick">٣</span><div><b>الأسبوع الثالث — تخصصك</b><span>اختر نوعك المفضل (طبيعة، بورتريه، ماكرو…) واعمل ٥ جلسات فيه. للطبيعة: اخرج وقت الغروب ٣ مرات لنفس المكان ولاحظ الفرق. للبورتريه: صوّر ٣ أشخاص مختلفين بنور شباك.</span></div></li>
+      <li><span class="tick">٤</span><div><b>الأسبوع الرابع — التعديل والنشر</b><span>عدّل ٥ صور قديمة من أول وجديد بالترتيب الصح · اعمل مقارنة قبل/بعد · اختار أحسن ١٠ صور في الشهر واعرضهم على حد بتثق في ذوقه وخد رأيه بصراحة · حدد أكتر غلطة بتتكرر عندك وحطها هدف الشهر الجاي.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- اختبار -->
+<section id="quiz" data-search="اختبار اسئلة امتحان">
+  <div class="sec-head">
+    <span class="num">اختبر نفسك</span>
+    <h2>اختبار سريع — ٧ أسئلة</h2>
+    <p>اختار إجابة كل سؤال وهتعرف نتيجتك فوراً.</p>
+  </div>
+  <div id="quizBox"></div>
+  <p class="quiz-score" id="quizScore"></p>
+</section>
+
+<!-- أسئلة شائعة -->
+<section id="faq" data-search="اسئلة شائعة كاميرا ولا موبايل ابدا ازاي">
+  <div class="sec-head"><span class="num">أسئلة شائعة</span><h2>اللي كل مبتدئ بيسأله</h2></div>
+  <details><summary>أبدأ بموبايل ولا لازم كاميرا؟</summary><p>ابدأ بموبايلك فوراً. أساسيات النور والتكوين والتعريض هي نفسها في الاتنين، والموبايل بيخليك تتدرب كل يوم. اشترِ كاميرا لما تحس إن الموبايل بقى بيقيّدك في حاجة محددة (زوم للطيور، نور قاعات ضعيف، عدسات قابلة للتبديل) — مش قبل كده.</p></details>
+  <details><summary>ليه صوري مش حادة زي صور المحترفين؟</summary><p>غالباً واحد من أربعة: اهتزاز (ثبّت وارفع السرعة)، فوكس غلط (دوس على العنصر المهم)، عدسة مش نضيفة، أو زوم رقمي. وجرّب تصوّر في نور أحسن — الحدة بتولد من النور.</p></details>
+  <details><summary>إيه أول حاجة أتعلمها لو وقتي قليل؟</summary><p>بالترتيب: ١) نضّف العدسة وثبّت إيدك ٢) فعّل الشبكة واستخدم قاعدة الأثلاث ٣) صوّر في الساعة الذهبية ٤) دوس على الشاشة للفوكس والتعريض. الأربع خطوات دول وحدهم هيرفعوا صورك فوراً.</p></details>
+  <details><summary>أصوّر RAW ولا JPEG؟</summary><p>JPEG أخف وأسرع ويكفي أغلب الوقت. RAW بيحفظ معلومات أكتر وينقذك في النور الصعب (قاعات، غروب قوي) بس ملفاته كبيرة وبيحتاج تعديل. جرّب RAW في الجلسات المهمة بس لحد ما تتعود.</p></details>
+  <details><summary>إزاي أطوّر عيني كمصوّر؟</summary><p>اتفرج على صور بتحبها واسأل: النور جاي منين؟ العنصر المهم فين في الكادر؟ ليه الصورة دي شدتّني؟ وبعدين حاول تقلّدها بنفسك. التقليد الواعي أسرع مدرسة.</p></details>
+</section>
+
+<!-- معرض الأعمال -->
+<section id="gallery" data-search="معرض اعمالي اعمال صور شغل portfolio gallery بلشون نيل طيور قطط طبيعة مدينة ليل نجوم ماكرو بورتريه">
+  <div class="sec-head centered">
+    <span class="sec-kicker">Our Portfolio</span>
+    <h2>معرض <span class="gold">أعمالنا</span></h2>
+    <p>٢٠٥ صورة من شغلي الأصلي، متقسمة في ٦ فولدرات على حسب محتواها. دوس على أي فولدر عشان يفتح ويعرض صوره، ودوس على أي صورة عشان تشوفها كبيرة.</p>
+  </div>
+  <div class="folder-grid" id="folderGrid" role="group" aria-label="فولدرات المعرض">
+    <button type="button" class="folder-card" data-folder="nature">
+      <img src="__IMG_145__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>🌿 طبيعة ومناظر</b><span>٥٣ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+    <button type="button" class="folder-card" data-folder="night">
+      <img src="__IMG_028__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>🌙 تصوير ليلي ونجوم</b><span>٢٠ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+    <button type="button" class="folder-card" data-folder="macro">
+      <img src="__IMG_111__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>🔍 ماكرو وتفاصيل</b><span>٣٢ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+    <button type="button" class="folder-card" data-folder="wildlife">
+      <img src="__IMG_116__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>🦢 طيور وحيوانات</b><span>٥٢ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+    <button type="button" class="folder-card" data-folder="city">
+      <img src="__IMG_159__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>🏙️ مدينة وشارع</b><span>٣٩ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+    <button type="button" class="folder-card" data-folder="people">
+      <img src="__IMG_006__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>👤 ناس وبورتريه</b><span>٩ صور</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
+  </div>
+  <div id="folderView" hidden>
+    <div class="folder-view-head">
+      <button type="button" class="btn ghost" id="folderBack">→ كل الفولدرات</button>
+      <h3 id="folderTitle"></h3>
+      <span class="folder-count" id="folderCount"></span>
+    </div>
+  <div class="g-grid" id="galleryGrid">
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_145__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_139__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_101__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_017__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_028__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_159__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_160__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_012__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_026__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_015__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_065__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_111__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_031__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_140__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_150__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_148__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_102__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_113__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_099__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_158__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_131__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_130__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_125__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_154__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_016__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_162__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_025__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_072__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_068__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_092__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_022__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_027__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_075__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_116__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_107__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_054__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_070__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_118__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_044__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_006__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_161__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_084__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_142__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_085__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_205__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_083__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_019__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_089__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_018__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_112__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_138__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_050__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_020__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_149__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_181__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_119__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_170__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_166__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_169__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_114__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_045__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_133__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_078__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_007__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_093__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_080__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_151__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_096__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_108__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_103__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_144__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_164__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_204__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_178__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_186__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_187__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_185__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_177__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_193__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_188__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_179__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_183__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_184__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_180__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_043__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_037__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_196__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_010__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_192__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_190__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_176__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_038__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_189__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_008__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_032__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_009__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_146__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_049__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_153__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_048__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_155__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_165__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_174__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_046__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_175__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_152__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_143__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_173__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_047__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_172__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_033__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_128__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_126__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_039__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_067__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_202__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_077__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_087__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_097__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_060__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_163__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_066__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_203__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_200__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_040__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_207__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_115__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_011__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_124__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_057__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_052__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_053__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_058__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_059__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_064__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_082__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_117__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_109__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_134__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_023__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_073__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_100__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_147__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_091__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_132__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_074__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_121__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_129__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_098__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_094__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_120__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_171__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_122__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_167__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_137__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_197__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_127__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_024__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_168__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_042__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_071__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_088__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_105__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_081__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_104__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_086__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_069__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_194__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_195__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_191__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_062__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_079__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_051__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_208__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_206__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_005__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_034__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_198__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_036__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_014__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_029__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_156__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_076__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_035__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_182__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_110__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_041__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_095__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_055__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_141__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="people" tabindex="0">
+      <img data-src="__IMG_199__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_201__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_136__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_106__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_209__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_061__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_063__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_157__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_135__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_056__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="city" tabindex="0">
+      <img data-src="__IMG_021__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="night" tabindex="0">
+      <img data-src="__IMG_030__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="macro" tabindex="0">
+      <img data-src="__IMG_090__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="wildlife" tabindex="0">
+      <img data-src="__IMG_123__" alt="صورة من معرض أعمال بودا">
+    </figure>
+    <figure class="g-item" data-cat="nature" tabindex="0">
+      <img data-src="__IMG_013__" alt="صورة من معرض أعمال بودا">
+    </figure>
+  </div>
+  </div>
+  <div class="cta-row" style="margin-top:18px">
+    <a class="btn wa" href="https://wa.me/201069897614" target="_blank" rel="noopener">💬 كلمني واتساب</a>
+    <a class="btn ghost" href="#service">أسعار تعديل الصور</a>
+  </div>
+</section>
+
+<!-- خدمة تعديل الصور -->
+<section id="service" data-search="تعديل صور خدمة اسعار كلمني واتساب حجز edit retouch">
+  <div class="sec-head">
+    <span class="num">خدمة مدفوعة</span>
+    <h2>عايز تعدّل صورك؟ <span class="gold">كلّمني واتساب</span></h2>
+    <p>ابعتهالي على الواتساب وأنا أعدّلها لك باحتراف: تحسين الإضاءة والألوان والحدة، وإزالة الشوائب، ولمسة سينمائية طبيعية من غير مبالغة — بنفس أسلوب التعديل اللي اتعلمته في درس التعديل هنا.</p>
+  </div>
+  <div class="grid2">
+    <div class="card price-card">
+      <h3>📸 صورة واحدة</h3>
+      <div class="price-big">٢٥ <small>جنيه</small></div>
+      <p>تعديل كامل لصورة واحدة: إضاءة وألوان وحدة وتنضيف شوائب.</p>
+      <a class="btn wa" href="https://wa.me/201069897614" target="_blank" rel="noopener">💬 كلمني واتساب</a>
+    </div>
+    <div class="card price-card">
+      <h3>🖼️ باقة ١٠ صور</h3>
+      <div class="price-big">١٥٠ <small>جنيه</small></div>
+      <p>تعديل ١٠ صور بنفس الأسلوب الموحّد — أنسب حاجة لجلسة تصوير كاملة أو صور فرح.</p>
+      <span class="price-save">بتوفّر ١٠٠ جنيه عن سعر الصورة لوحدها</span>
+      <div style="height:12px"></div>
+      <a class="btn wa" href="https://wa.me/201069897614" target="_blank" rel="noopener">💬 كلمني واتساب</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>إزاي بنشتغل؟</h3>
+    <ul>
+      <li>١- دوس زرار «كلمني واتساب» وابعتهالي الصور الأصلية بجودتها الكاملة (مش سكرين شوت).</li>
+      <li>٢- قولي الأسلوب اللي عايزه: طبيعي، دافئ، سينمائي… أو سيب الاختيار عليّا.</li>
+      <li>٣- هبعتلك الصور المعدّلة جاهزة للنشر أو الطباعة.</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn wa" href="https://wa.me/201069897614" target="_blank" rel="noopener">💬 كلمني واتساب دلوقتي</a>
+      <a class="btn ghost" href="#gallery">شوف الأمثلة الأول</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة بحجم كبير">
+  <button type="button" id="lightboxClose" aria-label="إغلاق">✕</button>
+  <img id="lightboxImg" src="__IMG_145__" alt="صورة من معرض أعمال بودا">
+</div>
 
 </main>
 
 <footer>
-  <a href="#home" class="brand">BODA<span>.</span></a>
-  <p>© 2026 BODA Photography. All Rights Reserved.</p>
-  <p>Made with passion for photography.</p>
+  <div class="wrap">
+    <div class="foot-sign" aria-hidden="true"><i></i><span><strong>BODA</strong> PHOTOGRAPHY</span><i></i></div>
+    <p><strong>A.R. Lens</strong> — شرح التصوير كله: دليل تعليمي عربي للتصوير بالكاميرا والموبايل: تعريض، إضاءة، تكوين، طبيعة، بورتريه، أفراح، ماكرو، وتعديل.</p>
+    <p>الصور الفوتوغرافية المستخدمة كأمثلة تعليمية: منظر الغروب من Laurent Photography، والبورتريه من Martinez Portraits عبر Pixieset، وصورة القاعة من Pro360، والبلشون وانعكاسه عبر Pexels، ولقطة الغروب بالموبايل عبر Blacklane، وصورة الشارع عبر 35photo، وفلات لاي الأكل عبر YummyPic، والشلال الحريري عبر Fine Art America، وبورتريه مختبر البورتريه عبر Grapsan، وصورة نجوم مختبر الليل من تصوير بودا نفسه ومن معرض أعماله هنا. الرسومات التوضيحية (المصوّر والبلشون، والماكرو، والعدسات، ونور الليل، والنور الخلفي، والطفل والقطة) رسوم مُعدّة خصيصاً لهذا الدليل.</p>
+    <p>أحسن طريقة تستفيد: افتح درس، وجرّب اللي فيه بموبايلك في نفس اليوم. 📸</p>
+    <p>للتواصل وطلب تعديل الصور: <a href="https://wa.me/201069897614" target="_blank" rel="noopener"><strong>كلمني واتساب</strong></a></p>
+  </div>
 </footer>
 
-<!-- نافذة المعرض الداخلي -->
-<div class="gallery-modal" id="galleryModal">
-
-  <div class="modal-header">
-    <button onclick="closeGallery()">← رجوع</button>
-    <span class="brand">BODA<span>.</span></span>
-    <button onclick="closeGallery()">✕ إغلاق</button>
-  </div>
-
-  <div class="modal-title">
-    <small class="gold">BODA PHOTOGRAPHY</small>
-    <h2 id="galleryTitle"></h2>
-    <p>مجموعة من أعمالنا الفوتوغرافية</p>
-  </div>
-
-  <div class="gallery-photos" id="galleryPhotos"></div>
-
-</div>
-
-<!-- نافذة تكبير الصورة -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" aria-label="إغلاق">×</button>
-  <img id="lightboxImage" src="" alt="صورة مكبرة" onclick="event.stopPropagation()">
-</div>
-
+<script src="assets/imgs-01.js"></script>
+<script src="assets/imgs-02.js"></script>
+<script src="assets/imgs-03.js"></script>
+<script src="assets/imgs-04.js"></script>
+<script src="assets/imgs-05.js"></script>
+<script src="assets/imgs-06.js"></script>
+<script src="assets/imgs-07.js"></script>
+<script src="assets/imgs-08.js"></script>
+<script src="assets/imgs-09.js"></script>
+<script src="assets/imgs-10.js"></script>
 <script>
-
-// صور المعارض
-const galleries = {
-
-  camera: {
-    title: "عالم التصوير",
-    images: [
-      "photo-1516035069371-29a1b244cc32",
-      "photo-1519183071298-a2962be90b8e",
-      "photo-1502982720700-bfff97f2ecac",
-      "photo-1516728778615-2d590ea1855e"
-    ]
-  },
-
-  nature: {
-    title: "الطبيعة والمناظر",
-    images: [
-      "photo-1470252649378-9c29740c9fa8",
-      "photo-1470770841072-f978cf4d019e",
-      "photo-1500530855697-b586d89ba3ee",
-      "photo-1441974231531-c6227db76b6e"
-    ]
-  },
-
-  portrait: {
-    title: "البورتريه",
-    images: [
-      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_000000000c687246b6f06eb0280e9a6b.png",
-      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000ae607246bd186868fe25280f.png",
-      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000b064720abffe9eaa2eb1ecd3.png",
-      "https://raw.githubusercontent.com/boda2322003a7a-boop/boda-photography/main/file_00000000bbf47246a8cb96b38ca00647.png"
-    ]
-  },
-
-  street: {
-    title: "الشارع والسفر",
-    images: [
-      "photo-1500530855697-b586d89ba3ee",
-      "photo-1470770841072-f978cf4d019e",
-      "photo-1519608487953-e999c86e7455",
-      "photo-1464822759023-fed622ff2c3b"
-    ]
-  },
-
-  events: {
-    title: "المناسبات",
-    images: [
-      "photo-1519741497674-611481863552",
-      "photo-1537633552985-df8429e8048b",
-      "photo-1511285560929-80b456fea0bc",
-      "photo-1519225421980-715cb0215aed"
-    ]
-  },
-
-  creative: {
-    title: "لحظات إبداعية",
-    images: [
-      "photo-1490730141103-6cac27aaab94",
-      "photo-1470252649378-9c29740c9fa8",
-      "photo-1500534623283-312aade485b7",
-      "photo-1470770841072-f978cf4d019e"
-    ]
-  }
-
-};
-
-// فتح القسم المختار
-function openGallery(category) {
-
-  const gallery = galleries[category];
-
-  if (!gallery) return;
-
-  document.getElementById("galleryTitle").textContent = gallery.title;
-
-  const container = document.getElementById("galleryPhotos");
-
-  container.innerHTML = "";
-
-  gallery.images.forEach((photo) => {
-
-    const imageUrl = photo.startsWith("http")
-      ? photo
-      : "https://images.unsplash.com/" + photo + "?auto=format&fit=crop&w=1000&q=85";
-
-    const button = document.createElement("button");
-
-    const img = document.createElement("img");
-
-    img.src = imageUrl;
-    img.alt = gallery.title;
-    img.loading = "lazy";
-
-    button.appendChild(img);
-
-    button.addEventListener("click", function() {
-      openLightbox(imageUrl);
-    });
-
-    container.appendChild(button);
-
-  });
-
-  document.getElementById("galleryModal").classList.add("active");
-
-  document.body.style.overflow = "hidden";
-
-  window.scrollTo(0,0);
-
-}
-
-// إغلاق المعرض والرجوع
-function closeGallery() {
-
-  document.getElementById("galleryModal").classList.remove("active");
-
-  document.body.style.overflow = "";
-
-}
-
-// تكبير الصورة
-function openLightbox(imageUrl) {
-
-  document.getElementById("lightboxImage").src = imageUrl;
-
-  document.getElementById("lightbox").classList.add("active");
-
-}
-
-// إغلاق الصورة المكبرة
-function closeLightbox() {
-
-  document.getElementById("lightbox").classList.remove("active");
-
-  document.getElementById("lightboxImage").src = "";
-
-}
-
-// إغلاق النوافذ بزر الرجوع
-document.addEventListener("keydown", function(event) {
-
-  if (event.key === "Escape") {
-
-    if (document.getElementById("lightbox").classList.contains("active")) {
-      closeLightbox();
-    } else if (document.getElementById("galleryModal").classList.contains("active")) {
-      closeGallery();
+// ===== Smart header: hide on scroll down, show on scroll up =====
+var topnav = document.querySelector('.topnav');
+var lastScrollY = window.scrollY || window.pageYOffset || 0;
+var navTicking = false;
+var upDistance = 0; // accumulated upward scroll since the header hid
+var NAV_SHOW_UP_DISTANCE = 160; // header returns only after a long, strong scroll up
+function handleNavScroll(){
+  var y = window.scrollY || window.pageYOffset || 0;
+  if (!topnav) { navTicking = false; return; }
+  var dy = y - lastScrollY;
+  if (y <= 10) {
+    // Always visible at the very top of the page
+    topnav.classList.remove('nav-hidden');
+    upDistance = 0;
+  } else if (document.body.classList.contains('menu-open')) {
+    // Keep the header (and its menu button) in place while the drawer is open
+    topnav.classList.remove('nav-hidden');
+    upDistance = 0;
+  } else if (dy > 3) {
+    // Scrolling down: reset the upward counter, hide once past the hero top area
+    upDistance = 0;
+    if (y > 140) topnav.classList.add('nav-hidden');
+  } else if (dy < -3) {
+    // Scrolling up: small upward moves do nothing — accumulate distance and
+    // only bring the header back after a long, deliberate scroll up
+    upDistance += -dy;
+    if (upDistance >= NAV_SHOW_UP_DISTANCE) {
+      topnav.classList.remove('nav-hidden');
+      upDistance = 0;
     }
-
   }
+  lastScrollY = y;
+  navTicking = false;
+}
+window.addEventListener('scroll', function(){
+  if (!navTicking) { navTicking = true; window.requestAnimationFrame(handleNavScroll); }
+}, { passive: true });
+if (topnav) {
+  topnav.addEventListener('focusin', function(){ topnav.classList.remove('nav-hidden'); });
+  topnav.addEventListener('mouseenter', function(){ if ((window.scrollY || 0) > 10) topnav.classList.remove('nav-hidden'); });
+}
 
+// ===== Side menu (hamburger) =====
+var menuBtn = document.getElementById('menuBtn');
+var siteDrawer = document.getElementById('siteDrawer');
+var drawerOverlay = document.getElementById('drawerOverlay');
+var drawerClose = document.getElementById('drawerClose');
+function setMenu(open, returnFocus){
+  siteDrawer.classList.toggle('open', open);
+  drawerOverlay.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    if (topnav) topnav.classList.remove('nav-hidden');
+    siteDrawer.removeAttribute('inert');
+    drawerClose.focus();
+  } else {
+    siteDrawer.setAttribute('inert', '');
+    if (returnFocus) menuBtn.focus({ preventScroll: true });
+  }
+}
+menuBtn.addEventListener('click', function(){ setMenu(true, false); });
+drawerClose.addEventListener('click', function(){ setMenu(false, true); });
+drawerOverlay.addEventListener('click', function(){ setMenu(false, true); });
+siteDrawer.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click', function(){ setMenu(false, false); });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && siteDrawer.classList.contains('open')) setMenu(false, true);
 });
 
-</script>
+// ===== Search filter =====
+var searchInput = document.getElementById('searchInput');
+var searchNote = document.getElementById('searchNote');
+var searchable = document.querySelectorAll('[data-search]');
+searchInput.addEventListener('input', function(){
+  var q = searchInput.value.trim();
+  if(!q){ searchable.forEach(function(el){ el.classList.remove('hidden-by-search'); }); searchNote.textContent = 'اكتب كلمة وهيظهر لك الدروس اللي فيها الكلمة دي بس.'; return; }
+  var shown = 0;
+  searchable.forEach(function(el){
+    var hay = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
+    var match = hay.indexOf(q.toLowerCase()) !== -1;
+    el.classList.toggle('hidden-by-search', !match);
+    if(match) shown++;
+  });
+  searchNote.textContent = shown ? ('ظهر ' + shown + ' نتيجة عن «' + q + '» — امسح البحث عشان ترجع تشوف الكل.') : ('مفيش نتيجة عن «' + q + '» — جرّب كلمة تانية زي: ISO، غروب، بورتريه، فرح.');
+});
 
+// ===== Exposure simulator =====
+var apertures = ['f/1.8','f/2.8','f/4','f/5.6','f/8','f/11','f/16'];
+var apStops   = [0, 1, 2, 3, 4, 5, 6]; // relative stops lost vs f/1.8
+var shutters  = ['1/15','1/30','1/60','1/125','1/250','1/500','1/1000','1/2000'];
+var shStops   = [0, 1, 2, 3, 4, 5, 6, 7]; // stops gained vs 1/15
+var isos      = ['100','200','400','800','1600','3200'];
+var apRange = document.getElementById('apRange'), shRange = document.getElementById('shRange'), isoRange = document.getElementById('isoRange');
+var simImg = document.getElementById('simImg');
+function updateSim(){
+  var ai = +apRange.value, si = +shRange.value, ii = +isoRange.value;
+  document.getElementById('apOut').textContent = apertures[ai];
+  document.getElementById('shOut').textContent = shutters[si];
+  document.getElementById('isoOut').textContent = isos[ii];
+  // exposure: baseline balanced at f/8 (idx4), 1/250 (idx4), ISO100 (idx0)
+  var ev = (4 - apStops[ai]) + (4 - shStops[si]) + ii; // + brighter, - darker
+  var bright = Math.max(0.35, Math.min(1.9, 1 + ev * 0.22));
+  var motionBlur = si <= 1 ? 5 : si === 2 ? 2 : 0; // slow shutter = the whole frame shakes
+  simImg.style.filter = 'brightness(' + bright + ') blur(' + motionBlur + 'px)';
+  simImg.style.transform = 'translateX(' + (si <= 1 ? 10 : 0) + 'px) scale(1.05)';
+  var evText = ev === 0 ? 'تعريض متوازن ✅' : ev > 0 ? 'أفتح من اللازم +' + ev : 'أغمق من اللازم ' + ev;
+  document.getElementById('simEv').textContent = evText;
+  document.getElementById('simReadout').textContent = apertures[ai] + ' · ' + shutters[si] + ' · ISO ' + isos[ii];
+  var v = '';
+  if (si <= 1) v = '⚠️ الغالق بطيء أوي: الطائر مهزوز والحركة باينة ضبابية. ده حلو للشلالات مع ترايبود، وغلط مع الطيور والناس.';
+  else if (ev >= 3) v = '⚠️ الصورة محروقة: نور زيادة بيضيّع التفاصيل في السما. اقفل الفتحة أو قلّل الآيزو.';
+  else if (ev <= -3) v = '⚠️ الصورة غامقة أوي: افتح الفتحة، أو بطّئ الغالق، أو ارفع الآيزو.';
+  else if (ii >= 4) v = 'الآيزو عالي: الصورة منوّرة بس هيظهر نويز (تحبّب) — مقبول في القاعات والليل، وتجنّبه بالنهار.';
+  else if (ai <= 1) v = 'فتحة واسعة: خلفية معزولة وناعمة — مثالية للبورتريه، بس خلي بالك الفوكس لازم يبقى على العين بالظبط.';
+  else if (ai >= 5) v = 'فتحة ضيقة: كل حاجة حادة من قريب لبعيد — مثالية للمناظر الطبيعية.';
+  else v = '✅ إعدادات متوازنة. جرّب تغيّر إعداد واحد بس كل مرة ولاحظ هو بيعمل إيه لوحده.';
+  document.getElementById('simVerdict').textContent = v;
+}
+[apRange, shRange, isoRange].forEach(function(r){ r.addEventListener('input', updateSim); });
+updateSim();
+
+// ===== Rule of thirds toggle =====
+var thirdsBtn = document.getElementById('thirdsBtn'), thirdsBox = document.getElementById('thirdsBox');
+thirdsBtn.addEventListener('click', function(){
+  var on = thirdsBox.classList.toggle('on');
+  thirdsBtn.textContent = on ? 'اقفل شبكة الأثلاث' : 'شغّل شبكة الأثلاث';
+});
+
+// ===== Before / After =====
+var baBox = document.getElementById('baBox'), baRange = document.getElementById('baRange');
+baRange.addEventListener('input', function(){ baBox.style.setProperty('--pos', baRange.value + '%'); });
+
+// ===== Quiz =====
+var quizData = [
+  { q:'عايز تصوّر طائر بيطير وصورك بتطلع مهزوزة. أول حاجة تعملها؟', opts:['أرفع سرعة الغالق لـ 1/1600 أو أسرع','أقلّل الآيزو لـ 100','أقفل الفتحة لـ f/16'], a:0, why:'الاهتزاز مع الحركة علاجه سرعة غالق أعلى — هي اللي بتجمّد الحركة.' },
+  { q:'أنهي فتحة تدّي عزل خلفية (بوكيه) أقوى للبورتريه؟', opts:['f/11','f/5.6','f/1.8'], a:2, why:'الرقم الأصغر = فتحة أوسع = عمق ميدان أضيق وعزل أقوى.' },
+  { q:'أحسن وقت لتصوير الطبيعة والبورتريه برّه؟', opts:['الساعة الذهبية بعد الشروق وقبل الغروب','الظهر والشمس في نص السما','أي وقت — النور مش بيفرق'], a:0, why:'نور الساعة الذهبية دافي وناعم وظلاله طويلة وجميلة.' },
+  { q:'بتصوّر فرح في قاعة نورها ضعيف والناس بتتحرك. إعداد البداية الأنسب؟', opts:['ISO 100 وغالق 1/30','فتحة واسعة + غالق 1/125 + ISO 1600–3200','زوم رقمي لأقصى حد'], a:1, why:'في القاعة: أوسع فتحة، غالق لا يقل عن 1/125 لتجميد الحركة، وارفع الآيزو على قد النور.' },
+  { q:'صورتك بالموبايل طالعة ضبابية وناعمة. أول حاجة تتحقق منها؟', opts:['أشتري موبايل جديد','أنضّف العدسة وأثبّت إيدي','أزوّد فلتر في التعديل'], a:1, why:'بصمة على العدسة واهتزاز الإيد هما أشهر سببين للضبابية — وحلهم مجاني وفوري.' },
+  { q:'عايز تصوّر شلال وميّته تبان حريرية ناعمة. تعمل إيه؟', opts:['غالق سريع 1/2000','غالق بطيء على ترايبود مع مؤقّت','أرفع الآيزو لأقصى حد'], a:1, why:'التعريض الطويل بيخلي المية تتحرك أثناء التصوير فتبان حريرية — وبس بشرط التثبيت الكامل.' },
+  { q:'أنهي عدسة/زوم أنسب لتصوير الطيور من بعيد؟', opts:['الواسعة 0.6x','الأساسية 1x','التيليفوتو — أطول زوم متاح'], a:2, why:'البعد البؤري الطويل (تيليفوتو) بيقرّب البعيد وبيعزل الخلفية — هو اختيار مصوّري الطيور والرياضة.' }
+];
+var quizBox = document.getElementById('quizBox'), quizScore = document.getElementById('quizScore');
+var answered = 0, correctCount = 0;
+quizData.forEach(function(item, qi){
+  var div = document.createElement('div'); div.className = 'quiz-q';
+  var h = document.createElement('h3'); h.textContent = (qi+1) + '- ' + item.q; div.appendChild(h);
+  var opts = document.createElement('div'); opts.className = 'quiz-opts';
+  var fb = document.createElement('div'); fb.className = 'quiz-fb';
+  item.opts.forEach(function(opt, oi){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+    b.addEventListener('click', function(){
+      if (div.dataset.done) return; div.dataset.done = '1'; answered++;
+      var btns = opts.querySelectorAll('button');
+      btns[item.a].classList.add('correct');
+      if (oi === item.a) { correctCount++; fb.textContent = '✅ صح! ' + item.why; }
+      else { b.classList.add('wrong'); fb.textContent = '❌ مش دي. ' + item.why; }
+      fb.style.display = 'block';
+      if (answered === quizData.length) {
+        quizScore.textContent = 'نتيجتك: ' + correctCount + ' من ' + quizData.length + (correctCount === quizData.length ? ' — ممتاز، إنت جاهز تنزل تصوّر! 📸' : correctCount >= 3 ? ' — كويس جداً، راجع الدرس الأول وكمّل.' : ' — ارجع لدرس الأساسيات وجرّب المحاكي، وهتظبط معاك.');
+      }
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts); div.appendChild(fb); quizBox.appendChild(div);
+});
+
+// ===== Portfolio gallery: 6 folders + lightbox (no per-photo titles) =====
+(function(){
+  var grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  var items = Array.prototype.slice.call(grid.querySelectorAll('.g-item'));
+  var folderGrid = document.getElementById('folderGrid');
+  var folderView = document.getElementById('folderView');
+  var folderTitle = document.getElementById('folderTitle');
+  var folderCount = document.getElementById('folderCount');
+  var folderNames = {
+    nature: '🌿 طبيعة ومناظر',
+    night: '🌙 تصوير ليلي ونجوم',
+    macro: '🔍 ماكرو وتفاصيل',
+    wildlife: '🦢 طيور وحيوانات',
+    city: '🏙️ مدينة وشارع',
+    people: '👤 ناس وبورتريه'
+  };
+  function toArabicDigits(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function openFolder(cat){
+    var count = 0;
+    items.forEach(function(it){
+      var match = it.getAttribute('data-cat') === cat;
+      it.classList.toggle('g-hide', !match);
+      if(match) count++;
+    });
+    folderTitle.textContent = folderNames[cat] || '';
+    folderCount.textContent = toArabicDigits(count) + ' صورة';
+    folderGrid.style.display = 'none';
+    folderView.hidden = false;
+    folderView.scrollIntoView({behavior:'smooth', block:'start'});
+    // Photos carry no src until the loader starts them (see the image
+    // loader at the end of the page): now that the folder is visible, ask
+    // it to start the photos on screen and just below it — a few at a
+    // time as the visitor scrolls, never the whole folder at once, so a
+    // weak connection is not flooded into stalling every request.
+    setTimeout(function(){ if(window.__imgSweep) window.__imgSweep(); }, 80);
+    setTimeout(function(){ if(window.__imgSweep) window.__imgSweep(); }, 700);
+  }
+  function closeFolder(){
+    folderView.hidden = true;
+    folderGrid.style.display = '';
+    folderGrid.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.querySelectorAll('.folder-card').forEach(function(card){
+    card.addEventListener('click', function(){ openFolder(card.getAttribute('data-folder')); });
+  });
+  document.getElementById('folderBack').addEventListener('click', closeFolder);
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+  function openLb(it){
+    var img = it.querySelector('img');
+    // Show the light thumbnail first so the lightbox is never a black
+    // box, then upgrade to the full-size photo once it has downloaded.
+    var thumb = img.getAttribute('src') || img.getAttribute('data-src');
+    thumb = (window.__IMGS && window.__IMGS[thumb]) || thumb;
+    var full = img.getAttribute('data-full');
+    if(thumb) lbImg.src = thumb;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+    if(full && full !== thumb){
+      var pre = new Image();
+      pre.onload = function(){ if(lb.classList.contains('open')) lbImg.src = full; };
+      pre.src = full;
+    }
+  }
+  function closeLb(){ lb.classList.remove('open'); }
+  items.forEach(function(it){
+    it.addEventListener('click', function(){ openLb(it); });
+    it.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(it); } });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+
+// ===== PRACTICAL LABS =====
+function $(id){return document.getElementById(id)}
+// Stars — Boda's own ordinary starry-sky photo (no Milky Way) reacts to
+// aperture / shutter / ISO / tripod
+(function(){
+  if(!$('starImg')) return;
+  var aps=['f/1.8','f/2.8','f/4','f/5.6','f/8'], apLoss=[0,1,2,3,4];
+  var shs=['1s','2s','5s','10s','15s','20s','25s','60s'], shSec=[1,2,5,10,15,20,25,60];
+  var isos=['400','800','1600','3200','6400'];
+  var tripod=true;
+  function upd(){
+    var a=+$('starAp').value, sh=+$('starSh').value, iso=+$('starIso').value;
+    $('starApOut').textContent=aps[a]; $('starShOut').textContent=shSec[sh]+' ثانية'; $('starIsoOut').textContent=isos[iso];
+    $('starReadout').textContent=aps[a]+' · '+shs[sh]+' · ISO '+isos[iso];
+    var bright=Math.max(.03, Math.min(1, (shSec[sh]/20) * (1-apLoss[a]*0.18) * (0.45+iso*0.16) ));
+    var img=$('starImg');
+    var blur = (!tripod && shSec[sh]>=5) ? 2.6 : (shSec[sh]>=60 ? 1.3 : 0);
+    img.style.filter='brightness('+(0.10+bright*1.02)+') saturate('+(0.85+bright*0.3)+') blur('+blur+'px)';
+    img.style.transform = shSec[sh]>=60 ? 'scale(1.06) rotate(.4deg)' : 'scale(1.02)';
+    $('starNoise').style.opacity= iso>=4? .35 : iso==3? .12 : 0;
+    var v='', ev='';
+    if(!tripod && shSec[sh]>=5){v='❌ من غير ترايبود والغالق طويل، اهتزاز إيدك بيهزّ الصورة كلها والنجوم بتتمسح. الترايبود (أو تثبيت الموبايل على سطح ثابت) شرط أساسي، والمؤقّت ثانيتين بيكمل الثبات.'; ev='مهزوزة 🤚';}
+    else if(shSec[sh]<=2){v='🌑 الغالق قصير أوي: النجوم نورها ضعيف ومحتاجة وقت — بص الصورة ضلمت إزاي. ارفع الغالق لـ 15–20 ثانية وافتح الفتحة على الآخر.'; ev='ضلمة أوي';}
+    else if(shSec[sh]>=60){v='🌠 ده وضع خطوط النجوم (Star Trails): الأرض بتلف فالنجوم بترسم خطوط وتبدأ تتمسح زي ما شايف. حلو كفن مقصود، بس لو عايز نجوم نقط خليك 20 ثانية أو أقل (قاعدة 500).'; ev='خطوط نجوم 🌠';}
+    else if(a>=3){v='⚠️ الفتحة ضيقة: نور قليل داخل والصورة غمقت. النجوم محتاجة أوسع فتحة عندك f/1.8–f/2.8.'; ev='نور قليل';}
+    else if(iso>=4 && shSec[sh]>=20){v='✅ قريب جدًا من وصفة النجوم الصح! بس ISO 6400 هيزوّد النويز — جرّب 3200 وغالق 20 ثانية لنتيجة أنضف.'; ev='ممتازة مع نويز';}
+    else {v='✅ دي وصفة النجوم الصح: فتحة واسعة + 15–20 ثانية + ISO 3200 + ترايبود. النجوم نقط حادة ومتناثرة في السما العادية اللي في الصورة — كده أي حد يقدر يصوّرها من مكان ضلمة. اطفي الفلاش واعمل فوكس يدوي على ألمع نجمة.'; ev='سماء صافية ✨';}
+    $('starVerdict').textContent=v; $('starEv').textContent=ev;
+  }
+  ['starAp','starSh','starIso'].forEach(function(id){$(id).addEventListener('input',upd)});
+  $('tripodOn').addEventListener('click',function(){tripod=true;this.classList.add('active');$('tripodOff').classList.remove('active');upd()});
+  $('tripodOff').addEventListener('click',function(){tripod=false;this.classList.add('active');$('tripodOn').classList.remove('active');upd()});
+  document.querySelectorAll('.preset-star').forEach(function(b){b.addEventListener('click',function(){$('starAp').value=b.dataset.a;$('starSh').value=b.dataset.s;$('starIso').value=b.dataset.i;tripod=true;$('tripodOn').classList.add('active');$('tripodOff').classList.remove('active');upd()})});
+  upd();
+})();
+// Portrait — one person facing the camera. Two stacked copies of the same
+// photo: the top copy is masked to the subject (always sharp), the bottom
+// copy takes the aperture blur, so opening the aperture melts ONLY the
+// background — real depth of field. Focal length crops in on the face;
+// a slow shutter adds hand-shake blur to the whole frame.
+(function(){
+  if(!$('streetImg')) return;
+  var focals=['24mm','35mm','50mm','85mm'], scales=[1,1.3,1.7,2.3];
+  var aps=['f/1.8','f/2.8','f/5.6','f/8'], bgBlur=[7,3.5,1.2,0];
+  var shs=['1/15','1/60','1/125','1/250','1/500'], shake=[2.2,0.8,0,0,0], bright=[1.13,1.05,1,0.97,0.94];
+  function upd(){
+    var f=+$('streetFocal').value,a=+$('streetAp').value,sh=+$('streetSh').value;
+    $('streetFocalOut').textContent=focals[f]; $('streetApOut').textContent=aps[a]; $('streetShOut').textContent=shs[sh];
+    $('streetReadout').textContent=focals[f]+' · '+aps[a]+' · '+shs[sh];
+    var fg=$('streetImg'), bg=$('streetBg');
+    fg.style.transformOrigin='50% 38%'; bg.style.transformOrigin='50% 38%';
+    fg.style.transform='scale('+scales[f]+')'; bg.style.transform='scale('+scales[f]+')';
+    fg.style.filter='blur('+shake[sh]+'px) brightness('+bright[sh]+')';
+    bg.style.filter='blur('+(bgBlur[a]+shake[sh])+'px) brightness('+bright[sh]+')';
+    var v='';
+    if(sh<=0) v='⚠️ 1/15 وانت ماسك بإيدك: الشخص ثابت وما اتحركش، بس هزة إيدك بهدلت حدة الوش — بص الصورة بقت أنعم إزاي. البورتريه محتاج 1/125 أو أسرع، أو ثبّت إيدك على حيطة.';
+    else if(sh==1) v='⚠️ 1/60 على الحافة: هزة خفيفة لسه باينة في العين. ارفع لـ 1/125 وهتاخد حدة كاملة.';
+    else if(a==0 && f>=3) v='✅ بورتريه احترافي كامل: 85mm + f/1.8 — الوش حاد والعين صافية، والخلفية ذابت وبقت قريبة وملفوفة حواليه. دي وصفة البورتريه الأولى في العالم.';
+    else if(a==0) v='✅ عزل جميل: الخلفية ذابت تمامًا والوش بقى هو البطل الوحيد. جرّب تزود البعد البؤري لـ 85mm — الخلفية هتقرب وتدوب أكتر.';
+    else if(a>=3) v='ℹ️ f/8: كل حاجة واضحة، الوش والشارع وراه بالتفصيل. ده «البورتريه البيئي» اللي بيحكي مكان الشخص — حلو لو المكان جزء من القصة، ولو عايز عزل افتح الفتحة.';
+    else if(f==0) v='⚠️ 24mm قريبة أوي من الوش: المناخير هتكبر والملامح هتتشوّه. للوجوه ابعد واستخدم 50mm على الأقل.';
+    else v='👍 قريب من وصفة البورتريه الصح: افتح الفتحة أكتر (رقم أصغر) عشان الخلفية تدوب، وطوّل البعد البؤري لـ 85mm، والوش هيفضل حاد طول ما الغالق 1/125+.';
+    $('streetVerdict').textContent=v;
+    $('streetEv').textContent= sh<=0 ? 'مهزوزة ⚠️' : (a<=1 ? 'عزل احترافي ✨' : 'كلها واضحة');
+  }
+  ['streetFocal','streetAp','streetSh'].forEach(function(id){$(id).addEventListener('input',upd)}); upd();
+})();
+// Motion — the heron photo is layered: a bird-only copy (clipped to the
+// heron) floats over the background copy, so shutter speed acts on each
+// part the way a real camera does. FREEZE: a slow shutter smears ONLY the
+// flying bird and leaves a motion trail behind it while the water stays
+// sharp. PANNING: the bird stays sharp and ONLY the water streaks past.
+(function(){
+  if(!$('motionBg')) return;
+  var shs=['1/30','1/60','1/125','1/250','1/500','1/1000','1/2000'], mode='freeze';
+  function upd(){
+    var sh=+$('motionSh').value; $('motionShOut').textContent=shs[sh];
+    $('motionReadout').textContent=(mode=='freeze'?'تجميد':'بانينج')+' · '+shs[sh];
+    var bg=$('motionBg'), bird=$('motionBird'), g1=$('motionGhost1'), g2=$('motionGhost2'), v='', ev='';
+    var t=(6-sh)/6; // 1 = slowest shutter, 0 = fastest
+    if(mode=='freeze'){
+      bg.style.filter='none'; bg.style.transform='none';
+      bird.style.filter='blur('+(t*6)+'px)'; bird.style.transform='translateX('+(-t*10)+'px)'; bird.style.opacity=1;
+      g1.style.opacity=t*0.5; g1.style.filter='blur('+(1+t*3)+'px)'; g1.style.transform='translateX('+(t*16)+'px)';
+      g2.style.opacity=t*0.28; g2.style.filter='blur('+(2+t*4)+'px)'; g2.style.transform='translateX('+(t*32)+'px)';
+      if(sh<=1){v='❌ بص على البلشون نفسه: جسمه وجناحه اتمسحوا واتسحب وراه أثر حركة، والمية حواليه ثابتة وحادة — ده بالظبط اللي الغالق البطيء بيعمله في أي جسم بيتحرك. التجميد محتاج 1/1600–1/2000.'; ev='الطائر ممسوح 🌀';}
+      else if(sh<=3){v='⚠️ لسه فيه مسحة خفيفة في طرف الجناح وأثر صغير ورا الطائر. ارفع لـ 1/1000 على الأقل، وللطائر الطاير 1/2000 أأمن.'; ev='مسحة خفيفة';}
+      else {v='✅ متجمد صح! كل ريشة في جناح البلشون حادة ومفيش أي أثر وراه. غالق سريع + فوكس مستمر + Burst = وصفة الطيور والرياضة.'; ev='حركة متجمدة ❄️';}
+    } else {
+      bg.style.filter='blur('+(t*4.5)+'px) brightness('+(1+t*0.04)+')';
+      bg.style.transform='scale('+(1+t*0.07)+') translateX('+(-t*12)+'px)';
+      bird.style.filter= sh==0 ? 'blur(1.1px)' : 'none'; bird.style.transform='none'; bird.style.opacity=1;
+      g1.style.opacity=0; g2.style.opacity=0;
+      if(sh<=1){v='✅ كده البانينج بيشتغل: البلشون نفسه حاد تمامًا، والمية وراه هي اللي بتجري وتتمسح في اتجاه طيرانه — إحساس السرعة وصل من غير ما الطائر يتهز. كمّل اللفة بعد اللقطة ومتوقفش فجأة.'; ev='بانينج ناجح 🎥';}
+      else if(sh==2){v='👍 بانينج مقبول عند 1/125: المية بتتحرك شوية ورا الطائر. نزّل لـ 1/60 عشان خطوط الجري تبان أكتر.'; ev='بانينج خفيف';}
+      else {v='⚠️ الغالق سريع أوي على البانينج: المية اتجمدت ورا البلشون فالصورة بقت عادية من غير إحساس حركة. البانينج عايز غالق بطيء نسبيًا (1/30–1/60) مع تتبّع سلس بنفس سرعة الطائر.'; ev='خلفية متجمدة';}
+    }
+    $('motionVerdict').textContent=v; $('motionEv').textContent=ev;
+  }
+  $('motionSh').addEventListener('input',upd);
+  $('modeFreeze').addEventListener('click',function(){mode='freeze';this.classList.add('active');$('modePan').classList.remove('active');upd()});
+  $('modePan').addEventListener('click',function(){mode='pan';this.classList.add('active');$('modeFreeze').classList.remove('active');upd()});
+  upd();
+})();
+// Focal — REAL crop zoom: every step crops deeper into the same high-res photo,
+// zooming on the heron's head (at ~52% / 30% of the frame). The inset map shows
+// exactly which part of the original frame you are looking at.
+(function(){
+  if(!$('focalImg')) return;
+  var labels=['0.6x','1x','2x','3x','5x'], mm=['16mm','26mm','52mm','77mm','130mm'], zooms=[1,1.5,2.2,3.2,4.5];
+  var OX=52, OY=30;
+  var msgs=['🌆 0.6x واسعة: الكادر الأصلي كله قدامك — البلشون والمية والأعشاب والمكان كله باين. حلوة للمناظر والمباني، وحشة للطيور لأن العنصر بيضيع في الكادر.','👁️ 1x هي رؤية العين الطبيعية وأنضف عدسة في موبايلك — نقطة البداية لكل حاجة.','📸 2x قرّبنا فعلًا من البلشون: جسمه بقى مالي الكادر أكتر والخلفية بدأت تتضغط وراه. دي عدسة البورتريه المثالية.','🔭 3x وصلنا لراس البلشون: منقاره وريش رقبته بقوا واضحين — ودي تفاصيل من نفس الصورة الأصلية، مش صورة تانية.','🦢 5x أقصى زوم: عين البلشون وريش راسه بالتفصيل، وكل ده مقصوص من نفس الكادر اللي بدأت بيه. بس خد بالك: أي هزة في إيدك بتكبر مع الزوم، فثبّت نفسك كويس.'];
+  function upd(){
+    var i=+$('focalRange').value, z=zooms[i];
+    $('focalOut').textContent=labels[i];
+    $('focalReadout').textContent=labels[i]+' · '+mm[i];
+    var img=$('focalImg');
+    img.style.transformOrigin=OX+'% '+OY+'%';
+    img.style.transform='scale('+z+')';
+    var pct=Math.round(10000/(z*z)/100);
+    $('focalCrop').textContent = i===0 ? 'الكادر الأصلي كامل' : 'شايف حوالي '+pct+'٪ من الكادر الأصلي';
+    var fr=$('zoomFrame'), w=100/z, h=100/z;
+    var l=Math.min(Math.max(OX-w/2,0),100-w), t=Math.min(Math.max(OY-h/2,0),100-h);
+    fr.style.width=w+'%'; fr.style.height=h+'%'; fr.style.left=l+'%'; fr.style.top=t+'%';
+    $('focalVerdict').textContent=msgs[i];
+  }
+  $('focalRange').addEventListener('input',upd); upd();
+})();
+// Light direction
+(function(){
+  if(!$('lightImg')) return;
+  var data={
+    front:{f:'brightness(1.08) saturate(1.02)',o:'linear-gradient(90deg,rgba(255,220,120,.10),rgba(255,220,120,.10))',r:'نور أمامي',v:'☀️ نور أمامي: الوش منوّر وكله واضح وآمن، بس مسطّح شوية ومفيهوش عمق. حلو للصور الرسمية والسريعة.'},
+    side:{f:'brightness(1.02) contrast(1.08)',o:'linear-gradient(90deg,rgba(0,0,0,.42),transparent 55%,rgba(255,210,100,.16))',r:'نور جانبي',v:'◐ نور جانبي: نص الوش نور ونصه ظل ناعم — بيبرز الملامح والملمس ويدي عمق. ده اختيار البورتريه الأول.'},
+    back:{f:'brightness(.88) contrast(1.05) saturate(1.15) sepia(.18)',o:'radial-gradient(circle at 50% 18%,rgba(255,180,60,.45),transparent 55%)',r:'نور خلفي / غروب',v:'🌅 نور خلفي وقت الغروب: هالة دهبية حوالين الشعر والكتاف (Rim Light). افتح التعريض +0.7 أو دوّس على الوش في الموبايل عشان ميضلمش.'},
+    noon:{f:'brightness(1.18) contrast(1.22)',o:'linear-gradient(180deg,rgba(255,255,255,.22),transparent 40%,rgba(0,0,0,.28))',r:'ظهر قاسي',v:'🌞 شمس الظهر: ظلال حادة تحت العين والمناخير وملامح قاسية. الحل: انقل لظل شجرة أو حيطة، أو خلّي الشمس ورا الشخص.'},
+    cloud:{f:'brightness(1.04) saturate(.96)',o:'linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))',r:'مغيّم ناعم',v:'☁️ يوم مغيّم = سوفت بوكس طبيعي عملاق: نور ناعم موزّع من غير ظلال حادة — من أجمل أنوار البورتريه ومبيحتاجش أي تعديل.'}
+  };
+  function set(k){var d=data[k];$('lightImg').style.filter=d.f;$('lightOverlay').style.background=d.o;$('lightReadout').textContent=d.r;$('lightVerdict').textContent=d.v;}
+  document.querySelectorAll('.light-btn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.light-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');set(b.dataset.k)})}); set('side');
+})();
+// Long exposure waterfall
+(function(){
+  if(!$('wfImg')) return;
+  var shs=['1/500','1/250','1/60','1/4','1 ثانية','ثانيتين'], tripod=true;
+  function upd(){var i=+$('wfRange').value;$('wfOut').textContent=shs[i];var blur= i<=1?0: i==2?0.6: i==3?1.6: i==4?2.6:3.6; var bright=1+i*0.04;
+    $('wfImg').style.filter='brightness('+bright+') blur('+((!tripod&&i>=3)?3:blur*0.45)+'px) saturate(1.05)';
+    $('wfReadout').textContent=shs[i]+(i>=3?' · حريري':' · مية طبيعية'); $('wfEv').textContent=i<=1?'قطرات متجمدة':i==2?'حركة بسيطة':i==3?'بداية الحرير':'حرير كامل 🌊';
+    $('wfVerdict').textContent= (!tripod&&i>=3)?'❌ حرير + اهتزاز: الصخور نفسها مهزوزة. التعريض الطويل من غير تثبيت كامل مبيشتغلش أبدًا.': i<=1?'💧 غالق سريع: كل قطرة متجمدة وواضحة — شكل تاني جميل للمية، بس مش حريري. بطّئ عشان الحرير.': i>=3?'✅ حرير كامل! ISO 100 + غالق ثواني + ترايبود + مؤقّت ثانيتين. بالنهار هتحتاج فلتر ND أو تستنى الغيم/الغروب.':'👍 بداية الحرير باينة. كمّل لثانية أو ثانيتين عشان المية تبقى ناعمة على الآخر.';
+  }
+  $('wfRange').addEventListener('input',upd);
+  $('wfTripodOn').addEventListener('click',function(){tripod=true;this.classList.add('active');$('wfTripodOff').classList.remove('active');upd()});
+  $('wfTripodOff').addEventListener('click',function(){tripod=false;this.classList.add('active');$('wfTripodOn').classList.remove('active');upd()});
+  upd();
+})();
+// Editing lab
+(function(){
+  if(!$('editImg')) return;
+  function upd(){
+    var e=+$('editExp').value,c=+$('editCon').value,s=+$('editSat').value,w=+$('editWarm').value;
+    $('expOut').textContent=e;$('conOut').textContent=c;$('satOut').textContent=s;$('warmOut').textContent=w;
+    $('editImg').style.filter='brightness('+(1+e/100)+') contrast('+(1+c/100)+') saturate('+(1+s/100)+') sepia('+(w>0?w/90:0)+') hue-rotate('+(w<0?w*0.6:0)+'deg)';
+    var v='ابدأ دايمًا بالتعريض، وبعدين التباين، والألوان آخر حاجة وباعتدال.';
+    if(s>50) v='⚠️ تشبع مبالغ فيه: الألوان بقت بتصرخ والسما غير طبيعية. قلّله للنص وهتلاقي الصورة أرقى.';
+    else if(e>30) v='⚠️ تعريض عالي أوي: التفاصيل في السما بتتحرق. ارجع شوية وراقب الهايلايت.';
+    else if(e==10&&c==12&&s==18) v='✅ تعديل طبيعي متوازن — ده الهدف: المشاهد يحس الصورة أحلى من غير ما يلاحظ التعديل.';
+    $('editVerdict').textContent=v; $('editEv').textContent=(e||c||s||w)?'تم التعديل':'أصلي';
+  }
+  ['editExp','editCon','editSat','editWarm'].forEach(function(id){$(id).addEventListener('input',upd)});
+  var presets={natural:[10,12,18,4],cinema:[4,20,8,16],sunset:[6,14,38,18],reset:[0,0,0,0]};
+  document.querySelectorAll('.edit-preset').forEach(function(b){b.addEventListener('click',function(){var p=presets[b.dataset.p];$('editExp').value=p[0];$('editCon').value=p[1];$('editSat').value=p[2];$('editWarm').value=p[3];upd()})});
+  upd();
+})();
+// Composition exercise
+(function(){
+  if(!$('compBird')) return;
+  function move(){var x=+$('compX').value,y=+$('compY').value;$('compBird').style.left=x+'%';$('compBird').style.top=y+'%';$('compXOut').textContent=x+'%';$('compYOut').textContent=y+'%';}
+  $('compX').addEventListener('input',move); $('compY').addEventListener('input',move);
+  $('compCheck').addEventListener('click',function(){
+    var x=+$('compX').value,y=+$('compY').value;
+    var pts=[[33,33],[67,33],[33,67],[67,67]], best=999;
+    pts.forEach(function(pt){var d=Math.abs(x-pt[0])+Math.abs(y-pt[1]); if(d<best)best=d;});
+    var inCenter=(x>42&&x<58&&y>40&&y<60);
+    $('compVerdict').textContent= inCenter?'⚠️ الطائر في النص بالظبط — ده أضعف مكان في الكادر. حرّكه لأقرب نقطة ذهبية (تقاطع خطوط).': best<=14?'🎉 كادر ممتاز! الطائر على نقطة قوة من نقاط الأثلاث. لو سيبت مساحة فاضية قدامه في اتجاه نظره، الكادر بقى احترافي.': best<=26?'👍 قريب جدًا من نقطة قوة — حرّكه شوية صغيرين لحد ما يقعد على التقاطع بالظبط.':'📌 لسه بعيد عن نقاط القوة الأربع (عند 33% و67%). قرّبه من أقرب نقطة ذهبية باينة على الشبكة.';
+  });
+  move();
+})();
+
+</script>
+<script>
+// ===== Image loading that survives a weak phone connection =====
+// Why photos stayed black/empty on the phone (found in the old loader):
+// it restarted any download that took over 30 seconds — and any lazy
+// photo that took over 6 seconds — by re-setting the photo's src. On a
+// slow H+ line that aborted the download again and again, so the photo
+// on screen never finished, while photos off-screen (never restarted)
+// quietly completed. That is why whole specific groups failed together:
+// the wedding card and the birds-lesson photo (both force-set to lazy),
+// the motion and editing labs (watched for over 30s), and path cards
+// 5, 6 and 8, while their neighbours loaded fine.
+// This loader never touches a download that is still in flight:
+//  - Ordinary photos load exactly as the browser schedules them.
+//  - A photo is retried only after it has genuinely failed (an error
+//    event, or a finished download with no image data), always with
+//    the same URL and with growing patience, for as long as the page
+//    stays open — and only while the photo is near the screen.
+//  - Gallery photos carry data-src in the markup and start only when
+//    they near the screen, at most 4 at a time in scroll order, so
+//    opening a 53-photo folder cannot flood a weak connection.
+(function(){
+  var DELAYS = [1500, 4000, 9000, 20000, 30000];
+  var MAX_PARALLEL = 4;
+  var inFlight = 0;
+  var queue = [];
+
+  function nearView(img, margin){
+    var r = img.getBoundingClientRect();
+    return r.width > 0 && r.bottom > -margin && r.top < window.innerHeight + margin &&
+           r.right > -margin && r.left < window.innerWidth + margin;
+  }
+  function delayFor(img){
+    var n = parseInt(img.getAttribute('data-retry') || '0', 10);
+    if(n > 40) return DELAYS[DELAYS.length - 1];
+    img.setAttribute('data-retry', String(n + 1));
+    return DELAYS[Math.min(n, DELAYS.length - 1)];
+  }
+  function broken(img){
+    return img.complete && img.naturalWidth === 0 && !!img.getAttribute('src');
+  }
+
+  // --- Gallery photos: queued near-screen starts, patient retries ---
+  function pump(){
+    while(inFlight < MAX_PARALLEL && queue.length){
+      var img = queue.shift();
+      img.__queued = false;
+      var url = img.getAttribute('data-src');
+      url = (window.__IMGS && window.__IMGS[url]) || url;
+      if(!url || img.getAttribute('src')) continue;
+      inFlight++;
+      start(img, url);
+    }
+  }
+  function start(img, url){
+    function cleanup(){
+      img.removeEventListener('load', onLoad);
+      img.removeEventListener('error', onError);
+    }
+    function onLoad(){ cleanup(); inFlight--; pump(); }
+    function onError(){
+      cleanup(); inFlight--;
+      img.removeAttribute('src');
+      setTimeout(function(){
+        if(nearView(img, 900)) enqueue(img);
+        else if(io) io.observe(img);
+      }, delayFor(img));
+      pump();
+    }
+    img.addEventListener('load', onLoad);
+    img.addEventListener('error', onError);
+    img.src = url;
+  }
+  function enqueue(img){
+    if(img.__queued || img.getAttribute('src')) return;
+    img.__queued = true;
+    queue.push(img);
+    pump();
+  }
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ io.unobserve(en.target); enqueue(en.target); }
+      });
+    }, { rootMargin: '900px 0px' });
+    document.querySelectorAll('img[data-src]').forEach(function(img){ io.observe(img); });
+  } else {
+    document.querySelectorAll('img[data-src]').forEach(function(img){ enqueue(img); });
+  }
+
+  // --- Every other photo: hands off while it is loading; retry only
+  // real failures, and only while the photo is near the screen. ---
+  function retryBroken(img){
+    if(img.getAttribute('data-src')) return; // the gallery queue owns it
+    if(img.__retryTimer) return;
+    img.__retryTimer = setTimeout(function(){
+      img.__retryTimer = null;
+      if(!broken(img)) return; // recovered meanwhile, or still loading: leave it alone
+      if(!nearView(img, 400)){ retryBroken(img); return; }
+      var url = img.getAttribute('src');
+      url = (window.__IMGS && window.__IMGS[url]) || url;
+      img.removeAttribute('src');
+      img.src = url;
+      // If this attempt fails too, its error event schedules the next,
+      // longer wait. If it is still downloading, nothing interferes.
+    }, delayFor(img));
+  }
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'IMG') retryBroken(t);
+  }, true);
+  function sweep(){
+    document.querySelectorAll('img').forEach(function(img){
+      if(img.getAttribute('data-src')){
+        if(!img.getAttribute('src') && nearView(img, 900)) enqueue(img);
+      } else if(broken(img) && nearView(img, 400)){
+        retryBroken(img);
+      }
+    });
+  }
+  // Deep lesson photos wait their turn (native lazy loading only —
+  // nothing ever restarts them), so the photos on screen get the
+  // bandwidth first.
+  document.querySelectorAll('figure.example img, .type-card img, .card .topimg img').forEach(function(img){
+    if(!img.getAttribute('data-src')){ try{ img.loading = 'lazy'; }catch(e){} }
+  });
+  window.__imgSweep = sweep;
+  window.addEventListener('load', function(){ sweep(); setTimeout(sweep, 3000); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sweep(); });
+  window.addEventListener('online', sweep);
+  sweep();
+})();
+</script>
 </body>
 </html>
