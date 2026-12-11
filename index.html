@@ -335,6 +335,58 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   tr td:first-child{white-space:normal;color:var(--teal)}
 }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+
+/* ===== عدستي app UI (2026-12-11) ===== */
+body{padding-bottom:96px}
+.screen-hidden{display:none!important}
+.app-home{padding:18px 0 30px}
+.app-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.app-top img{width:52px;height:52px;border-radius:14px;border:1.5px solid #d4af37}
+.app-top .app-name{font-family:"Cairo";font-size:30px;font-weight:900;color:#ffd94d;line-height:1.1}
+.app-top .app-tag{color:var(--muted);font-size:14px}
+.app-greet{font-family:"Cairo";font-size:24px;font-weight:900;margin:6px 0 2px}
+.app-greet-sub{color:var(--muted);margin:0 0 16px}
+.hero-card{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid #d4af37;box-shadow:0 0 26px rgba(212,175,55,.35),var(--shadow);margin-bottom:20px}
+.hero-card img{width:100%;height:230px;object-fit:cover}
+.hero-card .hc-body{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(6,5,3,.92) 55%)}
+.hero-card h2{font-size:25px;color:#fff;margin:0 0 4px}
+.hero-card p{margin:0 0 12px;color:#f0e2bb}
+.gold-btn{display:inline-block;background:linear-gradient(180deg,#ffe082,#df9f06);color:#171106;font-weight:900;border:1.5px solid #ffe082;border-radius:999px;padding:11px 26px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 16px rgba(212,175,55,.4);cursor:pointer;font-family:inherit;font-size:17px}
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.sec-card{background:linear-gradient(180deg,#1c1407,#0f0a04);border:1.5px solid rgba(212,175,55,.45);border-radius:20px;padding:18px 6px 14px;text-align:center;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,217,77,.2),0 6px 16px rgba(0,0,0,.45)}
+.sec-card .ic{font-size:32px;display:block;margin-bottom:6px}
+.sec-card b{font-family:"Cairo";font-size:15.5px;line-height:1.4;display:block}
+.sec-card:active{transform:scale(.97)}
+.app-h{font-family:"Cairo";font-size:21px;font-weight:900;margin:0 0 12px;color:#ffd94d}
+.feat-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.feat-card{flex:0 0 240px;scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1.5px solid rgba(212,175,55,.45);background:#120d05;color:var(--ink);text-decoration:none}
+.feat-card img{width:100%;height:130px;object-fit:cover}
+.feat-card .fc-body{padding:10px 14px 14px}
+.feat-card b{font-family:"Cairo";font-size:17px;display:block}
+.feat-card span{color:var(--muted);font-size:14px}
+.soon-card{border:1.5px dashed rgba(212,175,55,.5);border-radius:20px;padding:16px;text-align:center;color:var(--muted);margin-bottom:8px}
+.soon-card b{color:#ffd94d;font-family:"Cairo"}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:80;background:rgba(10,8,4,.94);backdrop-filter:blur(12px);border-top:1.5px solid rgba(212,175,55,.5);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottom-nav button{flex:1;background:none;border:none;color:#c9b992;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:6px 0 4px;border-radius:14px;min-height:56px}
+.bottom-nav button .ic{display:block;font-size:23px;line-height:1.2}
+.bottom-nav button.active{color:#ffd94d;background:rgba(212,175,55,.14);box-shadow:inset 0 0 0 1.5px rgba(212,175,55,.55)}
+.filter-chips{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.filter-chips button{border:1.5px solid rgba(212,175,55,.55);background:#171106;color:var(--ink);border-radius:999px;padding:9px 22px;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer}
+.filter-chips button.active{background:linear-gradient(180deg,#ffe082,#df9f06);color:#171106}
+.tool-card{background:linear-gradient(180deg,#1c1407,#0f0a04);border:1.5px solid rgba(212,175,55,.45);border-radius:22px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.tool-card h3{font-size:20px;color:#ffd94d;margin:0 0 6px}
+.tool-card p{color:var(--muted);margin:0 0 12px}
+.tool-card label{display:block;font-weight:800;margin:12px 0 4px}
+.tool-card input[type=range]{width:100%;accent-color:#e3ac1c;height:36px}
+.tool-card input[type=time]{background:#0d0a05;color:var(--ink);border:1.5px solid rgba(212,175,55,.55);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:17px}
+.tool-out{background:#0d0a05;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:800}
+.tool-preview{border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.4)}
+.tool-preview img{width:100%;height:200px;object-fit:cover}
+.thirds-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.4)}
+.thirds-wrap img{width:100%;height:220px;object-fit:cover}
+.thirds-grid{position:absolute;inset:0;background:linear-gradient(to right,transparent calc(33.33% - 1px),rgba(255,217,77,.85) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,217,77,.85) 66.66%,transparent calc(66.66% + 1px)),linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(255,217,77,.85) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,217,77,.85) 66.66%,transparent calc(66.66% + 1px))}
+@media(max-width:380px){.sec-grid{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
 <body>
@@ -370,6 +422,41 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <a href="#service">تعديل صورك</a>
   </nav>
 </aside>
+
+
+<!-- ===== عدستي app home ===== -->
+<div class="wrap app-home" id="appHome">
+  <div class="app-top">
+    <img src="icon.svg" alt="أيقونة عدستي">
+    <div><div class="app-name">عدستي</div><div class="app-tag">ADASTI · عالم التصوير بين يديك</div></div>
+  </div>
+  <p class="app-greet">مرحبًا بيك في عدستي 👋</p>
+  <p class="app-greet-sub">استكشف عالم التصوير معنا، من الصفر للاحتراف</p>
+  <div class="hero-card">
+    <img src="__IMG_000__" alt="غروب فوق بحيرة وجبال">
+    <div class="hc-body">
+      <h2>دروس التصوير من الصفر للاحتراف</h2>
+      <p>دروس ومحاكيات تفاعلية واختبارات بالعربي</p>
+      <a class="gold-btn" href="#basics">ابدأ التعلم ←</a>
+    </div>
+  </div>
+  <div class="sec-grid">
+    <a class="sec-card" href="#path"><span class="ic">🎓</span><b>أكاديمية التصوير</b></a>
+    <a class="sec-card" href="#tools"><span class="ic">🛠️</span><b>أدوات المصور</b></a>
+    <a class="sec-card" href="#gallery"><span class="ic">🖼️</span><b>معرض الأعمال</b></a>
+    <a class="sec-card" href="#quiz"><span class="ic">📝</span><b>الاختبارات</b></a>
+    <a class="sec-card" href="#basics"><span class="ic">🎛️</span><b>المحاكيات</b></a>
+    <a class="sec-card" href="#service"><span class="ic">✨</span><b>تعديل الصور</b></a>
+  </div>
+  <h3 class="app-h">دروس مميزة</h3>
+  <div class="feat-row">
+    <a class="feat-card" href="#basics"><img src="__IMG_218__" alt="حمامة على صخرة"><div class="fc-body"><b>أساسيات التصوير</b><span>مثلث التعريض · للمبتدئين</span></div></a>
+    <a class="feat-card" href="#light"><img src="__IMG_223__" alt="فتاة في حقل وقت الغروب"><div class="fc-body"><b>الإضاءة والساعة الذهبية</b><span>الصورة بتتبني بالنور</span></div></a>
+    <a class="feat-card" href="#composition"><img src="__IMG_213__" alt="غروب فوق تلال وبحيرة"><div class="fc-body"><b>التكوين</b><span>رتّب الكادر قبل ما تدوس</span></div></a>
+    <a class="feat-card" href="#types"><img src="__IMG_214__" alt="بلشون أبيض في المية"><div class="fc-body"><b>أنواع التصوير</b><span>طبيعة وبورتريه وأفراح</span></div></a>
+  </div>
+  <div class="soon-card"><b>قريبًا في عدستي:</b> استوديو تعديل الصور · مساعد ذكاء اصطناعي · مجتمع المصورين</div>
+</div>
 
 <header class="hero" id="top">
   <div class="wrap hero-content">
@@ -419,6 +506,52 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <a class="path-card" href="#editing"><span class="path-num">٦</span><img src="__IMG_000__" alt="غروب فوق بحيرة وجبال — مثال لدرس التعديل"><span class="path-body"><b>التعديل + التدريب</b><span>تعديل نضيف من غير مبالغة، وخطة ٣٠ يوم ترفع مستواك فعلاً.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
     <a class="path-card" href="#more"><span class="path-num">٧</span><img src="__IMG_224__" alt="مجموعة عدسات كاميرا — مثال لدرس العدسات والبعد البؤري"><span class="path-body"><b>العدسات والبعد البؤري</b><span>الواسعة والتيليفوتو والبرايم — العدسة بتغيّر شكل الصورة قبل أي إعداد.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
     <a class="path-card" href="#more"><span class="path-num">٨</span><img src="__IMG_210__" alt="بلشون رمادي بيطير فوق المية — مثال لدروس التعمق"><span class="path-body"><b>تعمّق أكتر</b><span>طيور وحياة برية، تعريض طويل، وأطفال وحيوانات أليفة — دروس إضافية بصور أمثلة.</span></span><span class="path-arrow" aria-hidden="true">‹</span></a>
+  </div>
+</section>
+
+
+<!-- ===== أدوات المصور ===== -->
+<section id="tools" data-search="ادوات حاسبة تعريض عمق مجال ساعة ذهبية قاعدة اثلاث">
+  <div class="sec-head"><h2>أدوات المصور 🛠️</h2><p>حاسبات ومحاكيات سريعة تشتغل على موبايلك على طول.</p></div>
+
+  <div class="tool-card">
+    <h3>🎛️ محاكي التعريض</h3>
+    <p>حرّك الإعدادات وشوف سطوع الصورة بيتغيّر إزاي.</p>
+    <div class="tool-preview"><img id="toolExpImg" src="__IMG_000__" alt="منظر طبيعي لمحاكاة التعريض"></div>
+    <label>فتحة العدسة: <span id="toolApOut">f/8</span></label>
+    <input type="range" id="toolAp" min="0" max="8" step="1" value="5" aria-label="فتحة العدسة">
+    <label>سرعة الغالق: <span id="toolShOut">1/250</span></label>
+    <input type="range" id="toolSh" min="0" max="10" step="1" value="5" aria-label="سرعة الغالق">
+    <label>ISO: <span id="toolIsoOut">100</span></label>
+    <input type="range" id="toolIso" min="0" max="6" step="1" value="0" aria-label="الآيزو">
+    <div class="tool-out" id="toolExpOut"></div>
+  </div>
+
+  <div class="tool-card">
+    <h3>🔭 حاسبة عمق المجال</h3>
+    <p>احسب منطقة الحدة قدام وخلف نقطة التركيز (تقريب لكاميرا فل فريم).</p>
+    <label>البعد البؤري: <span id="dofFOut">50مم</span></label>
+    <input type="range" id="dofF" min="16" max="200" step="1" value="50" aria-label="البعد البؤري">
+    <label>فتحة العدسة: <span id="dofApOut">f/2.8</span></label>
+    <input type="range" id="dofAp" min="0" max="8" step="1" value="2" aria-label="فتحة العدسة لعمق المجال">
+    <label>مسافة التركيز: <span id="dofDOut">3 متر</span></label>
+    <input type="range" id="dofD" min="0.5" max="30" step="0.5" value="3" aria-label="مسافة التركيز">
+    <div class="tool-out" id="dofOut"></div>
+  </div>
+
+  <div class="tool-card">
+    <h3>🌅 حاسبة الساعة الذهبية</h3>
+    <p>دخّل وقت الشروق والغروب في مدينتك، وهنحسب لك أحلى وقت للنور الدهبي.</p>
+    <label>الشروق <input type="time" id="sunrise" value="06:45"></label>
+    <label>الغروب <input type="time" id="sunset" value="16:55"></label>
+    <div class="tool-out" id="goldenOut"></div>
+  </div>
+
+  <div class="tool-card">
+    <h3>🎯 شبكة قاعدة الأثلاث</h3>
+    <p>حط العنصر المهم على تقاطع الخطوط الذهبية بدل نص الكادر.</p>
+    <div class="thirds-wrap"><img src="__IMG_213__" alt="منظر غروب لتمرين التكوين"><div class="thirds-grid" id="thirdsGrid"></div></div>
+    <label><input type="checkbox" id="thirdsToggle" checked style="width:24px;height:24px;accent-color:#e3ac1c;vertical-align:middle"> إظهار الشبكة</label>
   </div>
 </section>
 
@@ -2516,5 +2649,128 @@ function $(id){return document.getElementById(id)}
   });
 })();
 </script>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button type="button" data-screen="home" class="active"><span class="ic">🏠</span>الرئيسية</button>
+  <button type="button" data-screen="lessons"><span class="ic">🎓</span>الدروس</button>
+  <button type="button" data-screen="gallery"><span class="ic">🖼️</span>المعرض</button>
+  <button type="button" data-screen="tools"><span class="ic">🛠️</span>الأدوات</button>
+  <button type="button" data-screen="more"><span class="ic">☰</span>المزيد</button>
+</nav>
+
+<script>
+/* ===== عدستي app router + tools ===== */
+(function(){
+  var SCREENS = {
+    home: ['appHome'],
+    lessons: ['top','path','basics','light','composition','mobile','types','more','editing','cheatsheet','mistakes','plan','faq'],
+    gallery: ['gallery'],
+    tools: ['tools'],
+    more: ['quiz','quiz2','service']
+  };
+  var ALL = [];
+  Object.keys(SCREENS).forEach(function(k){ ALL = ALL.concat(SCREENS[k]); });
+  var footer = document.querySelector('footer');
+  var current = 'home';
+  function screenOf(id){
+    for (var k in SCREENS) if (SCREENS[k].indexOf(id) > -1) return k;
+    return null;
+  }
+  function show(screen, targetId){
+    current = screen;
+    ALL.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('screen-hidden', SCREENS[screen].indexOf(id) === -1);
+    });
+    if (footer) footer.classList.toggle('screen-hidden', screen !== 'more');
+    document.querySelectorAll('.bottom-nav button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.screen === screen);
+    });
+    if (targetId) {
+      var t = document.getElementById(targetId);
+      if (t) { setTimeout(function(){ t.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); return; }
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('.bottom-nav button').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); history.replaceState(null,'','#'+b.dataset.screen); });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var scr = screenOf(id);
+    if (!scr) {
+      // lab anchors live inside lesson sections
+      var el = document.getElementById(id);
+      if (el) { var sec = el.closest('section'); if (sec) scr = screenOf(sec.id); }
+    }
+    if (scr) { e.preventDefault(); show(scr, id === 'top' ? null : id); history.replaceState(null,'','#'+id); }
+  });
+  // search: show everything while searching
+  var si = document.getElementById('searchInput');
+  if (si) si.addEventListener('input', function(){
+    if (si.value.trim()) {
+      ALL.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove('screen-hidden'); });
+      if (footer) footer.classList.remove('screen-hidden');
+    } else show(current);
+  });
+  // lesson level filters on path cards
+  var path = document.getElementById('path');
+  if (path) {
+    var cards = path.querySelectorAll('.path-card');
+    cards.forEach(function(c,i){ c.dataset.level = i < 4 ? 'beginner' : 'advanced'; });
+    var chips = document.createElement('div');
+    chips.className = 'filter-chips';
+    chips.innerHTML = '<button type="button" class="active" data-f="all">جميع الدروس</button><button type="button" data-f="beginner">المبتدئين</button><button type="button" data-f="advanced">المتقدمين</button>';
+    var head = path.querySelector('.sec-head');
+    if (head) head.after(chips);
+    chips.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      chips.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x===b); });
+      cards.forEach(function(c){ c.style.display = (b.dataset.f==='all' || c.dataset.level===b.dataset.f) ? '' : 'none'; });
+    });
+  }
+  // initial route from hash
+  var h0 = location.hash.slice(1);
+  if (SCREENS[h0]) show(h0);
+  else if (h0 && screenOf(h0)) show(screenOf(h0), h0);
+  else show('home');
+
+  /* --- tools --- */
+  var APS=[1.4,2,2.8,4,5.6,8,11,16,22], SHS=['1/8000','1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8'], SHV=[8000,4000,2000,1000,500,250,125,60,30,15,8], ISOS=[100,200,400,800,1600,3200,6400];
+  function $(id){ return document.getElementById(id); }
+  function updExp(){
+    var ap=APS[+$('toolAp').value], sh=SHV[+$('toolSh').value], iso=ISOS[+$('toolIso').value];
+    $('toolApOut').textContent='f/'+ap; $('toolShOut').textContent=SHS[+$('toolSh').value]; $('toolIsoOut').textContent=iso;
+    var ev=Math.log2(ap*ap*sh)-Math.log2(iso/100); // EV at ISO100 equivalent
+    var ref=13; // bright daylight reference
+    var stops=ref-ev;
+    var bright=Math.max(.15,Math.min(2.6,Math.pow(2,stops*.55)));
+    $('toolExpImg').style.filter='brightness('+bright.toFixed(2)+')';
+    var verdict = stops>1.5?'الصورة هتبقى فاتحة زيادة (محروقة) ☀️':stops<-1.5?'الصورة هتبقى غامقة 🌙':'تعريض متوازن لنهار مشمس ✅';
+    $('toolExpOut').textContent='قيمة التعريض EV ≈ '+ev.toFixed(1)+' — '+verdict;
+  }
+  ['toolAp','toolSh','toolIso'].forEach(function(id){ $(id).addEventListener('input',updExp); }); updExp();
+  function updDof(){
+    var f=+$('dofF').value, ap=APS[+$('dofAp').value], d=+$('dofD').value*1000, c=0.029;
+    $('dofFOut').textContent=f+'مم'; $('dofApOut').textContent='f/'+ap; $('dofDOut').textContent=(d/1000)+' متر';
+    var H=(f*f)/(ap*c)+f;
+    var near=(d*(H-f))/(H+d-2*f), far=(d*(H-f))/(H-d);
+    var farTxt = far<0||!isFinite(far)?'لحد اللانهاية ∞':(far/1000).toFixed(2)+' متر';
+    $('dofOut').textContent='الحدة من '+(near/1000).toFixed(2)+' متر إلى '+farTxt+' — عمق المجال '+(far>0&&isFinite(far)?((far-near)/1000).toFixed(2)+' متر':'كبير جدًا');
+  }
+  ['dofF','dofAp','dofD'].forEach(function(id){ $(id).addEventListener('input',updDof); }); updDof();
+  function mins(t){ var p=t.split(':'); return (+p[0])*60+(+p[1]); }
+  function fmt(m){ m=((m%1440)+1440)%1440; var hh=Math.floor(m/60), mm=m%60; return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm; }
+  function updGolden(){
+    var sr=mins($('sunrise').value||'06:45'), ss=mins($('sunset').value||'16:55');
+    $('goldenOut').innerHTML='🌅 ذهبية الصبح: '+fmt(sr)+' – '+fmt(sr+60)+'<br>🌇 ذهبية المغرب: '+fmt(ss-60)+' – '+fmt(ss)+'<br>💙 الساعة الزرقا: '+fmt(ss)+' – '+fmt(ss+30);
+  }
+  ['sunrise','sunset'].forEach(function(id){ $(id).addEventListener('input',updGolden); }); updGolden();
+  $('thirdsToggle').addEventListener('change',function(){ $('thirdsGrid').style.display=this.checked?'':'none'; });
+})();
+</script>
+
 </body>
 </html>
