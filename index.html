@@ -389,6 +389,41 @@ body{padding-bottom:96px}
 .thirds-grid{position:absolute;inset:0;background:linear-gradient(to right,transparent calc(33.33% - 1px),rgba(255,217,77,.85) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,217,77,.85) 66.66%,transparent calc(66.66% + 1px)),linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(255,217,77,.85) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,217,77,.85) 66.66%,transparent calc(66.66% + 1px))}
 @media(max-width:380px){.sec-grid{grid-template-columns:repeat(2,1fr)}}
 
+
+/* ===== BODA Photography home redesign (reference 2026-12-11) ===== */
+.app-home{padding:10px 0 34px}
+.boda-hero{position:relative;border-radius:24px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 0 34px rgba(212,175,55,.45),0 18px 40px rgba(0,0,0,.6);margin:4px 0 16px;min-height:330px;background:#060503}
+.boda-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.boda-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,5,3,.88) 0%,rgba(6,5,3,.55) 45%,transparent 78%),linear-gradient(0deg,rgba(6,5,3,.75),transparent 45%)}
+.boda-hero-body{position:relative;z-index:2;padding:34px 22px 54px;text-align:right}
+.boda-hero h2{font-family:"Cairo";font-size:clamp(27px,7vw,42px);font-weight:900;color:#fff;margin:0;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.boda-hero h2 .gold{display:block;color:#f5c542;font-size:1.18em;text-shadow:0 0 22px rgba(245,197,66,.55)}
+.boda-hero p{color:#fff;font-size:clamp(15px,4vw,19px);font-weight:700;margin:10px 0 20px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.boda-hero .gold-btn{font-size:19px;padding:13px 34px;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 24px rgba(245,197,66,.65),0 10px 24px rgba(0,0,0,.55)}
+.hero-dots{position:absolute;z-index:2;bottom:16px;left:20px;display:flex;gap:8px}
+.hero-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55)}
+.hero-dots i.on{background:#f5c542;box-shadow:0 0 10px #f5c542}
+.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.home-card{position:relative;border-radius:22px;overflow:hidden;border:2px solid #d4af37;min-height:178px;color:#fff;text-decoration:none;box-shadow:0 0 20px rgba(212,175,55,.3),0 12px 28px rgba(0,0,0,.55);background:#0f0a04}
+.home-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,5,3,.94) 8%,rgba(6,5,3,.35) 55%,rgba(6,5,3,.15))}
+.home-card .hc-in{position:relative;z-index:2;height:100%;min-height:178px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:14px 10px 16px;box-sizing:border-box}
+.home-card .hc-ic{font-size:44px;line-height:1;margin-bottom:auto;padding-top:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+.home-card b{font-family:"Cairo";font-size:clamp(19px,5vw,25px);font-weight:900;text-shadow:0 2px 10px #000}
+.home-card span{color:#f0e2bb;font-size:14.5px;font-weight:700}
+.home-card .go{position:absolute;z-index:3;bottom:14px;inset-inline-start:12px;width:34px;height:34px;border:2px solid #f5c542;border-radius:50%;display:grid;place-items:center;color:#f5c542;font-size:20px;font-weight:900;background:rgba(6,5,3,.55)}
+.home-card:active{transform:scale(.98)}
+.home-banner{position:relative;border-radius:22px;overflow:hidden;border:2px solid #d4af37;min-height:132px;display:flex;align-items:center;color:#fff;text-decoration:none;box-shadow:0 0 24px rgba(212,175,55,.4),0 12px 28px rgba(0,0,0,.55);margin-bottom:18px;background:#060503}
+.home-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.home-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,5,3,.92) 30%,rgba(6,5,3,.35) 70%,transparent)}
+.home-banner .hb-in{position:relative;z-index:2;padding:20px 22px;text-align:right}
+.home-banner b{font-family:"Cairo";font-size:clamp(22px,6vw,32px);font-weight:900;display:block;text-shadow:0 2px 12px #000}
+.home-banner span{color:#f5c542;font-family:Georgia,serif;letter-spacing:.14em;font-weight:700}
+.bottom-nav{margin:0 10px calc(10px + env(safe-area-inset-bottom));border:2px solid rgba(212,175,55,.75);border-radius:22px;padding:6px;box-shadow:0 0 26px rgba(212,175,55,.35),0 14px 34px rgba(0,0,0,.65)}
+.bottom-nav button{border-radius:16px}
+.bottom-nav button.active{color:#171106;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 18px rgba(245,197,66,.6);font-weight:900}
+@media(max-width:380px){.home-card{min-height:158px}.home-card .hc-in{min-height:158px}}
+
 </style>
 </head>
 <body>
@@ -428,34 +463,33 @@ body{padding-bottom:96px}
 
 <!-- ===== عدستي app home ===== -->
 <div class="wrap app-home" id="appHome">
-  <div class="app-top">
-    <img src="icon.svg" alt="أيقونة عدستي">
-    <div><div class="app-name">عدستي</div><div class="app-tag">ADASTI · عالم التصوير بين يديك</div></div>
-  </div>
-  <p class="app-greet">مرحبًا بيك في عدستي 👋</p>
-  <p class="app-greet-sub">استكشف عالم التصوير معنا، من الصفر للاحتراف</p>
-  <div class="hero-card">
+  <div class="boda-hero">
     <img src="__IMG_000__" alt="غروب فوق بحيرة وجبال">
-    <div class="hc-body">
-      <h2>دروس التصوير من الصفر للاحتراف</h2>
-      <p>دروس ومحاكيات تفاعلية واختبارات بالعربي</p>
-      <a class="gold-btn" href="#basics">ابدأ التعلم ←</a>
+    <div class="boda-hero-body">
+      <h2>مرحبًا بك في<span class="gold">بودا فوتوغرافي</span></h2>
+      <p>اكتشف عالم التصوير معنا .. من الصفر للاحتراف</p>
+      <a class="gold-btn" href="#basics">ابدأ التعلم ▶</a>
     </div>
+    <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="home-cards">
+    <a class="home-card" href="#basics"><img src="__IMG_223__" alt="فتاة في حقل وقت الغروب" loading="lazy"><span class="hc-in"><span class="hc-ic">🎬</span><b>دروس التصوير</b><span>تعلم خطوة بخطوة</span></span><span class="go">›</span></a>
+    <a class="home-card" href="#gallery"><img src="__IMG_213__" alt="غروب فوق تلال وبحيرة" loading="lazy"><span class="hc-in"><span class="hc-ic">🖼️</span><b>معرض الأعمال</b><span>أجمل صورنا</span></span><span class="go">›</span></a>
+    <a class="home-card" href="#path"><img src="__IMG_218__" alt="حمامة على صخرة" loading="lazy"><span class="hc-in"><span class="hc-ic">🎓</span><b>أكاديمية التصوير</b><span>دورات متكاملة</span></span><span class="go">›</span></a>
+    <a class="home-card" href="#tools"><img src="__IMG_224__" alt="عدسات كاميرا" loading="lazy"><span class="hc-in"><span class="hc-ic">🛠️</span><b>أدوات المصور</b><span>أدوات احترافية مجانًا</span></span><span class="go">›</span></a>
+  </div>
+  <a class="home-banner" href="#path"><img src="__IMG_224__" alt="عدسات كاميرا بإضاءة ذهبية" loading="lazy"><span class="hb-in"><b>طوّر مهاراتك في التصوير</b><span>— BODA Photography —</span></span></a>
+  <h3 class="app-h">دروس مميزة</h3>
+  <div class="feat-row">
+    <a class="feat-card" href="#basics"><img src="__IMG_218__" alt="حمامة على صخرة" loading="lazy"><div class="fc-body"><b>أساسيات التصوير</b><span>مثلث التعريض · للمبتدئين</span></div></a>
+    <a class="feat-card" href="#light"><img src="__IMG_223__" alt="فتاة في حقل وقت الغروب" loading="lazy"><div class="fc-body"><b>الإضاءة والساعة الذهبية</b><span>الصورة بتتبني بالنور</span></div></a>
+    <a class="feat-card" href="#composition"><img src="__IMG_213__" alt="غروب فوق تلال وبحيرة" loading="lazy"><div class="fc-body"><b>التكوين</b><span>رتّب الكادر قبل ما تدوس</span></div></a>
+    <a class="feat-card" href="#types"><img src="__IMG_214__" alt="بلشون أبيض في المية" loading="lazy"><div class="fc-body"><b>أنواع التصوير</b><span>طبيعة وبورتريه وأفراح</span></div></a>
   </div>
   <div class="sec-grid">
-    <a class="sec-card" href="#path"><span class="ic">🎓</span><b>أكاديمية التصوير</b></a>
-    <a class="sec-card" href="#tools"><span class="ic">🛠️</span><b>أدوات المصور</b></a>
-    <a class="sec-card" href="#gallery"><span class="ic">🖼️</span><b>معرض الأعمال</b></a>
     <a class="sec-card" href="#quiz"><span class="ic">📝</span><b>الاختبارات</b></a>
     <a class="sec-card" href="#basics"><span class="ic">🎛️</span><b>المحاكيات</b></a>
     <a class="sec-card" href="#service"><span class="ic">✨</span><b>تعديل الصور</b></a>
-  </div>
-  <h3 class="app-h">دروس مميزة</h3>
-  <div class="feat-row">
-    <a class="feat-card" href="#basics"><img src="__IMG_218__" alt="حمامة على صخرة"><div class="fc-body"><b>أساسيات التصوير</b><span>مثلث التعريض · للمبتدئين</span></div></a>
-    <a class="feat-card" href="#light"><img src="__IMG_223__" alt="فتاة في حقل وقت الغروب"><div class="fc-body"><b>الإضاءة والساعة الذهبية</b><span>الصورة بتتبني بالنور</span></div></a>
-    <a class="feat-card" href="#composition"><img src="__IMG_213__" alt="غروب فوق تلال وبحيرة"><div class="fc-body"><b>التكوين</b><span>رتّب الكادر قبل ما تدوس</span></div></a>
-    <a class="feat-card" href="#types"><img src="__IMG_214__" alt="بلشون أبيض في المية"><div class="fc-body"><b>أنواع التصوير</b><span>طبيعة وبورتريه وأفراح</span></div></a>
   </div>
   <div class="soon-card"><b>قريبًا في عدستي:</b> استوديو تعديل الصور · مساعد ذكاء اصطناعي · مجتمع المصورين</div>
 </div>
