@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060503">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>عدستي — لا يوجد اتصال</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#060503;color:#f7efdb;font-family:"Tajawal",system-ui,sans-serif;text-align:center;padding:24px}
+  .box{max-width:420px}
+  img{width:96px;height:96px;margin:0 auto 18px}
+  h1{font-size:26px;margin:0 0 10px;color:#ffd94d}
+  p{color:#c9b992;line-height:1.9;margin:0 0 22px}
+  button{background:transparent;color:#ffd94d;border:1.5px solid #e3ac1c;border-radius:14px;
+    padding:12px 28px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;
+    box-shadow:0 0 18px rgba(227,172,28,.35)}
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="icon.svg" alt="عدستي">
+    <h1>لا يوجد اتصال بالإنترنت</h1>
+    <p>شكل النت قطع دلوقتي. الصفحات اللي فتحتها قبل كده ممكن تشتغل، أو جرّب تاني لما النت يرجع.</p>
+    <button onclick="location.reload()">حاول تاني</button>
+  </div>
+</body>
+</html>

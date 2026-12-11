@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060503">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عدستي">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>من نحن | A.R. Lens — تعليم التصوير بالعربي</title>
 <meta name="description" content="تعرف على بودا، مصور مصري من القاهرة، وموقع A.R. Lens لتعليم التصوير بالعربي: دروس شرح التصوير، محاكيات تفاعلية، اختبارات، معرض صور، وخدمة تعديل صور.">
 <link rel="canonical" href="https://boda2322003a7a-boop.github.io/boda-photography/about.html">
@@ -108,5 +114,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <p>للتواصل وطلب تعديل الصور: <a href="https://wa.me/201069897614" target="_blank" rel="noopener"><strong>كلمني واتساب</strong></a></p>
   </div>
 </footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
 </body>
 </html>

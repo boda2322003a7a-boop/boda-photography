@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060503">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عدستي">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>A.R. Lens — شرح التصوير كله | دليلك الكامل من الصفر للاحتراف</title>
 <meta name="description" content="تعليم التصوير بالعربي من الصفر للاحتراف: دروس شرح التصوير بالكاميرا والموبايل، الإضاءة والتكوين، تصوير الطبيعة والبورتريه والأفراح، محاكيات تفاعلية واختبارات ومعرض صور.">
 <meta name="author" content="Boda — BODA Photography">
@@ -1732,6 +1739,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <a href="contact.html">اتصل بنا</a>
     </nav>
     <p>للتواصل وطلب تعديل الصور: <a href="https://wa.me/201069897614" target="_blank" rel="noopener"><strong>كلمني واتساب</strong></a></p>
+    <p id="installWrap" hidden>
+      <button id="installBtn" type="button" style="background:transparent;color:#ffd94d;border:1.5px solid #e3ac1c;border-radius:14px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 0 18px rgba(227,172,28,.35)">📲 ثبّت تطبيق عدستي</button>
+    </p>
+    <p id="installHint" hidden style="color:#c9b992"></p>
   </div>
 </footer>
 
@@ -2464,6 +2475,45 @@ function $(id){return document.getElementById(id)}
       try{ sessionStorage.setItem('ar-lens-counted','1'); }catch(e){}
     }
   }).catch(function(){});
+})();
+</script>
+
+<!-- عدستي Adasti PWA: service worker + install button -->
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var wrap = document.getElementById('installWrap');
+  var btn = document.getElementById('installBtn');
+  var hint = document.getElementById('installHint');
+  if (!wrap || !btn) return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return; // already installed: keep button hidden
+  wrap.hidden = false;
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+  });
+  window.addEventListener('appinstalled', function(){
+    wrap.hidden = true;
+    if (hint) hint.hidden = true;
+  });
+  btn.addEventListener('click', function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; });
+      return;
+    }
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    hint.textContent = isIOS
+      ? 'على الآيفون: دوس زر المشاركة ⬆️ تحت، وبعدين اختار «إضافة إلى الشاشة الرئيسية».'
+      : 'من متصفح كروم: دوس على ⋮ فوق، وبعدين اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    hint.hidden = false;
+  });
 })();
 </script>
 </body>
