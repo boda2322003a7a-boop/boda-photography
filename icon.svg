@@ -1,14 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#060503"/>
-  <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd94d"/>
-      <stop offset="1" stop-color="#df9f06"/>
-    </linearGradient>
-  </defs>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#gold)" stroke-width="26"/>
-  <circle cx="256" cy="256" r="118" fill="none" stroke="#e3ac1c" stroke-width="10"/>
-  <polygon points="256,168 332,212 332,300 256,344 180,300 180,212" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round"/>
-  <circle cx="256" cy="256" r="40" fill="url(#gold)"/>
-  <circle cx="206" cy="196" r="14" fill="#ffe082"/>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6e5014"/><stop offset="0.3" stop-color="#d4af37"/>
+<stop offset="0.5" stop-color="#fff0b4"/><stop offset="0.7" stop-color="#d4af37"/>
+<stop offset="1" stop-color="#785a19"/></linearGradient>
+<radialGradient id="glass" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#0f2d6e"/><stop offset="0.62" stop-color="#0f2d6e"/>
+<stop offset="1" stop-color="#0a193c"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="#060503"/>
+<g fill="none" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round">
+<rect x="66" y="186" width="380" height="224" rx="38"/>
+<polygon points="176,186 218,122 294,122 336,186"/>
+</g>
+<circle cx="396" cy="228" r="14" fill="url(#gold)"/>
+<circle cx="256" cy="298" r="80" fill="url(#glass)"/>
+<ellipse cx="225" cy="246" rx="17" ry="16" fill="#ffffff" opacity="0.33"/>
+<circle cx="256" cy="298" r="92" fill="none" stroke="url(#gold)" stroke-width="12"/>
+<path d="M312 -361Q233 -361 174.5 -331.0Q116 -301 83.5 -250.0Q51 -199 51 -136Q51 -99 63.5 -56.5Q76 -14 104.5 25.5Q133 65 180 92Q149 125 124.5 173.0Q100 221 100 270Q100 384 175.5 450.5Q251 517 393 517Q427 517 463.5 511.0Q500 505 532.0 497.0Q564 489 583 483L531 338Q494 349 464.0 355.5Q434 362 402 362Q350 362 313.5 332.5Q277 303 277 255Q277 239 286.0 213.5Q295 188 309 159Q354 176 398.5 191.0Q443 206 486 218L524 85Q427 58 376.5 38.5Q326 19 302 3Q259 -25 246.0 -55.5Q233 -86 234 -111Q235 -157 270.0 -183.0Q305 -209 359 -209Q377 -209 395.0 -208.0Q413 -207 443.5 -203.5Q474 -200 531 -194L552 -332Q467 -349 411.5 -355.0Q356 -361 312 -361Z" fill="url(#gold)" transform="translate(222.72 306.19) scale(0.10500 -0.10500)"/>
 </svg>
