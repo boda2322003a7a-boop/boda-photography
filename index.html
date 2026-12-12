@@ -393,7 +393,9 @@ body{padding-bottom:96px}
 /* ===== BODA Photography home redesign (reference 2026-12-11) ===== */
 .app-home{padding:10px 0 34px}
 .boda-hero{position:relative;border-radius:24px;overflow:hidden;border:2px solid #d4af37;box-shadow:0 0 34px rgba(212,175,55,.45),0 18px 40px rgba(0,0,0,.6);margin:4px 0 16px;min-height:330px;background:#060503}
-.boda-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.boda-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.boda-hero>img.on{opacity:1}
+.boda-hero{touch-action:pan-y}
 .boda-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,5,3,.88) 0%,rgba(6,5,3,.55) 45%,transparent 78%),linear-gradient(0deg,rgba(6,5,3,.75),transparent 45%)}
 .boda-hero-body{position:relative;z-index:2;padding:34px 22px 54px;text-align:right}
 .boda-hero h2{font-family:"Cairo";font-size:clamp(27px,7vw,42px);font-weight:900;color:#fff;margin:0;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.8)}
@@ -401,8 +403,8 @@ body{padding-bottom:96px}
 .boda-hero p{color:#fff;font-size:clamp(15px,4vw,19px);font-weight:700;margin:10px 0 20px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .boda-hero .gold-btn{font-size:19px;padding:13px 34px;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 24px rgba(245,197,66,.65),0 10px 24px rgba(0,0,0,.55)}
 .hero-dots{position:absolute;z-index:2;bottom:16px;left:20px;display:flex;gap:8px}
-.hero-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55)}
-.hero-dots i.on{background:#f5c542;box-shadow:0 0 10px #f5c542}
+.hero-dots button{width:11px;height:11px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.hero-dots button.on{background:#f5c542;box-shadow:0 0 10px #f5c542}
 .home-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
 .home-card{position:relative;border-radius:22px;overflow:hidden;border:2px solid #d4af37;min-height:178px;color:#fff;text-decoration:none;box-shadow:0 0 20px rgba(212,175,55,.3),0 12px 28px rgba(0,0,0,.55);background:#0f0a04}
 .home-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -440,7 +442,7 @@ body{padding-bottom:96px}
 .boda-hero p{font-size:clamp(13px,3.4vw,16px);margin:8px 0 16px}
 .boda-hero .gold-btn{font-size:16px;padding:10px 26px}
 .hero-dots{bottom:13px;left:16px;gap:6px}
-.hero-dots i{width:9px;height:9px}
+.hero-dots button{width:9px;height:9px}
 .home-cards{gap:11px;margin-bottom:13px}
 .home-card{min-height:148px;border-radius:18px}
 .home-card .hc-in{min-height:148px;padding:11px 8px 13px}
@@ -499,14 +501,17 @@ body{padding-bottom:96px}
 
 <!-- ===== عدستي app home ===== -->
 <div class="wrap app-home" id="appHome">
-  <div class="boda-hero">
-    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_000__" alt="غروب فوق بحيرة وجبال">
+  <div class="boda-hero" id="heroSlider">
+    <img class="on" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_000__" alt="غروب فوق بحيرة وجبال">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-slidekey="__IMG_223__" alt="فتاة في حقل وقت الغروب" aria-hidden="true">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-slidekey="__IMG_213__" alt="غروب فوق تلال وبحيرة" aria-hidden="true">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-slidekey="__IMG_214__" alt="بلشون أبيض في المية" aria-hidden="true">
     <div class="boda-hero-body">
       <h2>مرحبًا بك في<span class="gold">بودا فوتوغرافي</span></h2>
       <p>اكتشف عالم التصوير معنا .. من الصفر للاحتراف</p>
       <a class="gold-btn" href="#basics">ابدأ التعلم ▶</a>
     </div>
-    <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="hero-dots" role="tablist" aria-label="شرائح البانر"><button type="button" class="on" aria-label="شريحة 1"></button><button type="button" aria-label="شريحة 2"></button><button type="button" aria-label="شريحة 3"></button><button type="button" aria-label="شريحة 4"></button></div>
   </div>
   <div class="home-cards">
     <a class="home-card" href="#basics"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_223__" alt="فتاة في حقل وقت الغروب" loading="lazy"><span class="hc-in"><span class="hc-ic">🎬</span><b>دروس التصوير</b><span>تعلم خطوة بخطوة</span></span><span class="go">›</span></a>
@@ -2716,6 +2721,50 @@ function $(id){return document.getElementById(id)}
     requestAnimationFrame(function(){ __scrollTick = false; resolveKeysNow(); });
   }, { passive: true });
   sweep();
+})();
+</script>
+<script>
+/* Hero slider: 4 slides, swipe + dots + autoplay (pauses on interaction,
+   respects prefers-reduced-motion). Slide photos load through the same
+   lazy per-image loader as the rest of the page. */
+(function(){
+  var hero=document.getElementById('heroSlider'); if(!hero) return;
+  var slides=[].slice.call(hero.querySelectorAll(':scope > img'));
+  var dots=[].slice.call(hero.querySelectorAll('.hero-dots button'));
+  if(slides.length<2) return;
+  var cur=0, timer=null, resumeT=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loadSlide(i){
+    var img=slides[i], key=img.getAttribute('data-slidekey');
+    if(key&&window.__loadImgKey){ img.removeAttribute('data-slidekey');
+      window.__loadImgKey(key,function(d){ if(d) img.src=d; }); }
+  }
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(im,j){ im.classList.toggle('on',j===cur); });
+    dots.forEach(function(d,j){ d.classList.toggle('on',j===cur); });
+    loadSlide(cur); loadSlide((cur+1)%slides.length);
+  }
+  function play(){ if(reduced||timer) return;
+    timer=setInterval(function(){ if(!document.hidden) show(cur+1); },5000); }
+  function pause(){ if(timer){ clearInterval(timer); timer=null; }
+    if(resumeT) clearTimeout(resumeT);
+    resumeT=setTimeout(play,10000); }
+  dots.forEach(function(d,j){ d.addEventListener('click',function(){ show(j); pause(); }); });
+  var x0=null;
+  hero.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; pause(); },{passive:true});
+  hero.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40) show(cur+(dx<0?1:-1));
+  },{passive:true});
+  hero.addEventListener('mousedown',function(e){ x0=e.clientX; pause(); });
+  hero.addEventListener('mouseup',function(e){
+    if(x0===null) return;
+    var dx=e.clientX-x0; x0=null;
+    if(Math.abs(dx)>40) show(cur+(dx<0?1:-1));
+  });
+  loadSlide(1); play();
 })();
 </script>
 <!-- Visitor counter (private — hidden from visitors): CountAPI — key "boda-ar-lens-visits".
