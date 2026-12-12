@@ -2,7 +2,7 @@
    App-shell precache + network-first navigations + cache-first static assets.
    Only same-origin GET requests are handled; cross-origin traffic
    (visitor counter, WhatsApp, fonts) always goes straight to the network. */
-var CACHE = 'adasti-v12';
+var CACHE = 'adasti-v13';
 var SHELL = [
   './',
   './index.html',
