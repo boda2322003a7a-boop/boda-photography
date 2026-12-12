@@ -235,6 +235,12 @@ tr td:first-child{font-weight:800;white-space:nowrap}
 .quiz-lesson{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#3a2a08,#241a04);border:1.5px solid var(--gold);color:var(--gold);border-radius:10px;padding:6px 12px;font-weight:800;text-decoration:none}
 .quiz-retry{margin-top:16px;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid var(--gold);color:var(--gold);border-radius:12px;padding:12px 18px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .quiz-perfect{color:#a9e5ae;font-weight:800}
+.quiz-chip{display:inline-block;background:rgba(227,172,28,.12);border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:8px}
+.quiz-fb{line-height:1.8}
+.quiz-bar{height:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.quiz-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1c,var(--gold));border-radius:999px;transition:width .6s ease}
+.quiz-break{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.quiz-break span{background:rgba(227,172,28,.08);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:10px 0}
@@ -492,7 +498,7 @@ body{padding-bottom:96px}
     <a href="#editing">التعديل</a>
     <a href="#plan">خطة التدريب</a>
     <a href="#quiz">اختبر نفسك</a>
-    <a href="#quiz2">🎯 اختبار متقدم</a>
+    <a href="#quiz2">🎯 تحدي المحترفين</a>
     <a href="#gallery" class="gold-link">🖼️ المعرض</a>
     <a href="#service">تعديل صورك</a>
   </nav>
@@ -1208,10 +1214,10 @@ body{padding-bottom:96px}
 <section id="quiz" data-search="اختبار اسئلة امتحان">
   <div class="sec-head">
     <span class="num">اختبر نفسك</span>
-    <h2>اختبار ١ — الأساسيات · ٧ أسئلة</h2>
-    <p>اختار إجابة كل سؤال وهتعرف نتيجتك ومستواك فوراً.</p>
+    <h2>اختبار ١ — حدّد مستواك · ١٠ أسئلة</h2>
+    <p>١٠ أسئلة عشوائية من بنك كبير: مبتدئ ومتوسط ومحترف. كل محاولة أسئلة وترتيب مختلف، وفي الآخر هنقولك مستواك بالظبط وإيه اللي تركّز عليه.</p>
   </div>
-  <div class="quiz-tabs"><a href="#quiz" class="active">📝 اختبار الأساسيات</a><a href="#quiz2">🎯 اختبار متقدم</a></div>
+  <div class="quiz-tabs"><a href="#quiz" class="active">📝 حدّد مستواك</a><a href="#quiz2">🎯 تحدي المحترفين</a></div>
   <div id="quizBox"></div>
   <div id="quizResult1"></div>
 </section>
@@ -1220,10 +1226,10 @@ body{padding-bottom:96px}
 <section id="quiz2" data-search="اختبار متقدم اسئلة امتحان مستوى">
   <div class="sec-head">
     <span class="num">اختبر نفسك</span>
-    <h2>اختبار ٢ — متقدم · ٧ أسئلة</h2>
-    <p>٧ أسئلة أصعب: إضاءة، تكوين، نجوم، شارع، حركة، تعديل، وإعدادات. خلّصه وهتعرف مستواك وإيه اللي تركّز عليه.</p>
+    <h2>اختبار ٢ — تحدي المحترفين · ١٠ أسئلة</h2>
+    <p>١٠ أسئلة عشوائية أغلبها متوسط ومحترف: إضاءة، تكوين، عدسات، نجوم، حركة، وتعديل. ده الاختبار اللي بيفرّق فعلًا بين المتوسط والمحترف.</p>
   </div>
-  <div class="quiz-tabs"><a href="#quiz">📝 اختبار الأساسيات</a><a href="#quiz2" class="active">🎯 اختبار متقدم</a></div>
+  <div class="quiz-tabs"><a href="#quiz">📝 حدّد مستواك</a><a href="#quiz2" class="active">🎯 تحدي المحترفين</a></div>
   <div id="quiz2Box"></div>
   <div id="quizResult2"></div>
 </section>
@@ -2117,58 +2123,7 @@ thirdsBtn.addEventListener('click', function(){
 var baBox = document.getElementById('baBox'), baRange = document.getElementById('baRange');
 baRange.addEventListener('input', function(){ baBox.style.setProperty('--pos', baRange.value + '%'); });
 
-// ===== Quizzes: 1 = basics, 2 = advanced =====
-function quizLevel(n){
-  if (n >= 6) return {name:'🏆 محترف', cls:'lvl-pro', msg:'مستوى ممتاز! إنت فاهم كويس، كمّل تدريب عملي وجرّب أنواع جديدة.'};
-  if (n >= 4) return {name:'⭐ متوسط', cls:'lvl-mid', msg:'مستوى كويس جداً! فاضل خطوات بسيطة وتوصل للاحتراف.'};
-  return {name:'🌱 مبتدئ', cls:'lvl-beg', msg:'بداية كويسة! راجع الدروس اللي تحت وجرّب المحاكيات، وهتظبط معاك بسرعة.'};
-}
-function buildQuiz(data, boxId, resultId){
-  var box = document.getElementById(boxId), result = document.getElementById(resultId);
-  var answered = 0, correctCount = 0, wrongTopics = [];
-  box.innerHTML = ''; result.innerHTML = '';
-  data.forEach(function(item, qi){
-    var div = document.createElement('div'); div.className = 'quiz-q';
-    var h = document.createElement('h3'); h.textContent = (qi+1) + '- ' + item.q; div.appendChild(h);
-    var opts = document.createElement('div'); opts.className = 'quiz-opts';
-    var fb = document.createElement('div'); fb.className = 'quiz-fb';
-    item.opts.forEach(function(opt, oi){
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
-      b.addEventListener('click', function(){
-        if (div.dataset.done) return; div.dataset.done = '1'; answered++;
-        var btns = opts.querySelectorAll('button');
-        btns[item.a].classList.add('correct');
-        if (oi === item.a) { correctCount++; fb.textContent = '✅ صح! ' + item.why; }
-        else { b.classList.add('wrong'); fb.textContent = '❌ مش دي. ' + item.why; wrongTopics.push(item.topic); }
-        fb.style.display = 'block';
-        if (answered === data.length) showQuizResult();
-      });
-      opts.appendChild(b);
-    });
-    div.appendChild(opts); div.appendChild(fb); box.appendChild(div);
-  });
-  function showQuizResult(){
-    var lvl = quizLevel(correctCount);
-    var html = '<div class="quiz-result"><div class="quiz-level ' + lvl.cls + '">' + lvl.name + '</div>'
-      + '<div class="quiz-bigscore">نتيجتك: ' + correctCount + ' من ' + data.length + '</div>'
-      + '<p>' + lvl.msg + '</p>';
-    if (wrongTopics.length) {
-      html += '<h4>🎯 ركّز على:</h4><ul class="quiz-focus">';
-      var seen = {};
-      wrongTopics.forEach(function(t){
-        if (seen[t.name]) return; seen[t.name] = 1;
-        html += '<li><b>' + t.name + '</b> — ' + t.tip + '<br><a class="quiz-lesson" href="' + t.link + '">' + t.linkLabel + ' ←</a></li>';
-      });
-      html += '</ul>';
-    } else {
-      html += '<p class="quiz-perfect">🎉 علامة كاملة! ولا غلطة — إنت جاهز تنزل تصوّر! 📸</p>';
-    }
-    html += '<button type="button" class="quiz-retry">🔄 إعادة الاختبار</button></div>';
-    result.innerHTML = html;
-    result.querySelector('.quiz-retry').addEventListener('click', function(){ buildQuiz(data, boxId, resultId); });
-    result.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-}
+// ===== Quizzes: question bank (3 levels) + random draw + level result =====
 var quizData = [
   { q:'عايز تصوّر طائر بيطير وصورك بتطلع مهزوزة. أول حاجة تعملها؟', opts:['أرفع سرعة الغالق لـ 1/1600 أو أسرع','أقلّل الآيزو لـ 100','أقفل الفتحة لـ f/16'], a:0, why:'الاهتزاز مع الحركة علاجه سرعة غالق أعلى — هي اللي بتجمّد الحركة.', topic:{name:'سرعة الغالق وتجميد الحركة', tip:'جرّب محاكي الحركة وارفع سرعة الغالق مع الأجسام السريعة.', link:'#lab-motion', linkLabel:'محاكي الحركة'} },
   { q:'أنهي فتحة تدّي عزل خلفية (بوكيه) أقوى للبورتريه؟', opts:['f/11','f/5.6','f/1.8'], a:2, why:'الرقم الأصغر = فتحة أوسع = عمق ميدان أضيق وعزل أقوى.', topic:{name:'الفتحة والعزل (البوكيه)', tip:'افتح الفتحة (رقم f صغير) لما تعوز خلفية معزولة في البورتريه.', link:'#basics', linkLabel:'درس الأساسيات'} },
@@ -2187,8 +2142,135 @@ var quiz2Data = [
   { q:'صورتك ألوانها باهتة والتباين ضعيف. إيه الترتيب الصح قبل ما تحط أي فلتر؟', opts:['أحط فلتر جاهز على طول','أظبط التعريض والتباين وتوازن الأبيض الأول، وبعدين الألوان','أزوّد التشبع لأقصى حد'], a:1, why:'التعديل الصح بيبدأ بالأساس (تعريض، تباين، توازن أبيض) — الفلتر آخر خطوة مش أولها.', topic:{name:'التعديل', tip:'ابدأ بالتعريض والتباين وتوازن الأبيض، وبعدين الألوان والفلتر.', link:'#editing', linkLabel:'درس التعديل'} },
   { q:'في وضع Pro بالموبايل لقيت الصورة مظلمة رغم إن النور كويس. أول حاجة تراجعها؟', opts:['قيمة التعريض EV وسرعة الغالق والآيزو — واحد منهم مقفول على قيمة مظلمة','أغيّر الفلتر','أمسح الصورة وأصوّر تاني بنفس الإعدادات'], a:0, why:'في الوضع الاحترافي إنت اللي بتتحكم — راجع مثلث التعريض (غالق، فتحة، آيزو) وقيمة EV قبل أي حاجة.', topic:{name:'إعدادات الكاميرا', tip:'راجع مثلث التعريض وقيمة EV في وضع Pro قبل ما تصوّر.', link:'#basics', linkLabel:'درس الأساسيات'} }
 ];
-buildQuiz(quizData, 'quizBox', 'quizResult1');
-buildQuiz(quiz2Data, 'quiz2Box', 'quizResult2');
+
+var quizNewData = [
+  // ===== مبتدئ (جديد) =====
+  { lvl:1, q:'رفعت الآيزو ISO في مكان ضلمة والصورة بقت منقّطة (نويز). ليه؟', opts:['لأن الآيزو العالي بيضخّم إشارة الحساس فبيظهر النويز أكتر','لأن العدسة اتوسخت','لأن الفلاش كان شغال'], a:0, why:'الآيزو مش بيخلق نور، هو بيضخّم اللي موجود — فكل ما يعلى، النويز يعلى معاه. ارفعه على قد الحاجة بس.', topic:{name:'الآيزو والنويز', tip:'ارفع الآيزو على قد النور بس، وجرّب تثبّت إيدك أو تفتح الفتحة الأول.', link:'#basics', linkLabel:'درس الأساسيات'} },
+  { lvl:1, q:'صورة البحر طالعة مايلة والأفق مش مستقيم. أسرع حل قبل التصوير؟', opts:['أفعّل شبكة الكاميرا وأظبط الأفق عليها','أصوّر بسرعة وأعدّل بعدين دايماً','أقلب الموبايل على جنبه'], a:0, why:'الأفق المايل أول حاجة العين بتلقطها. الشبكة بتخليك تظبطه في ثانية قبل ما تدوس.', topic:{name:'التكوين والأفق', tip:'فعّل الشبكة وخلي الأفق مستقيم على خط من خطوطها.', link:'#composition', linkLabel:'درس التكوين'} },
+  { lvl:1, q:'بتصوّر بالموبايل والصورة مركّزة على الخلفية والشخص ضبابي. تعمل إيه؟', opts:['أدوس على وش الشخص في الشاشة عشان الفوكس يروح له','أقرّب الزوم الرقمي لأقصى حد','أشغّل الفلاش'], a:0, why:'الموبايل بيختار الفوكس لوحده وبيغلط كتير — دوسة على العنصر المهم بتقوله يركّز فين.', topic:{name:'الفوكس بالموبايل', tip:'دوس على العنصر المهم في الشاشة قبل التصوير على طول.', link:'#mobile', linkLabel:'درس الموبايل'} },
+  { lvl:1, q:'عايز بورتريه بنور ناعم وجميل جوه البيت من غير معدات. أحسن مكان؟', opts:['تحت لمبة السقف على طول','جنب شباك كبير والنور جاي من الجنب','في أوضة ضلمة مع فلاش الموبايل'], a:1, why:'نور الشباك الجانبي ناعم وبيعمل ظلال حلوة على الوش — لمبة السقف بتعمل ظلال وحشة تحت العين.', topic:{name:'إضاءة البورتريه', tip:'قرّب الشخص من شباك وخلي النور ييجي من جنبه.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { lvl:1, q:'عملت زوم رقمي كبير بالموبايل والصورة بقت مبكسلة. السبب؟', opts:['الزوم الرقمي بيقصّ من الصورة ويكبّرها فالجودة بتقع','الموبايل سخن','الآيزو كان قليل'], a:0, why:'الزوم الرقمي مش عدسة، ده قص وتكبير — قرّب برجليك أو استخدم عدسة الزوم الحقيقية لو موجودة.', topic:{name:'الزوم الرقمي', tip:'قرّب برجليك بدل الزوم الرقمي على قد ما تقدر.', link:'#mobile', linkLabel:'درس الموبايل'} },
+  { lvl:1, q:'قبل ما تدوس زر التصوير، إيه الحاجة اللي ناس كتير بتنساها وتبوّظ الصورة؟', opts:['أبص على أطراف الكادر والخلفية لأي حاجة مشتتة','أرفع الآيزو','أغيّر الفلتر'], a:0, why:'عمود طالع من راس الشخص أو زبالة في الركن بيبوّظوا أحلى لقطة — بص على الأطراف ثانية واحدة قبل التصوير.', topic:{name:'التكوين والخلفية', tip:'قبل التصوير لف بعينك على أطراف الكادر والخلفية.', link:'#composition', linkLabel:'درس التكوين'} },
+  { lvl:1, q:'في البورتريه، الفوكس لازم يكون حاد على إيه بالظبط؟', opts:['الخلفية','العين الأقرب للكاميرا','الهدوم'], a:1, why:'العين هي أول حاجة بنبص عليها في البورتريه — لو العين ضبابية الصورة كلها بتقع مهما كانت حلوة.', topic:{name:'بورتريه وفوكس العين', tip:'ركّز دايماً على العين الأقرب للكاميرا في البورتريه.', link:'#types', linkLabel:'أنواع التصوير'} },
+  // ===== متوسط (جديد) =====
+  { lvl:2, q:'إيه اللي بيقلّل عمق المجال ويزوّد عزل الخلفية؟', opts:['فتحة أوسع + قرب أكتر من العنصر + بعد بؤري أطول','فتحة ضيقة وبعد عن العنصر','آيزو قليل'], a:0, why:'العزل مش الفتحة بس — قربك من العنصر والبعد البؤري الطويل بيفرقوا جداً، وخد بالك الفتحة الواسعة بتقلل عمق المجال فغلطة الفوكس بتظهر فوراً.', topic:{name:'عمق المجال', tip:'جرّب تقرّب من العنصر وتفتح الفتحة، وشوف العزل بيزيد إزاي.', link:'#basics', linkLabel:'درس الأساسيات'} },
+  { lvl:2, q:'الهيستوجرام بتاع صورتك لازق في الحيطة اليمين. ده معناه إيه؟', opts:['الصورة غامقة زيادة','في مناطق بيضا محروقة فقدت تفاصيلها','الألوان مشبعة زيادة'], a:1, why:'اللزق في اليمين يعني هايلايتس محروقة مفيهاش تفاصيل ومش هترجع في التعديل — قلّل التعريض شوية.', topic:{name:'الهيستوجرام والتعريض', tip:'راجع الهيستوجرام ومتخليش الرسم يلزق في الحيطة اليمين.', link:'#tools', linkLabel:'أدوات المصور'} },
+  { lvl:2, q:'بتصوّر بإيدك بعدسة 200مم وصورك مهزوزة رغم إن الغالق 1/125. ليه؟', opts:['لأن قاعدة الإيد: الغالق لا يقل عن 1 على البعد البؤري، يعني 1/200 أو أسرع','لأن الآيزو عالي','لأن الفتحة واسعة'], a:0, why:'كل ما البعد البؤري يطول، اهتزاز إيدك بيكبر — خلي الغالق أسرع من 1 على البعد البؤري.', topic:{name:'اهتزاز اليد والبعد البؤري', tip:'خلي سرعة الغالق أسرع من 1 على البعد البؤري لما تصوّر بإيدك.', link:'#basics', linkLabel:'درس الأساسيات'} },
+  { lvl:2, q:'عايز صورتك يبقى فيها عمق وإحساس بالمكان. أنهي أسلوب تكوين يساعدك؟', opts:['عنصر في المقدمة وخطوط قائدة تقود العين للعنصر الأساسي','كل حاجة في النص وعلى نفس البعد','زوم رقمي كبير'], a:0, why:'المقدمة والخطوط القائدة بيبنوا طبقات في الصورة فالعين بتمشي جواها بدل ما تقف على سطح مسطح.', topic:{name:'التكوين والعمق', tip:'دور على خطوط قائدة وحط عنصر في المقدمة عشان تعمل عمق.', link:'#composition', linkLabel:'درس التكوين'} },
+  { lvl:2, q:'إمتى تصوّر RAW بدل JPEG؟', opts:['دايماً في كل صورة مهما كانت','في النور الصعب والجلسات المهمة اللي هتعدّل عليها بجد','لما عايز الصورة تطلع جاهزة على طول من غير تعديل'], a:1, why:'RAW بيحفظ معلومات أكتر وينقذك في النور الصعب، بس ملفاته كبيرة وبيحتاج تعديل — مش لازم لكل صورة.', topic:{name:'RAW وJPEG', tip:'استخدم RAW في الجلسات المهمة والنور الصعب، وJPEG لليومي.', link:'#editing', linkLabel:'درس التعديل'} },
+  { lvl:2, q:'شخص واقف قدام شباك منوّر ووشه غامق. أسرع تعديل في الكاميرا؟', opts:['أزوّد تعويض التعريض EV +1 أو +2','أقلّل التعريض','أقفل الفتحة'], a:0, why:'الكاميرا بتعرّض على النور القوي ورا الشخص — تعويض التعريض الموجب بيفتّح الوش، وخد بالك الخلفية ممكن تتحرق.', topic:{name:'تعويض التعريض', tip:'قدام نور قوي زوّد EV موجب عشان الوش ينوّر.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { lvl:2, q:'بتصوّر صورة جماعية في فرح، صفين ناس. أنهي فتحة أأمن عشان الكل يطلع حاد؟', opts:['f/1.8 عشان العزل','f/4 لحد f/5.6','f/16 دايماً'], a:1, why:'الفتحة الواسعة في الجماعي بتخلي صف حاد وصف ضبابي — f/4 لـ f/5.6 بتدي عمق مجال يكفي الكل.', topic:{name:'تصوير الأفراح الجماعي', tip:'في الصور الجماعية اقفل الفتحة لـ f/4–f/5.6 عشان الكل يبقى في الفوكس.', link:'#types', linkLabel:'وصفات الأفراح'} },
+  // ===== محترف (جديد) =====
+  { lvl:3, q:'يوم شمس قوية: f/16 وغالق 1/125 وISO 100. التعريض ده إيه؟', opts:['غامق جداً','متوازن — دي قاعدة Sunny 16 حوالي EV 15','محروق تماماً'], a:1, why:'دي قاعدة Sunny 16 المشهورة: في شمس قوية الفتحة f/16 والغالق 1 على الآيزو بيدّي تعريض مظبوط.', topic:{name:'قاعدة Sunny 16', tip:'في الشمس القوية ابدأ بـ f/16 وغالق 1 على الآيزو وعدّل من هناك.', link:'#cheatsheet', linkLabel:'ورقة الإعدادات'} },
+  { lvl:3, q:'بتصوّر منظر طبيعي وعايز المقدمة والخلفية البعيدة حادين مع بعض. بتعمل إيه؟', opts:['أركّز على أبعد نقطة وبس','أركّز على مسافة الهايبرفوكال بفتحة متوسطة زي f/8–f/11','أفتح الفتحة على الآخر'], a:1, why:'الهايبرفوكال بيوزّع الحدة من قريب لبعيد — التركيز على الأبعد بس بيضيّع حدة المقدمة.', topic:{name:'الهايبرفوكال والمناظر', tip:'ركّز على مسافة الهايبرفوكال بفتحة f/8–f/11 للمناظر الطبيعية.', link:'#tools', linkLabel:'أدوات المصور'} },
+  { lvl:3, q:'قفلت الفتحة لـ f/22 عشان حدة أكتر، فالصورة بقت أنعم. ليه؟', opts:['حيود الضوء (Diffraction) بيقلل الحدة عند الفتحات الضيقة جداً','الآيزو كان عالي','العدسة محتاجة تنضيف'], a:0, why:'بعد f/11–f/16 الحيود بيبدأ ياكل الحدة — أحدة نقطة في أغلب العدسات حوالين f/5.6–f/8.', topic:{name:'الحيود وحدة العدسة', tip:'متقفلش الفتحة زيادة عن اللزوم، أحدة نقطة غالباً f/5.6–f/8.', link:'#basics', linkLabel:'درس الأساسيات'} },
+  { lvl:3, q:'غروب قوي: السما محروقة والأرض سودا في نفس الصورة. الحل الاحترافي؟', opts:['أزوّد التشبع','أصوّر براكتنج بتعريضات مختلفة وأدمجها HDR أو أستخدم فلتر GND','أرفع الآيزو لأقصى حد'], a:1, why:'المشهد مداه الديناميكي أكبر من الحساس — البراكتنج أو فلتر GND بيحفظوا السما والأرض مع بعض.', topic:{name:'المدى الديناميكي وHDR', tip:'في الغروب القوي جرّب براكتنج HDR أو فلتر GND.', link:'#editing', linkLabel:'درس التعديل'} },
+  { lvl:3, q:'ظبطت توازن الأبيض يدوي على 3200K وانت بتصوّر في نور نهار. الصورة هتطلع إيه؟', opts:['دافية برتقالية','باردة مزرقة','مظبوطة تماماً'], a:1, why:'لما تقول للكاميرا النور 3200 وهي في نهار 5500، بتعوّض بالبرودة فالصورة تزرق — ظبط الكلفن على نور المشهد الحقيقي.', topic:{name:'توازن الأبيض والكلفن', tip:'ظبط قيمة الكلفن على حرارة نور المشهد اللي بتصوّر فيه.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { lvl:3, q:'الخلفية بتبان قريبة ومضغوطة ورا الشخص في صور التيليفوتو. السبب الحقيقي؟', opts:['العدسة الطويلة نفسها بتضغط المنظور','مسافة التصوير البعيدة هي اللي بتغيّر المنظور، والعدسة بتقصّ الكادر','الزوم الرقمي'], a:1, why:'الضغط سببه إنك واقف بعيد — القص من نفس المكان مبيغيّرش المنظور، غيّر مكانك لو عايز منظور مختلف.', topic:{name:'المنظور والبعد البؤري', tip:'المنظور بييجي من مكان وقوفك مش من الزوم — اتحرك برجليك.', link:'#composition', linkLabel:'درس التكوين'} },
+  { lvl:3, q:'عايز شلال حريري في عز النهار والغالق البطيء بيحرق الصورة. الحل؟', opts:['فلتر ND بيقلل النور الداخل فيسمح بغالق بطيء','أرفع الآيزو','أصوّر بالفلاش'], a:0, why:'فلتر ND زي نضارة شمس للعدسة — بيقلل النور فتقدر تطوّل الغالق في النهار من غير حرق.', topic:{name:'فلتر ND والتعريض الطويل', tip:'استخدم فلتر ND للتعريض الطويل في النهار.', link:'#tools', linkLabel:'أدوات المصور'} },
+  { lvl:3, q:'استخدمت فلاش خارجي على غالق 1/1000 فطلع شريط أسود في الصورة. ليه؟', opts:['الفلاش ضعيف','عدّيت سرعة مزامنة الفلاش (Sync Speed) والغالق مقفلش كله لحظة الومضة','البطارية خلصت'], a:1, why:'أغلب الكاميرات مزامنتها حوالين 1/200 — أسرع من كده الغالق بيبقى شق متحرك فيطلع شريط أسود، إلا بوضع HSS.', topic:{name:'مزامنة الفلاش', tip:'خليك تحت سرعة المزامنة حوالين 1/200 أو فعّل HSS.', link:'#light', linkLabel:'درس الإضاءة'} },
+  { lvl:3, q:'بتصوّر مباني وخطوط عمودية مائلة وعايزها مستقيمة من غير ما تبعد. أنهي عدسة/حل؟', opts:['عدسة Tilt-Shift أو تصحيح المنظور في التعديل','زوم رقمي','فتحة أوسع'], a:0, why:'الميل سببه رفع الكاميرا لفوق — عدسة Tilt-Shift أو تصحيح المنظور بيعدّلوا الخطوط، وخد بالك التصحيح بيقص من الصورة.', topic:{name:'تصوير العمارة والمنظور', tip:'خلي الكاميرا مستوية أو صحّح المنظور في التعديل.', link:'#types', linkLabel:'أنواع التصوير'} },
+  { lvl:3, q:'أسلوب ETTR (التعريض لليمين) فايدته إيه وخطره إيه؟', opts:['بيقلل النويز لأنه بيستخدم إشارة أكتر، وخطره حرق الهايلايتس','بيزوّد النويز دايماً','بيخلي الألوان أبرد'], a:0, why:'تعريض أفتح من غير حرق بيجمع إشارة أنضف ونويز أقل في الظلال — بس لو حرقت الأبيض مش هيرجع.', topic:{name:'التعريض والنويز', tip:'عرّض أفتح سنة من غير ما تحرق الهايلايتس عشان نويز أقل.', link:'#editing', linkLabel:'درس التعديل'} }
+];
+
+// مستويات الأسئلة الـ14 الأصلية: 1 مبتدئ، 2 متوسط، 3 محترف
+var quizOldLevels1 = [1,1,1,2,1,2,1];
+var quizOldLevels2 = [2,1,3,2,3,2,2];
+quizData.forEach(function(item, i){ item.lvl = quizOldLevels1[i]; });
+quiz2Data.forEach(function(item, i){ item.lvl = quizOldLevels2[i]; });
+var quizBank = quizData.concat(quiz2Data).concat(quizNewData);
+var quizLvlNames = {1:'🌱 مبتدئ', 2:'⭐ متوسط', 3:'🏆 محترف'};
+var quizPraise = ['صح يا صاحبي! 👏','أيوه كده يا وحش! 🔥','تمام التمام يا صاحبي! 📸','صح مية مية! 💪'];
+var quizWarn = ['يا صاحبي خد بالك ⚠️','ركّز معايا يا صاحبي 👀','دي غلطة مشهورة يا صاحبي ⚠️','خد بالك من دي يا صاحبي 📌'];
+function quizShuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function quizPick(counts){
+  var picked = [];
+  [1,2,3].forEach(function(lvl){
+    var pool = quizShuffle(quizBank.filter(function(q){ return q.lvl === lvl; }));
+    picked = picked.concat(pool.slice(0, counts[lvl-1]));
+  });
+  return quizShuffle(picked);
+}
+function buildQuiz(counts, boxId, resultId){
+  var data = quizPick(counts);
+  var box = document.getElementById(boxId), result = document.getElementById(resultId);
+  var answered = 0, correctCount = 0, wrongTopics = [];
+  var stats = {1:{ok:0,total:0}, 2:{ok:0,total:0}, 3:{ok:0,total:0}};
+  var points = 0, maxPoints = 0;
+  data.forEach(function(item){ stats[item.lvl].total++; maxPoints += item.lvl; });
+  box.innerHTML = ''; result.innerHTML = '';
+  data.forEach(function(item, qi){
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    var chip = document.createElement('span'); chip.className = 'quiz-chip';
+    chip.textContent = 'سؤال ' + quizLvlNames[item.lvl]; div.appendChild(chip);
+    var h = document.createElement('h3'); h.textContent = (qi+1) + '- ' + item.q; div.appendChild(h);
+    var opts = document.createElement('div'); opts.className = 'quiz-opts';
+    var fb = document.createElement('div'); fb.className = 'quiz-fb';
+    var order = quizShuffle(item.opts.map(function(opt, oi){ return oi; }));
+    order.forEach(function(oi){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = item.opts[oi];
+      b.dataset.oi = oi;
+      b.addEventListener('click', function(){
+        if (div.dataset.done) return; div.dataset.done = '1'; answered++;
+        opts.querySelectorAll('button').forEach(function(btn){
+          if (Number(btn.dataset.oi) === item.a) btn.classList.add('correct');
+        });
+        if (oi === item.a) {
+          correctCount++; stats[item.lvl].ok++; points += item.lvl;
+          fb.textContent = '✅ ' + quizPraise[qi % quizPraise.length] + ' ' + item.why;
+        } else {
+          b.classList.add('wrong');
+          fb.textContent = '❌ ' + quizWarn[qi % quizWarn.length] + ' الصح: «' + item.opts[item.a] + '». ' + item.why;
+          wrongTopics.push(item.topic);
+        }
+        fb.style.display = 'block';
+        if (answered === data.length) showQuizResult();
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts); div.appendChild(fb); box.appendChild(div);
+  });
+  function showQuizResult(){
+    var pct = Math.round(points / maxPoints * 100);
+    var proRatio = stats[3].total ? stats[3].ok / stats[3].total : 0;
+    var begRatio = stats[1].total ? stats[1].ok / stats[1].total : 0;
+    var lvl;
+    if (pct >= 75 && proRatio >= 0.5) lvl = {name:'🏆 محترف', cls:'lvl-pro', msg:'يا صاحبي إنت محترف بجد! 🔥 فاهم الأساسيات وبتجاوب على الصعب كمان. الخطوة الجاية: طبّق في جلسات حقيقية وجرّب أنواع تصوير جديدة، وعلّم غيرك — التعليم بيعمّق الفهم.'};
+    else if (pct >= 45 && begRatio >= 0.5) lvl = {name:'⭐ متوسط', cls:'lvl-mid', msg:'يا صاحبي إنت في النص الصح! 💪 الأساسيات عندك، وفاضل تظبط النقط اللي تحت وهتوصل للمحترف. راجع دروس الأخطاء وجرّب الاختبار تاني — الأسئلة هتتغير كل مرة.'};
+    else lvl = {name:'🌱 مبتدئ', cls:'lvl-beg', msg:'يا صاحبي دي بداية الطريق وكل محترف بدأ من هنا! 🌱 ركّز على الأساسيات اللي تحت، جرّب المحاكيات، وصوّر كل يوم ولو صورة واحدة — هتتفاجئ بسرعة تقدمك.'};
+    var html = '<div class="quiz-result"><div class="quiz-level ' + lvl.cls + '">مستواك: ' + lvl.name + '</div>'
+      + '<div class="quiz-bigscore">نتيجتك: ' + correctCount + ' من ' + data.length + ' · ' + pct + '٪</div>'
+      + '<div class="quiz-bar"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="quiz-break"><span>🌱 مبتدئ: ' + stats[1].ok + '/' + stats[1].total + '</span>'
+      + '<span>⭐ متوسط: ' + stats[2].ok + '/' + stats[2].total + '</span>'
+      + '<span>🏆 محترف: ' + stats[3].ok + '/' + stats[3].total + '</span></div>'
+      + '<p>' + lvl.msg + '</p>';
+    if (wrongTopics.length) {
+      html += '<h4>🎯 يا صاحبي ركّز على دول:</h4><ul class="quiz-focus">';
+      var seen = {};
+      wrongTopics.forEach(function(t){
+        if (seen[t.name]) return; seen[t.name] = 1;
+        html += '<li><b>' + t.name + '</b> — ' + t.tip + '<br><a class="quiz-lesson" href="' + t.link + '">' + t.linkLabel + ' ←</a></li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p class="quiz-perfect">🎉 علامة كاملة يا وحش! ولا غلطة — إنت جاهز تنزل تصوّر وتعلّم غيرك! 📸</p>';
+    }
+    html += '<button type="button" class="quiz-retry">🔄 محاولة جديدة (أسئلة مختلفة)</button></div>';
+    result.innerHTML = html;
+    result.querySelector('.quiz-retry').addEventListener('click', function(){ buildQuiz(counts, boxId, resultId); });
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+buildQuiz([4,3,3], 'quizBox', 'quizResult1');
+buildQuiz([2,4,4], 'quiz2Box', 'quizResult2');
 
 // ===== Portfolio gallery: 6 folders + lightbox (no per-photo titles) =====
 (function(){
