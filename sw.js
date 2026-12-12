@@ -2,7 +2,7 @@
    App-shell precache + network-first navigations + cache-first static assets.
    Only same-origin GET requests are handled; cross-origin traffic
    (visitor counter, WhatsApp, fonts) always goes straight to the network. */
-var CACHE = 'adasti-v8';
+var CACHE = 'adasti-v9';
 var SHELL = [
   './',
   './index.html',
@@ -43,8 +43,10 @@ self.addEventListener('fetch', function (event) {
     // Network-first for pages, fall back to cache, then the offline page.
     event.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
         return res;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
