@@ -39,7 +39,7 @@
 <style>
 :root{
   --bg:#060503; --bg2:#0d0a05; --card:#171106; --ink:#f7efdb; --muted:#c9b992;
-  --teal:#e3ac1c; --teal2:#ffd94d; --amber:#f0b41f; --amber2:#ffe082;
+  --gold:#f5c542; --teal:#e3ac1c; --teal2:#ffd94d; --amber:#f0b41f; --amber2:#ffe082;
   --gold-grad:linear-gradient(180deg,#ffd94d,#df9f06);
   --line:#4a3a14; --soft:#241a08; --danger:#e0655a; --ok:#6fbf73;
   --shadow:0 12px 34px rgba(0,0,0,.55); --radius:18px;
@@ -214,17 +214,21 @@ tr td:first-child{font-weight:800;white-space:nowrap}
 .checklist b{display:block}
 .checklist span{color:var(--muted);font-size:15px}
 /* quiz */
-.quiz-q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.quiz-q{background:linear-gradient(180deg,#1c1408,#120d05);border:1.5px solid #8a6d1c;border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:0 0 18px rgba(227,172,28,.16),inset 0 1px 0 rgba(255,217,77,.14),var(--shadow)}
 .quiz-q h3{font-size:18px;margin-bottom:10px}
 .quiz-opts{display:grid;gap:8px}
-.quiz-opts button{text-align:right;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,217,77,.22),inset 0 0 12px rgba(227,172,28,.08),0 5px 12px rgba(0,0,0,.45)}
+.quiz-opts button{position:relative;text-align:right;padding-inline-start:46px;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:14px;padding-top:13px;padding-bottom:13px;padding-inline-end:14px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,217,77,.22),inset 0 0 12px rgba(227,172,28,.08),0 5px 12px rgba(0,0,0,.45)}
+.quiz-opts button::before{content:"";position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;border:2px solid #c9a227;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
+.quiz-opts button.correct::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px rgba(111,191,115,.7)}
+.quiz-opts button.wrong::before{background:var(--danger);border-color:var(--danger);box-shadow:0 0 10px rgba(224,101,90,.7)}
 .quiz-opts button.correct{border-color:var(--ok);background:rgba(111,191,115,.14);color:#a9e5ae}
 .quiz-opts button.wrong{border-color:var(--danger);background:rgba(224,101,90,.14);color:#ffb4a8}
 .quiz-fb{margin-top:10px;font-weight:700;display:none}
 .quiz-score{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal)}
+.gold-num{color:var(--gold);text-shadow:0 0 16px rgba(245,197,66,.45)}
 .quiz-tabs{display:flex;gap:10px;margin-bottom:18px}
-.quiz-tabs a{flex:1;text-align:center;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:12px;padding:12px 10px;font-weight:800;color:var(--ink);text-decoration:none}
-.quiz-tabs a.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(227,172,28,.25)}
+.quiz-tabs a{flex:1;text-align:center;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:14px;padding:14px 10px;font-size:17px;font-weight:800;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,217,77,.18),0 6px 14px rgba(0,0,0,.45)}
+.quiz-tabs a.active{border-color:var(--gold);color:#fff;background:linear-gradient(180deg,#2b1f08,#171106);box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(245,197,66,.35)}
 .quiz-result{margin-top:18px;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
 .quiz-level{font-family:"Cairo";font-weight:900;font-size:26px;margin-bottom:4px}
 .lvl-pro{color:#ffd94d}.lvl-mid{color:#8fd3ff}.lvl-beg{color:#a9e5ae}
@@ -408,9 +412,9 @@ body{padding-bottom:96px}
 .boda-hero h2 .gold{display:block;color:#f5c542;font-size:1.18em;text-shadow:0 0 22px rgba(245,197,66,.55)}
 .boda-hero p{color:#fff;font-size:clamp(15px,4vw,19px);font-weight:700;margin:10px 0 20px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .boda-hero .gold-btn{font-size:19px;padding:13px 34px;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 24px rgba(245,197,66,.65),0 10px 24px rgba(0,0,0,.55)}
-.hero-dots{position:absolute;z-index:2;bottom:16px;left:20px;display:flex;gap:8px}
-.hero-dots button{width:11px;height:11px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
-.hero-dots button.on{background:#f5c542;box-shadow:0 0 10px #f5c542}
+.hero-dots{position:absolute;z-index:2;bottom:16px;left:20px;display:flex;gap:7px;align-items:flex-end}
+.hero-dots button{width:6px;height:24px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.4);cursor:pointer;transition:all .35s ease}
+.hero-dots button.on{height:34px;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 12px rgba(245,197,66,.85)}
 .home-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
 .home-card{position:relative;border-radius:22px;overflow:hidden;border:2px solid #d4af37;min-height:178px;color:#fff;text-decoration:none;box-shadow:0 0 20px rgba(212,175,55,.3),0 12px 28px rgba(0,0,0,.55);background:#0f0a04}
 .home-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -448,7 +452,8 @@ body{padding-bottom:96px}
 .boda-hero p{font-size:clamp(13px,3.4vw,16px);margin:8px 0 16px}
 .boda-hero .gold-btn{font-size:16px;padding:10px 26px}
 .hero-dots{bottom:13px;left:16px;gap:6px}
-.hero-dots button{width:9px;height:9px}
+.hero-dots button{width:5px;height:20px}
+.hero-dots button.on{height:28px}
 .home-cards{gap:11px;margin-bottom:13px}
 .home-card{min-height:148px;border-radius:18px}
 .home-card .hc-in{min-height:148px;padding:11px 8px 13px}
@@ -1214,7 +1219,7 @@ body{padding-bottom:96px}
 <section id="quiz" data-search="اختبار اسئلة امتحان">
   <div class="sec-head">
     <span class="num">اختبر نفسك</span>
-    <h2>اختبار ١ — حدّد مستواك · ١٠ أسئلة</h2>
+    <h2>اختبار ١ — حدّد مستواك · <span class="gold-num">١٠</span> أسئلة</h2>
     <p>١٠ أسئلة عشوائية من بنك كبير: مبتدئ ومتوسط ومحترف. كل محاولة أسئلة وترتيب مختلف، وفي الآخر هنقولك مستواك بالظبط وإيه اللي تركّز عليه.</p>
   </div>
   <div class="quiz-tabs"><a href="#quiz" class="active">📝 حدّد مستواك</a><a href="#quiz2">🎯 تحدي المحترفين</a></div>
@@ -1226,7 +1231,7 @@ body{padding-bottom:96px}
 <section id="quiz2" data-search="اختبار متقدم اسئلة امتحان مستوى">
   <div class="sec-head">
     <span class="num">اختبر نفسك</span>
-    <h2>اختبار ٢ — تحدي المحترفين · ١٠ أسئلة</h2>
+    <h2>اختبار ٢ — تحدي المحترفين · <span class="gold-num">١٠</span> أسئلة</h2>
     <p>١٠ أسئلة عشوائية أغلبها متوسط ومحترف: إضاءة، تكوين، عدسات، نجوم، حركة، وتعديل. ده الاختبار اللي بيفرّق فعلًا بين المتوسط والمحترف.</p>
   </div>
   <div class="quiz-tabs"><a href="#quiz">📝 حدّد مستواك</a><a href="#quiz2" class="active">🎯 تحدي المحترفين</a></div>
