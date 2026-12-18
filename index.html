@@ -552,6 +552,42 @@ footer{background:#050e18;color:#aebdca;border-top:1px solid rgba(91,158,190,.3)
  .bottom-nav{border-radius:17px 17px 0 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Correct overrides for the actual BODA app components */
+body{background:radial-gradient(ellipse at 50% 0%,rgba(22,91,135,.22),transparent 42%),linear-gradient(160deg,#02050a 0%,#071321 48%,#02050a 100%)!important}
+.topnav{background:linear-gradient(180deg,#02060c 0%,#071625 100%)!important;border-bottom:1px solid rgba(77,159,196,.55)!important}
+.topnav:after{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,#287da9 24%,#e8bd55 50%,#287da9 76%,transparent);opacity:.8}
+.brand .brand-adasti{color:#e8bd55!important}
+.search-btn,.menu-btn{background:linear-gradient(145deg,#0c2133,#030a12)!important;border-color:#d9b45e!important;box-shadow:0 0 0 3px rgba(77,159,196,.12),0 5px 14px rgba(0,0,0,.45)!important}
+.boda-hero{border:1.5px solid rgba(232,189,85,.9)!important;box-shadow:0 0 0 4px rgba(77,159,196,.12),0 14px 32px rgba(0,0,0,.55)!important;background:#030b14!important}
+.boda-hero:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 1px rgba(92,177,218,.45)}
+.boda-hero:after{background:linear-gradient(270deg,rgba(2,7,14,.88),rgba(3,13,24,.48) 48%,rgba(3,10,18,.08)),linear-gradient(0deg,rgba(2,7,14,.72),transparent 48%)!important}
+.boda-hero h2 .gold{color:#f0d28a!important;text-shadow:0 2px 16px rgba(232,189,85,.24)!important}
+.boda-hero .gold-btn,.gold-btn{background:linear-gradient(135deg,#f2d98f 0%,#d8aa4c 100%)!important;color:#111722!important;border:1px solid #f7e6b7!important;box-shadow:0 5px 16px rgba(207,166,78,.22)!important}
+.home-cards{gap:12px!important}
+.home-card{background:linear-gradient(145deg,#0d263a,#030b14)!important;border:1.5px solid rgba(77,159,196,.85)!important;border-radius:18px!important;box-shadow:0 0 0 3px rgba(77,159,196,.10),0 10px 22px rgba(0,0,0,.42)!important}
+.home-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;border:1px solid rgba(232,189,85,.18)}
+.home-card::after{background:linear-gradient(0deg,rgba(2,7,14,.94) 5%,rgba(3,12,22,.42) 58%,rgba(3,12,22,.08))!important}
+.home-card b{color:#f5f1e8!important;text-shadow:0 2px 8px #000!important}
+.home-card span{color:#e5d3a4!important}
+.home-card .go{background:rgba(3,12,21,.88)!important;border:1.5px solid #e8bd55!important;color:#f0d28a!important}
+.home-banner{border:1.5px solid rgba(77,159,196,.85)!important;box-shadow:0 0 0 3px rgba(77,159,196,.10),0 10px 24px rgba(0,0,0,.42)!important;background:#061321!important}
+.home-banner:after{background:linear-gradient(270deg,rgba(2,7,14,.94) 25%,rgba(3,12,22,.48) 70%,transparent)!important}
+.home-banner span{color:#e8c879!important}
+.sec-card,.feat-card,.tool-card,.soon-card,.folder-card,.g-item,.price-card,.quiz-lesson,.quiz-result,.quiz-focus,.quiz-level{background:linear-gradient(145deg,#0d263a 0%,#071522 58%,#030a12 100%)!important;border:1px solid rgba(77,159,196,.58)!important;border-radius:18px!important;box-shadow:0 8px 20px rgba(0,0,0,.36)!important}
+.sec-card{padding:16px 8px 14px!important}
+.sec-card b,.feat-card b,.tool-card h3{color:#f3e9d2!important}
+.sec-card .ic{filter:drop-shadow(0 3px 8px rgba(232,189,85,.18))}
+.feat-card img,.folder-card img,.g-item img{border-radius:12px}
+.app-h,.app-greet,.sec-head h2,.folder-view-head h3{color:#f0d28a!important}
+.app-greet-sub,.feat-card span,.tool-card p,.soon-card{color:#bdc9d4!important}
+.tool-card input[type=time],.tool-out,.tool-preview,.thirds-wrap,.searchbar{background:#040e19!important;border-color:rgba(77,159,196,.55)!important}
+.tool-card input[type=range],input[type=range]{accent-color:#e0b85e!important}
+.bottom-nav{background:linear-gradient(180deg,rgba(7,23,37,.97),rgba(2,7,13,.99))!important;border:1.5px solid rgba(232,189,85,.8)!important;box-shadow:0 0 0 3px rgba(77,159,196,.10),0 -6px 22px rgba(0,0,0,.42)!important}
+.bottom-nav button{color:#c4d0da!important}
+.bottom-nav button.active{background:linear-gradient(135deg,#f1d891,#d4a544)!important;color:#111722!important;box-shadow:0 4px 12px rgba(214,168,67,.18)!important}
+@media(max-width:560px){.home-card{border-radius:16px!important}.home-cards{gap:10px!important}.sec-card{border-radius:16px!important}}
+
 </style>
 
 </head>
