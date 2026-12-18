@@ -654,6 +654,49 @@ footer p strong{color:#e8c879}
 }
 </style>
 
+
+<style id="boda-gold-halo">
+/* A warm, visible gold halo around the logo plaque, not a harsh neon outline */
+.topnav .brand{
+  position:relative!important;
+  isolation:isolate!important;
+  padding:7px 18px 6px!important;
+  border:1px solid rgba(225,181,83,.58)!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(10,13,17,.94),rgba(3,7,12,.82))!important;
+  box-shadow:
+    0 0 7px rgba(236,194,99,.48),
+    0 0 18px rgba(224,174,66,.30),
+    0 0 34px rgba(210,160,58,.16),
+    inset 0 0 15px rgba(236,194,99,.09)!important;
+}
+.topnav .brand:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-5px;
+  border-radius:23px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(238,192,91,.22),rgba(215,163,61,.09) 48%,transparent 76%);
+  filter:blur(8px);
+  pointer-events:none;
+}
+.topnav .brand:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-1px;
+  border-radius:19px;
+  border:1px solid rgba(248,219,151,.28);
+  pointer-events:none;
+}
+.topnav .brand .boda-wordmark{filter:drop-shadow(0 0 5px rgba(239,195,96,.22))!important}
+.topnav .brand .boda-mark{filter:drop-shadow(0 0 4px rgba(239,195,96,.42))}
+@media(max-width:560px){
+ .topnav .brand{padding:6px 13px 5px!important;border-radius:17px!important;box-shadow:0 0 7px rgba(236,194,99,.5),0 0 17px rgba(224,174,66,.32),0 0 29px rgba(210,160,58,.17),inset 0 0 14px rgba(236,194,99,.09)!important}
+ .topnav .brand:after{border-radius:17px}
+}
+</style>
+
 </head>
 <body>
 
