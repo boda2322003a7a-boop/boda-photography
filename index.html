@@ -613,6 +613,27 @@ footer p strong{color:#e8c879}
 @media(max-width:560px){.topnav .wrap{min-height:108px;padding-top:8px!important;padding-bottom:12px!important}.brand img{height:66px!important}.brand .brand-adasti{font-size:14px!important}.search-btn,.menu-btn{width:48px;min-width:48px;height:48px;min-height:48px}.foot-sign{gap:10px!important}.foot-logo{width:min(160px,40vw);max-height:56px}}
 </style>
 
+
+<style id="boda-logo-blend-only">
+/* Logo-only refinement: remove the visible black tile and blend the original gold mark into the header */
+.topnav .brand img{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  mix-blend-mode:screen!important;
+  object-fit:contain!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 5px rgba(232,189,85,.16))!important;
+}
+.topnav .brand{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:560px){
+  .topnav .brand img{max-width:min(58vw,310px)!important}
+}
+</style>
+
 </head>
 <body>
 
