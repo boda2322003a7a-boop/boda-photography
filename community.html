@@ -40,7 +40,6 @@ button:disabled{opacity:.55}
 html{scroll-behavior:auto}</style></head><body>
 <header><b>مجتمع عدستي 📸</b><span class="icon">🔍 &nbsp; 🔔</span></header>
 <div class="authbar" id="authbar"></div>
-<div class="note" id="setupNote" role="note" style="margin-top:12px" hidden><b>⚙️ المجتمع بيجهز:</b> لسه خطوة أخيرة في قاعدة البيانات، وبعدها النشر والتفاعل هيبقوا حقيقيين لكل الناس.</div>
 <div class="stories">
 <div class="story"><div class="ring"><div>➕</div></div>صورتك</div>
 <div class="story"><div class="ring"><div>🌅</div></div>غروب</div>
@@ -173,15 +172,13 @@ function postNode(p){
 }
 async function loadFeed(){
   const {data,error}=await sb.from('posts')
-    .select('id,caption,image_path,allow_edits,created_at,author_id,profiles(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles(display_name))')
+    .select('id,caption,image_path,allow_edits,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
     .order('created_at',{ascending:false}).limit(50);
   feed.replaceChildren();
   if(error){
-    $('#setupNote').hidden=false;
-    feed.append(el('div','empty','المجتمع لسه بيجهز ⚙️ أول ما يخلص التجهيز هتقدر تنشر صورتك هنا والناس تتفاعل معاك.'));
+    feed.append(el('div','empty','معرفناش نحمّل المنشورات دلوقتي، حدّث الصفحة وجرّب تاني.'));
     return;
   }
-  $('#setupNote').hidden=true;
   if(!data.length){feed.append(el('div','empty','لسه مفيش صور منشورة 📸 كن أول واحد ينشر صورته في مجتمع عدستي!'));return}
   data.forEach(p=>feed.append(postNode(p)));
   if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView({block:'center'})}
@@ -256,7 +253,7 @@ $('#publishEdit').addEventListener('click',async()=>{
     const text=$('#editCaption').value.trim()||'عملت تعديل على صورتك، ايه رأيك؟';
     const {data,error}=await sb.from('comments')
       .insert({post_id:currentPost.dataset.postId,author_id:me.id,body:text,edited_image_path:path,is_edit:true})
-      .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles(display_name)').single();
+      .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
     if(error)throw error;
     const node=commentNode(data);
     currentPost.querySelector('.comment-list').append(node);
@@ -308,7 +305,7 @@ feed.addEventListener('submit',async e=>{
   const send=form.querySelector('button');send.disabled=true;
   const {data,error}=await sb.from('comments')
     .insert({post_id:post.dataset.postId,author_id:me.id,body:text})
-    .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles(display_name)').single();
+    .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
   send.disabled=false;
   if(error){toast('معرفناش ننشر التعليق، جرّب تاني');return}
   const node=commentNode(data);post.querySelector('.comment-list').append(node);
