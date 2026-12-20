@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boda2322003a7a-boop.github.io/boda-photography/sitemap.xml
+Sitemap: https://bodaya23.vercel.app/sitemap.xml
