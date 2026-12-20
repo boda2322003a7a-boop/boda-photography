@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#060503">
+<meta name="theme-color" content="#050a18">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -35,7 +35,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cinzel:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#060503; --bg2:#0d0a05; --card:#171106; --ink:#f7efdb; --muted:#c9b992;
@@ -46,8 +46,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px}
-h1,h2,h3,h4{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px}
+h1,h2,h3,h4{font-family:"Readex Pro",sans-serif;line-height:1.35;margin:0}
 a{color:var(--teal)}
 img{max-width:100%;display:block}
 button,[role="button"],select,summary,input{ min-height:44px }
@@ -58,7 +58,7 @@ button,[role="button"],select,summary,input{ min-height:44px }
 .topnav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px}
 .brand{grid-column:2;justify-self:center;display:flex;flex-direction:column;align-items:center;text-decoration:none}
 .brand img{height:84px;width:auto;border-radius:10px}
-.brand .brand-adasti{font-family:"Cairo";font-weight:900;font-size:15px;color:#ffd94d;line-height:1.2;margin-top:2px}
+.brand .brand-adasti{font-family:"Readex Pro";font-weight:900;font-size:15px;color:#ffd94d;line-height:1.2;margin-top:2px}
 .brand span{color:var(--amber)}
 .menu-btn{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:12px;background:var(--gold-grad);color:#171106;border:1.5px solid #ffe082;border-radius:14px;padding:10px 20px;min-height:58px;cursor:pointer;font-family:inherit;font-weight:900;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(120,72,0,.35),0 8px 20px rgba(0,0,0,.5)}
 .menu-btn .bars{display:flex;flex-direction:column;gap:5px}
@@ -70,7 +70,7 @@ button,[role="button"],select,summary,input{ min-height:44px }
 .drawer{position:fixed;top:0;left:0;height:100dvh;width:min(350px,88vw);background:var(--bg2);border-right:1px solid var(--line);z-index:100;transform:translateX(-110%);pointer-events:none;transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:18px 0 44px rgba(0,0,0,.5)}
 .drawer.open{transform:translateX(0);pointer-events:auto}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.drawer-head strong{font-family:"Cairo";font-size:20px;color:var(--ink)}
+.drawer-head strong{font-family:"Readex Pro";font-size:20px;color:var(--ink)}
 .drawer-close{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:48px;height:48px;min-height:48px;font-size:20px;cursor:pointer;line-height:1}
 .drawer nav{overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:4px}
 .drawer nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;padding:14px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(227,172,28,.28);background:linear-gradient(180deg,#1a1206,#0f0a04);box-shadow:inset 0 1px 0 rgba(255,217,77,.18),0 4px 10px rgba(0,0,0,.4);margin-bottom:2px}
@@ -145,14 +145,14 @@ section{padding:34px 0 8px}
 .card li{margin:6px 0}
 .lesson{border-top:4px solid var(--amber)}
 .lesson.teal{border-top-color:var(--teal)}
-.big-num{font-family:"Cairo";font-size:30px;font-weight:900;color:var(--amber)}
+.big-num{font-family:"Readex Pro";font-size:30px;font-weight:900;color:var(--amber)}
 /* learning path — compact horizontal cards: gold-framed photo, gold number tab, arrow button */
 .path-list{display:flex;flex-direction:column;gap:14px}
 .path-card{position:relative;display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#1d1507,#100b04);border:1.5px solid #6e5414;border-radius:18px;padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,217,77,.28),inset 0 0 18px rgba(227,172,28,.07),0 8px 20px rgba(0,0,0,.5);overflow:hidden}
 .path-card img{width:148px;height:94px;object-fit:cover;border-radius:12px;border:1.5px solid #c49a2e;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.55)}
-.path-num{position:absolute;top:0;inset-inline-start:0;background:var(--gold-grad);color:#171106;font-family:"Cairo";font-weight:900;font-size:16px;line-height:1;padding:5px 16px 7px;border-end-end-radius:14px;border:1px solid #ffe082;border-top:0;border-inline-start:0;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.path-num{position:absolute;top:0;inset-inline-start:0;background:var(--gold-grad);color:#171106;font-family:"Readex Pro";font-weight:900;font-size:16px;line-height:1;padding:5px 16px 7px;border-end-end-radius:14px;border:1px solid #ffe082;border-top:0;border-inline-start:0;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .path-body{flex:1;min-width:0;padding-top:14px}
-.path-body b{display:block;font-family:"Cairo";font-size:21px;line-height:1.35}
+.path-body b{display:block;font-family:"Readex Pro";font-size:21px;line-height:1.35}
 .path-body span{color:var(--muted);font-size:15px;line-height:1.6;display:block}
 .path-arrow{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--amber2);background:linear-gradient(180deg,#221806,#120d04) padding-box,linear-gradient(180deg,#ffd94d,#8a5f06) border-box;border:1.5px solid transparent;box-shadow:inset 0 1px 0 rgba(255,217,77,.35),0 5px 12px rgba(0,0,0,.5)}
 @media (max-width:560px){ .path-card{gap:12px;padding:12px 12px} .path-card img{width:104px;height:74px} .path-body b{font-size:18px} .path-body span{font-size:13.5px} .path-arrow{width:40px;height:40px;font-size:20px} }
@@ -164,7 +164,7 @@ section{padding:34px 0 8px}
 .sim-readout{position:absolute;bottom:0;right:0;left:0;background:rgba(0,0,0,.62);color:#fff;padding:8px 12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .slider-row{margin:16px 0}
 .slider-row label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}
-.slider-row label output{color:var(--teal);font-family:"Cairo"}
+.slider-row label output{color:var(--teal);font-family:"Readex Pro"}
 .slider-row input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
 .slider-hint{font-size:14px;color:var(--muted);margin:2px 0 0}
 .sim-verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:700;background:var(--soft)}
@@ -203,7 +203,7 @@ figure.example figcaption strong{color:var(--teal)}
 /* table */
 .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;font-size:15.5px}
-th{background:var(--teal);color:#171106;text-align:right;padding:12px 14px;font-family:"Cairo"}
+th{background:var(--teal);color:#171106;text-align:right;padding:12px 14px;font-family:"Readex Pro"}
 td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
 tr td:first-child{font-weight:800;white-space:nowrap}
 /* checklist */
@@ -224,15 +224,15 @@ tr td:first-child{font-weight:800;white-space:nowrap}
 .quiz-opts button.correct{border-color:var(--ok);background:rgba(111,191,115,.14);color:#a9e5ae}
 .quiz-opts button.wrong{border-color:var(--danger);background:rgba(224,101,90,.14);color:#ffb4a8}
 .quiz-fb{margin-top:10px;font-weight:700;display:none}
-.quiz-score{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal)}
+.quiz-score{font-family:"Readex Pro";font-weight:900;font-size:20px;color:var(--teal)}
 .gold-num{color:var(--gold);text-shadow:0 0 16px rgba(245,197,66,.45)}
 .quiz-tabs{display:flex;gap:10px;margin-bottom:18px}
 .quiz-tabs a{flex:1;text-align:center;background:linear-gradient(180deg,#1d1507,#0f0a04);border:1.5px solid #6e5414;border-radius:14px;padding:14px 10px;font-size:17px;font-weight:800;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,217,77,.18),0 6px 14px rgba(0,0,0,.45)}
 .quiz-tabs a.active{border-color:var(--gold);color:#fff;background:linear-gradient(180deg,#2b1f08,#171106);box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(245,197,66,.35)}
 .quiz-result{margin-top:18px;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.quiz-level{font-family:"Cairo";font-weight:900;font-size:26px;margin-bottom:4px}
+.quiz-level{font-family:"Readex Pro";font-weight:900;font-size:26px;margin-bottom:4px}
 .lvl-pro{color:#ffd94d}.lvl-mid{color:#8fd3ff}.lvl-beg{color:#a9e5ae}
-.quiz-bigscore{font-family:"Cairo";font-weight:900;font-size:20px;color:var(--teal);margin-bottom:8px}
+.quiz-bigscore{font-family:"Readex Pro";font-weight:900;font-size:20px;color:var(--teal);margin-bottom:8px}
 .quiz-result h4{margin:14px 0 8px;font-size:18px}
 .quiz-focus{list-style:none;padding:0;display:grid;gap:10px}
 .quiz-focus li{background:rgba(227,172,28,.08);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.8}
@@ -247,7 +247,7 @@ tr td:first-child{font-weight:800;white-space:nowrap}
 .quiz-break span{background:rgba(227,172,28,.08);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:10px 0}
+summary{cursor:pointer;font-weight:800;font-family:"Readex Pro";padding:10px 0}
 details p{color:var(--muted);margin:0 0 14px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
 .foot-sign{display:flex;align-items:center;gap:16px;justify-content:center;margin:4px 0 18px}
@@ -303,14 +303,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 .g-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease;background:#221806}
 .g-item:hover img{transform:scale(1.05)}
 .g-item figcaption{position:absolute;right:0;left:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));color:#fff}
-.g-item figcaption b{display:block;font-family:"Cairo";font-size:16px;line-height:1.4}
+.g-item figcaption b{display:block;font-family:"Readex Pro";font-size:16px;line-height:1.4}
 .g-item figcaption span{font-size:13px;color:#e9cd6d;font-weight:700}
 .g-item.g-hide{display:none}
 .folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px}
 .folder-card{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid #8a6a1c;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,217,77,.3),0 12px 28px rgba(0,0,0,.6);cursor:pointer;padding:0;text-align:right;font-family:inherit;color:var(--ink);width:100%;aspect-ratio:1/1}
 .folder-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .folder-card .folder-meta{position:absolute;right:0;left:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));color:#fff}
-.folder-card .folder-meta b{display:block;font-family:"Cairo";font-size:18px;line-height:1.35}
+.folder-card .folder-meta b{display:block;font-family:"Readex Pro";font-size:18px;line-height:1.35}
 .folder-card .folder-meta span{font-size:13px;color:#e9cd6d;font-weight:700}
 .folder-card .folder-open{font-size:12px;color:#fff;opacity:.9;font-weight:700}
 .folder-view-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
@@ -327,13 +327,13 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
 .lightbox.open{display:flex}
 .lightbox img{max-width:min(1000px,100%);max-height:78vh;border-radius:14px;border:1px solid var(--line);object-fit:contain}
-.lightbox p{color:var(--ink);font-weight:800;margin:14px 0 0;text-align:center;font-family:"Cairo"}
+.lightbox p{color:var(--ink);font-weight:800;margin:14px 0 0;text-align:center;font-family:"Readex Pro"}
 .lightbox button{position:absolute;top:14px;inset-inline-end:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer}
 @media (max-width:480px){ .g-grid{grid-template-columns:1fr} }
 /* ===== Editing service + WhatsApp ===== */
 .btn.wa{background:linear-gradient(180deg,#2bd46b,#1da851);color:#fff;border:1.5px solid #7deea6;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 7px 18px rgba(0,0,0,.5)}
 .price-card{text-align:center}
-.price-big{font-family:"Cairo";font-size:44px;font-weight:900;color:var(--amber2);line-height:1.1;margin:6px 0}
+.price-big{font-family:"Readex Pro";font-size:44px;font-weight:900;color:var(--amber2);line-height:1.1;margin:6px 0}
 .price-big small{font-size:17px;color:var(--muted);font-weight:700}
 .price-save{display:inline-block;background:var(--soft);border:1px solid var(--line);color:var(--teal2);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-top:6px}
 
@@ -354,9 +354,9 @@ body{padding-bottom:96px}
 .app-home{padding:18px 0 30px}
 .app-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .app-top img{width:52px;height:52px;border-radius:14px;border:1.5px solid #d4af37}
-.app-top .app-name{font-family:"Cairo";font-size:30px;font-weight:900;color:#ffd94d;line-height:1.1}
+.app-top .app-name{font-family:"Readex Pro";font-size:30px;font-weight:900;color:#ffd94d;line-height:1.1}
 .app-top .app-tag{color:var(--muted);font-size:14px}
-.app-greet{font-family:"Cairo";font-size:24px;font-weight:900;margin:6px 0 2px}
+.app-greet{font-family:"Readex Pro";font-size:24px;font-weight:900;margin:6px 0 2px}
 .app-greet-sub{color:var(--muted);margin:0 0 16px}
 .hero-card{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid #d4af37;box-shadow:0 0 26px rgba(212,175,55,.35),var(--shadow);margin-bottom:20px}
 .hero-card img{width:100%;height:230px;object-fit:cover}
@@ -367,17 +367,17 @@ body{padding-bottom:96px}
 .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
 .sec-card{background:linear-gradient(180deg,#1c1407,#0f0a04);border:1.5px solid rgba(212,175,55,.45);border-radius:20px;padding:18px 6px 14px;text-align:center;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,217,77,.2),0 6px 16px rgba(0,0,0,.45)}
 .sec-card .ic{font-size:32px;display:block;margin-bottom:6px}
-.sec-card b{font-family:"Cairo";font-size:15.5px;line-height:1.4;display:block}
+.sec-card b{font-family:"Readex Pro";font-size:15.5px;line-height:1.4;display:block}
 .sec-card:active{transform:scale(.97)}
-.app-h{font-family:"Cairo";font-size:21px;font-weight:900;margin:0 0 12px;color:#ffd94d}
+.app-h{font-family:"Readex Pro";font-size:21px;font-weight:900;margin:0 0 12px;color:#ffd94d}
 .feat-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 .feat-card{flex:0 0 240px;scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1.5px solid rgba(212,175,55,.45);background:#120d05;color:var(--ink);text-decoration:none}
 .feat-card img{width:100%;height:130px;object-fit:cover}
 .feat-card .fc-body{padding:10px 14px 14px}
-.feat-card b{font-family:"Cairo";font-size:17px;display:block}
+.feat-card b{font-family:"Readex Pro";font-size:17px;display:block}
 .feat-card span{color:var(--muted);font-size:14px}
 .soon-card{border:1.5px dashed rgba(212,175,55,.5);border-radius:20px;padding:16px;text-align:center;color:var(--muted);margin-bottom:8px}
-.soon-card b{color:#ffd94d;font-family:"Cairo"}
+.soon-card b{color:#ffd94d;font-family:"Readex Pro"}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:80;background:rgba(10,8,4,.94);backdrop-filter:blur(12px);border-top:1.5px solid rgba(212,175,55,.5);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bottom-nav button{flex:1;background:none;border:none;color:#c9b992;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:6px 0 4px;border-radius:14px;min-height:56px}
 .bottom-nav button .ic{display:block;font-size:23px;line-height:1.2}
@@ -408,7 +408,7 @@ body{padding-bottom:96px}
 .boda-hero{touch-action:pan-y}
 .boda-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,5,3,.88) 0%,rgba(6,5,3,.55) 45%,transparent 78%),linear-gradient(0deg,rgba(6,5,3,.75),transparent 45%)}
 .boda-hero-body{position:relative;z-index:2;padding:34px 22px 54px;text-align:right}
-.boda-hero h2{font-family:"Cairo";font-size:clamp(27px,7vw,42px);font-weight:900;color:#fff;margin:0;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.boda-hero h2{font-family:"Readex Pro";font-size:clamp(27px,7vw,42px);font-weight:900;color:#fff;margin:0;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.8)}
 .boda-hero h2 .gold{display:block;color:#f5c542;font-size:1.18em;text-shadow:0 0 22px rgba(245,197,66,.55)}
 .boda-hero p{color:#fff;font-size:clamp(15px,4vw,19px);font-weight:700;margin:10px 0 20px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .boda-hero .gold-btn{font-size:19px;padding:13px 34px;background:linear-gradient(180deg,#ffe082,#e8a90c);box-shadow:0 0 24px rgba(245,197,66,.65),0 10px 24px rgba(0,0,0,.55)}
@@ -421,7 +421,7 @@ body{padding-bottom:96px}
 .home-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,5,3,.94) 8%,rgba(6,5,3,.35) 55%,rgba(6,5,3,.15))}
 .home-card .hc-in{position:relative;z-index:2;height:100%;min-height:178px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:14px 10px 16px;box-sizing:border-box}
 .home-card .hc-ic{font-size:44px;line-height:1;margin-bottom:auto;padding-top:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-.home-card b{font-family:"Cairo";font-size:clamp(19px,5vw,25px);font-weight:900;text-shadow:0 2px 10px #000}
+.home-card b{font-family:"Readex Pro";font-size:clamp(19px,5vw,25px);font-weight:900;text-shadow:0 2px 10px #000}
 .home-card span{color:#f0e2bb;font-size:14.5px;font-weight:700}
 .home-card .go{position:absolute;z-index:3;bottom:14px;inset-inline-start:12px;width:34px;height:34px;border:2px solid #f5c542;border-radius:50%;display:grid;place-items:center;color:#f5c542;font-size:20px;font-weight:900;background:rgba(6,5,3,.55)}
 .home-card:active{transform:scale(.98)}
@@ -429,7 +429,7 @@ body{padding-bottom:96px}
 .home-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
 .home-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,5,3,.92) 30%,rgba(6,5,3,.35) 70%,transparent)}
 .home-banner .hb-in{position:relative;z-index:2;padding:20px 22px;text-align:right}
-.home-banner b{font-family:"Cairo";font-size:clamp(22px,6vw,32px);font-weight:900;display:block;text-shadow:0 2px 12px #000}
+.home-banner b{font-family:"Readex Pro";font-size:clamp(22px,6vw,32px);font-weight:900;display:block;text-shadow:0 2px 12px #000}
 .home-banner span{color:#f5c542;font-family:Georgia,serif;letter-spacing:.14em;font-weight:700}
 .bottom-nav{margin:0 10px calc(10px + env(safe-area-inset-bottom));border:2px solid rgba(212,175,55,.75);border-radius:22px;padding:6px;box-shadow:0 0 26px rgba(212,175,55,.35),0 14px 34px rgba(0,0,0,.65)}
 .bottom-nav button{border-radius:16px}
@@ -484,8 +484,8 @@ body{padding-bottom:96px}
  --shadow:0 12px 28px rgba(0,0,0,.42);
 }
 html{background:#03070d}
-body{background:radial-gradient(ellipse at 50% -12%,rgba(25,91,132,.34),transparent 48%),linear-gradient(155deg,#02050a 0%,#071625 48%,#02060c 100%);color:var(--ink);font-family:"Tajawal","Cairo",sans-serif}
-h1,h2,h3,h4{font-family:"Cairo","Tajawal",sans-serif;letter-spacing:-.25px}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(25,91,132,.34),transparent 48%),linear-gradient(155deg,#02050a 0%,#071625 48%,#02060c 100%);color:var(--ink);font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif}
+h1,h2,h3,h4{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.25px}
 a{color:var(--amber2)}
 .topnav{background:linear-gradient(180deg,rgba(2,7,13,.97),rgba(5,18,31,.91));border-bottom:1px solid rgba(92,170,210,.35);box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .topnav .wrap{padding-top:10px;padding-bottom:10px}
@@ -643,7 +643,7 @@ footer p strong{color:#e8c879}
 .topnav .brand .boda-word-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
 .topnav .brand .boda-word-copy strong{font-family:"Cinzel",Georgia,serif;font-size:clamp(29px,7vw,39px);font-weight:800;letter-spacing:1.5px;color:#f0d28a;text-shadow:0 1px 12px rgba(226,184,91,.12)}
 .topnav .brand .boda-word-copy small{font-family:"Cinzel",Georgia,serif;font-size:11px;letter-spacing:2.8px;color:#d8bd7b;margin-top:6px}
-.topnav .brand .brand-adasti{font-family:"Cairo",sans-serif!important;font-size:14px!important;font-weight:800!important;letter-spacing:.4px;color:#e8c879!important;margin-top:0!important}
+.topnav .brand .brand-adasti{font-family:"Readex Pro",sans-serif!important;font-size:14px!important;font-weight:800!important;letter-spacing:.4px;color:#e8c879!important;margin-top:0!important}
 @media(max-width:560px){
  .topnav .brand .boda-wordmark{gap:8px;min-height:62px}
  .topnav .brand .boda-mark{width:62px;height:49px}
@@ -694,7 +694,7 @@ footer p strong{color:#e8c879}
 }
 </style>
 
-</head>
+<link rel="stylesheet" href="./theme.css?v=2"></head>
 <body>
 
 <nav class="topnav">

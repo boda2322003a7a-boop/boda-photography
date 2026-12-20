@@ -227,3 +227,13 @@ td{border-color:rgba(91,184,239,.24)!important}
  .card,.sim,.lab,.tool-card,.quiz-result{padding:17px!important}
  .quiz-opts button{font-size:14px!important}
 }
+
+/* Royal blue + champagne gold + amber v9 + Arabic typography */
+:root{--bg:#050a18;--bg2:#0d2a5e;--card:#123a7d;--ink:#f7f1e2;--muted:#d7e4fb;--gold:#d9b877;--amber:#c9a45c;--amber2:#ecd9a8;--teal:#2c5aa8;--teal2:#bcd2f2;--gold-grad:linear-gradient(145deg,#f0e0b8,#d9b877 45%,#c9a45c 75%,#a87c2a);--line:rgba(217,184,119,.45);--soft:#16407f}
+html{background:#050a18}
+body{font-family:"IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif!important;background:radial-gradient(ellipse at 8% 0%,rgba(44,90,168,.42),transparent 36rem),radial-gradient(ellipse at 95% 28%,rgba(217,184,119,.16),transparent 30rem),linear-gradient(155deg,#020617,#0d2a5e 52%,#050a18)!important;letter-spacing:0}
+h1,h2,h3,h4,.brand-adasti,.drawer-head strong,.path-body b,.folder-card .folder-meta b{font-family:"Readex Pro","Almarai","Cairo",sans-serif!important}
+button,input,select,textarea{font-family:"IBM Plex Sans Arabic",sans-serif!important}
+.card,.sim,.tool-card,.searchbar,.price-card,.quiz-result{background:linear-gradient(145deg,rgba(22,64,127,.72),rgba(5,10,24,.88))!important;backdrop-filter:blur(14px) saturate(130%);border-color:rgba(217,184,119,.42)!important}
+.btn.gold,.btn.amber,.path-num{background:var(--gold-grad)!important;color:#1a1205!important}
+a{color:#bcd2f2}
