@@ -732,7 +732,7 @@ footer p strong{color:#e8c879}
     <a href="#gallery" class="gold-link">🖼️ المعرض</a>
     <a href="#service">✨ خدمة التعديل المدفوعة</a>
     <a href="studio.html">🎨 استوديو التعديل بنفسك</a>
-    <a href="#tools">🧮 حاسبات المصور</a>
+    <a href="#quiz">📝 الاختبارات</a>
   </nav>
 </aside>
 
@@ -755,7 +755,7 @@ footer p strong{color:#e8c879}
     <a class="home-card" href="#basics"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_223__" alt="فتاة في حقل وقت الغروب" loading="lazy"><span class="hc-in"><span class="hc-ic">🎬</span><b>دروس التصوير</b><span>تعلم خطوة بخطوة</span></span><span class="go">›</span></a>
     <a class="home-card" href="#gallery"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_213__" alt="غروب فوق تلال وبحيرة" loading="lazy"><span class="hc-in"><span class="hc-ic">🖼️</span><b>معرض الأعمال</b><span>أجمل صورنا</span></span><span class="go">›</span></a>
     <a class="home-card" href="#path"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_218__" alt="حمامة على صخرة" loading="lazy"><span class="hc-in"><span class="hc-ic">🎓</span><b>أكاديمية التصوير</b><span>دورات متكاملة</span></span><span class="go">›</span></a>
-    <a class="home-card" href="#tools"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_224__" alt="عدسات كاميرا" loading="lazy"><span class="hc-in"><span class="hc-ic">🛠️</span><b>حاسبات المصور</b><span>عمق مجال وساعة ذهبية مجانًا</span></span><span class="go">›</span></a>
+    <a class="home-card" href="#quiz"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_224__" alt="عدسات كاميرا" loading="lazy"><span class="hc-in"><span class="hc-ic">📝</span><b>الاختبارات</b><span>حدّد مستواك وتحدي المحترفين</span></span><span class="go">›</span></a>
   </div>
   <a class="home-banner" href="#path"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_224__" alt="عدسات كاميرا بإضاءة ذهبية" loading="lazy"><span class="hb-in"><b>طوّر مهاراتك في التصوير</b><span>— BODA Photography —</span></span></a>
   <h3 class="app-h">دروس مميزة</h3>
@@ -826,58 +826,6 @@ footer p strong{color:#e8c879}
 </section>
 
 
-<!-- ===== أدوات المصور ===== -->
-<section id="tools" data-search="ادوات حاسبة تعريض عمق مجال ساعة ذهبية قاعدة اثلاث">
-  <div class="sec-head"><h2>حاسبات المصور 🧮</h2><p>حاسبات ومحاكيات سريعة تشتغل على موبايلك على طول.</p></div>
-
-  <div class="tool-card">
-    <h3>🎛️ محاكي التعريض</h3>
-    <p>حرّك الإعدادات وشوف سطوع الصورة بيتغيّر إزاي.</p>
-    <div class="tool-preview"><img id="toolExpImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_000__" alt="منظر طبيعي لمحاكاة التعريض"></div>
-    <label>فتحة العدسة: <span id="toolApOut">f/8</span></label>
-    <input type="range" id="toolAp" min="0" max="8" step="1" value="5" aria-label="فتحة العدسة">
-    <label>سرعة الغالق: <span id="toolShOut">1/250</span></label>
-    <input type="range" id="toolSh" min="0" max="10" step="1" value="5" aria-label="سرعة الغالق">
-    <label>ISO: <span id="toolIsoOut">100</span></label>
-    <input type="range" id="toolIso" min="0" max="6" step="1" value="0" aria-label="الآيزو">
-    <label>حالة الإضاءة:</label>
-    <select id="toolLight" aria-label="حالة الإضاءة" style="width:100%;padding:10px;border-radius:10px;font-family:inherit;font-size:15px">
-      <option value="15" selected>☀️ شمس قوية (قاعدة Sunny 16)</option>
-      <option value="13">🌤️ نهار غائم خفيف / ظل مفتوح</option>
-      <option value="11">☁️ غائم تقيل / قبل الغروب</option>
-      <option value="8">🏠 إضاءة داخلية / قاعة</option>
-      <option value="5">🌙 ليل بإضاءة شارع</option>
-    </select>
-    <div class="tool-out" id="toolExpOut"></div>
-  </div>
-
-  <div class="tool-card">
-    <h3>🔭 حاسبة عمق المجال</h3>
-    <p>احسب منطقة الحدة قدام وخلف نقطة التركيز (تقريب لكاميرا فل فريم).</p>
-    <label>البعد البؤري: <span id="dofFOut">50مم</span></label>
-    <input type="range" id="dofF" min="16" max="200" step="1" value="50" aria-label="البعد البؤري">
-    <label>فتحة العدسة: <span id="dofApOut">f/2.8</span></label>
-    <input type="range" id="dofAp" min="0" max="8" step="1" value="2" aria-label="فتحة العدسة لعمق المجال">
-    <label>مسافة التركيز: <span id="dofDOut">3 متر</span></label>
-    <input type="range" id="dofD" min="0.5" max="30" step="0.5" value="3" aria-label="مسافة التركيز">
-    <div class="tool-out" id="dofOut"></div>
-  </div>
-
-  <div class="tool-card">
-    <h3>🌅 حاسبة الساعة الذهبية</h3>
-    <p>دخّل وقت الشروق والغروب في مدينتك، وهنحسب لك أحلى وقت للنور الدهبي.</p>
-    <label>الشروق <input type="time" id="sunrise" value="06:45"></label>
-    <label>الغروب <input type="time" id="sunset" value="16:55"></label>
-    <div class="tool-out" id="goldenOut"></div>
-  </div>
-
-  <div class="tool-card">
-    <h3>🎯 شبكة قاعدة الأثلاث</h3>
-    <p>حط العنصر المهم على تقاطع الخطوط الذهبية بدل نص الكادر.</p>
-    <div class="thirds-wrap"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_213__" alt="منظر غروب لتمرين التكوين"><div class="thirds-grid" id="thirdsGrid"></div></div>
-    <label><input type="checkbox" id="thirdsToggle" checked style="width:24px;height:24px;accent-color:#e3ac1c;vertical-align:middle"> إظهار الشبكة</label>
-  </div>
-</section>
 
 <!-- 1 الأساسيات -->
 <section id="basics" data-search="اساسيات تعريض فتحة عدسة غالق ايزو iso مثلث كاميرا">
@@ -2387,7 +2335,7 @@ var quizNewData = [
   { lvl:1, q:'في البورتريه، الفوكس لازم يكون حاد على إيه بالظبط؟', opts:['الخلفية','العين الأقرب للكاميرا','الهدوم'], a:1, why:'العين هي أول حاجة بنبص عليها في البورتريه — لو العين ضبابية الصورة كلها بتقع مهما كانت حلوة.', topic:{name:'بورتريه وفوكس العين', tip:'ركّز دايماً على العين الأقرب للكاميرا في البورتريه.', link:'#types', linkLabel:'أنواع التصوير'} },
   // ===== متوسط (جديد) =====
   { lvl:2, q:'إيه اللي بيقلّل عمق المجال ويزوّد عزل الخلفية؟', opts:['فتحة أوسع + قرب أكتر من العنصر + بعد بؤري أطول','فتحة ضيقة وبعد عن العنصر','آيزو قليل'], a:0, why:'العزل مش الفتحة بس — قربك من العنصر والبعد البؤري الطويل بيفرقوا جداً، وخد بالك الفتحة الواسعة بتقلل عمق المجال فغلطة الفوكس بتظهر فوراً.', topic:{name:'عمق المجال', tip:'جرّب تقرّب من العنصر وتفتح الفتحة، وشوف العزل بيزيد إزاي.', link:'#basics', linkLabel:'درس الأساسيات'} },
-  { lvl:2, q:'الهيستوجرام بتاع صورتك لازق في الحيطة اليمين. ده معناه إيه؟', opts:['الصورة غامقة زيادة','في مناطق بيضا محروقة فقدت تفاصيلها','الألوان مشبعة زيادة'], a:1, why:'اللزق في اليمين يعني هايلايتس محروقة مفيهاش تفاصيل ومش هترجع في التعديل — قلّل التعريض شوية.', topic:{name:'الهيستوجرام والتعريض', tip:'راجع الهيستوجرام ومتخليش الرسم يلزق في الحيطة اليمين.', link:'#tools', linkLabel:'حاسبات المصور'} },
+  { lvl:2, q:'الهيستوجرام بتاع صورتك لازق في الحيطة اليمين. ده معناه إيه؟', opts:['الصورة غامقة زيادة','في مناطق بيضا محروقة فقدت تفاصيلها','الألوان مشبعة زيادة'], a:1, why:'اللزق في اليمين يعني هايلايتس محروقة مفيهاش تفاصيل ومش هترجع في التعديل — قلّل التعريض شوية.', topic:{name:'الهيستوجرام والتعريض', tip:'راجع الهيستوجرام ومتخليش الرسم يلزق في الحيطة اليمين.', link:'#basics', linkLabel:'درس الأساسيات'} },
   { lvl:2, q:'بتصوّر بإيدك بعدسة 200مم وصورك مهزوزة رغم إن الغالق 1/125. ليه؟', opts:['لأن قاعدة الإيد: الغالق لا يقل عن 1 على البعد البؤري، يعني 1/200 أو أسرع','لأن الآيزو عالي','لأن الفتحة واسعة'], a:0, why:'كل ما البعد البؤري يطول، اهتزاز إيدك بيكبر — خلي الغالق أسرع من 1 على البعد البؤري.', topic:{name:'اهتزاز اليد والبعد البؤري', tip:'خلي سرعة الغالق أسرع من 1 على البعد البؤري لما تصوّر بإيدك.', link:'#basics', linkLabel:'درس الأساسيات'} },
   { lvl:2, q:'عايز صورتك يبقى فيها عمق وإحساس بالمكان. أنهي أسلوب تكوين يساعدك؟', opts:['عنصر في المقدمة وخطوط قائدة تقود العين للعنصر الأساسي','كل حاجة في النص وعلى نفس البعد','زوم رقمي كبير'], a:0, why:'المقدمة والخطوط القائدة بيبنوا طبقات في الصورة فالعين بتمشي جواها بدل ما تقف على سطح مسطح.', topic:{name:'التكوين والعمق', tip:'دور على خطوط قائدة وحط عنصر في المقدمة عشان تعمل عمق.', link:'#composition', linkLabel:'درس التكوين'} },
   { lvl:2, q:'إمتى تصوّر RAW بدل JPEG؟', opts:['دايماً في كل صورة مهما كانت','في النور الصعب والجلسات المهمة اللي هتعدّل عليها بجد','لما عايز الصورة تطلع جاهزة على طول من غير تعديل'], a:1, why:'RAW بيحفظ معلومات أكتر وينقذك في النور الصعب، بس ملفاته كبيرة وبيحتاج تعديل — مش لازم لكل صورة.', topic:{name:'RAW وJPEG', tip:'استخدم RAW في الجلسات المهمة والنور الصعب، وJPEG لليومي.', link:'#editing', linkLabel:'درس التعديل'} },
@@ -2395,12 +2343,12 @@ var quizNewData = [
   { lvl:2, q:'بتصوّر صورة جماعية في فرح، صفين ناس. أنهي فتحة أأمن عشان الكل يطلع حاد؟', opts:['f/1.8 عشان العزل','f/4 لحد f/5.6','f/16 دايماً'], a:1, why:'الفتحة الواسعة في الجماعي بتخلي صف حاد وصف ضبابي — f/4 لـ f/5.6 بتدي عمق مجال يكفي الكل.', topic:{name:'تصوير الأفراح الجماعي', tip:'في الصور الجماعية اقفل الفتحة لـ f/4–f/5.6 عشان الكل يبقى في الفوكس.', link:'#types', linkLabel:'وصفات الأفراح'} },
   // ===== محترف (جديد) =====
   { lvl:3, q:'يوم شمس قوية: f/16 وغالق 1/125 وISO 100. التعريض ده إيه؟', opts:['غامق جداً','متوازن — دي قاعدة Sunny 16 حوالي EV 15','محروق تماماً'], a:1, why:'دي قاعدة Sunny 16 المشهورة: في شمس قوية الفتحة f/16 والغالق 1 على الآيزو بيدّي تعريض مظبوط.', topic:{name:'قاعدة Sunny 16', tip:'في الشمس القوية ابدأ بـ f/16 وغالق 1 على الآيزو وعدّل من هناك.', link:'#cheatsheet', linkLabel:'ورقة الإعدادات'} },
-  { lvl:3, q:'بتصوّر منظر طبيعي وعايز المقدمة والخلفية البعيدة حادين مع بعض. بتعمل إيه؟', opts:['أركّز على أبعد نقطة وبس','أركّز على مسافة الهايبرفوكال بفتحة متوسطة زي f/8–f/11','أفتح الفتحة على الآخر'], a:1, why:'الهايبرفوكال بيوزّع الحدة من قريب لبعيد — التركيز على الأبعد بس بيضيّع حدة المقدمة.', topic:{name:'الهايبرفوكال والمناظر', tip:'ركّز على مسافة الهايبرفوكال بفتحة f/8–f/11 للمناظر الطبيعية.', link:'#tools', linkLabel:'حاسبات المصور'} },
+  { lvl:3, q:'بتصوّر منظر طبيعي وعايز المقدمة والخلفية البعيدة حادين مع بعض. بتعمل إيه؟', opts:['أركّز على أبعد نقطة وبس','أركّز على مسافة الهايبرفوكال بفتحة متوسطة زي f/8–f/11','أفتح الفتحة على الآخر'], a:1, why:'الهايبرفوكال بيوزّع الحدة من قريب لبعيد — التركيز على الأبعد بس بيضيّع حدة المقدمة.', topic:{name:'الهايبرفوكال والمناظر', tip:'ركّز على مسافة الهايبرفوكال بفتحة f/8–f/11 للمناظر الطبيعية.', link:'#basics', linkLabel:'درس الأساسيات'} },
   { lvl:3, q:'قفلت الفتحة لـ f/22 عشان حدة أكتر، فالصورة بقت أنعم. ليه؟', opts:['حيود الضوء (Diffraction) بيقلل الحدة عند الفتحات الضيقة جداً','الآيزو كان عالي','العدسة محتاجة تنضيف'], a:0, why:'بعد f/11–f/16 الحيود بيبدأ ياكل الحدة — أحدة نقطة في أغلب العدسات حوالين f/5.6–f/8.', topic:{name:'الحيود وحدة العدسة', tip:'متقفلش الفتحة زيادة عن اللزوم، أحدة نقطة غالباً f/5.6–f/8.', link:'#basics', linkLabel:'درس الأساسيات'} },
   { lvl:3, q:'غروب قوي: السما محروقة والأرض سودا في نفس الصورة. الحل الاحترافي؟', opts:['أزوّد التشبع','أصوّر براكتنج بتعريضات مختلفة وأدمجها HDR أو أستخدم فلتر GND','أرفع الآيزو لأقصى حد'], a:1, why:'المشهد مداه الديناميكي أكبر من الحساس — البراكتنج أو فلتر GND بيحفظوا السما والأرض مع بعض.', topic:{name:'المدى الديناميكي وHDR', tip:'في الغروب القوي جرّب براكتنج HDR أو فلتر GND.', link:'#editing', linkLabel:'درس التعديل'} },
   { lvl:3, q:'ظبطت توازن الأبيض يدوي على 3200K وانت بتصوّر في نور نهار. الصورة هتطلع إيه؟', opts:['دافية برتقالية','باردة مزرقة','مظبوطة تماماً'], a:1, why:'لما تقول للكاميرا النور 3200 وهي في نهار 5500، بتعوّض بالبرودة فالصورة تزرق — ظبط الكلفن على نور المشهد الحقيقي.', topic:{name:'توازن الأبيض والكلفن', tip:'ظبط قيمة الكلفن على حرارة نور المشهد اللي بتصوّر فيه.', link:'#light', linkLabel:'درس الإضاءة'} },
   { lvl:3, q:'الخلفية بتبان قريبة ومضغوطة ورا الشخص في صور التيليفوتو. السبب الحقيقي؟', opts:['العدسة الطويلة نفسها بتضغط المنظور','مسافة التصوير البعيدة هي اللي بتغيّر المنظور، والعدسة بتقصّ الكادر','الزوم الرقمي'], a:1, why:'الضغط سببه إنك واقف بعيد — القص من نفس المكان مبيغيّرش المنظور، غيّر مكانك لو عايز منظور مختلف.', topic:{name:'المنظور والبعد البؤري', tip:'المنظور بييجي من مكان وقوفك مش من الزوم — اتحرك برجليك.', link:'#composition', linkLabel:'درس التكوين'} },
-  { lvl:3, q:'عايز شلال حريري في عز النهار والغالق البطيء بيحرق الصورة. الحل؟', opts:['فلتر ND بيقلل النور الداخل فيسمح بغالق بطيء','أرفع الآيزو','أصوّر بالفلاش'], a:0, why:'فلتر ND زي نضارة شمس للعدسة — بيقلل النور فتقدر تطوّل الغالق في النهار من غير حرق.', topic:{name:'فلتر ND والتعريض الطويل', tip:'استخدم فلتر ND للتعريض الطويل في النهار.', link:'#tools', linkLabel:'حاسبات المصور'} },
+  { lvl:3, q:'عايز شلال حريري في عز النهار والغالق البطيء بيحرق الصورة. الحل؟', opts:['فلتر ND بيقلل النور الداخل فيسمح بغالق بطيء','أرفع الآيزو','أصوّر بالفلاش'], a:0, why:'فلتر ND زي نضارة شمس للعدسة — بيقلل النور فتقدر تطوّل الغالق في النهار من غير حرق.', topic:{name:'فلتر ND والتعريض الطويل', tip:'استخدم فلتر ND للتعريض الطويل في النهار.', link:'#basics', linkLabel:'درس الأساسيات'} },
   { lvl:3, q:'استخدمت فلاش خارجي على غالق 1/1000 فطلع شريط أسود في الصورة. ليه؟', opts:['الفلاش ضعيف','عدّيت سرعة مزامنة الفلاش (Sync Speed) والغالق مقفلش كله لحظة الومضة','البطارية خلصت'], a:1, why:'أغلب الكاميرات مزامنتها حوالين 1/200 — أسرع من كده الغالق بيبقى شق متحرك فيطلع شريط أسود، إلا بوضع HSS.', topic:{name:'مزامنة الفلاش', tip:'خليك تحت سرعة المزامنة حوالين 1/200 أو فعّل HSS.', link:'#light', linkLabel:'درس الإضاءة'} },
   { lvl:3, q:'بتصوّر مباني وخطوط عمودية مائلة وعايزها مستقيمة من غير ما تبعد. أنهي عدسة/حل؟', opts:['عدسة Tilt-Shift أو تصحيح المنظور في التعديل','زوم رقمي','فتحة أوسع'], a:0, why:'الميل سببه رفع الكاميرا لفوق — عدسة Tilt-Shift أو تصحيح المنظور بيعدّلوا الخطوط، وخد بالك التصحيح بيقص من الصورة.', topic:{name:'تصوير العمارة والمنظور', tip:'خلي الكاميرا مستوية أو صحّح المنظور في التعديل.', link:'#types', linkLabel:'أنواع التصوير'} },
   { lvl:3, q:'أسلوب ETTR (التعريض لليمين) فايدته إيه وخطره إيه؟', opts:['بيقلل النويز لأنه بيستخدم إشارة أكتر، وخطره حرق الهايلايتس','بيزوّد النويز دايماً','بيخلي الألوان أبرد'], a:0, why:'تعريض أفتح من غير حرق بيجمع إشارة أنضف ونويز أقل في الظلال — بس لو حرقت الأبيض مش هيرجع.', topic:{name:'التعريض والنويز', tip:'عرّض أفتح سنة من غير ما تحرق الهايلايتس عشان نويز أقل.', link:'#editing', linkLabel:'درس التعديل'} }
@@ -3146,19 +3094,19 @@ function $(id){return document.getElementById(id)}
   <button type="button" data-screen="lessons"><span class="ic">🎓</span>الدروس</button>
   <a href="studio.html" class="studio-cta"><span class="ic">🎨</span>الاستوديو</a>
   <a href="community.html"><span class="ic">👥</span>المجتمع</a>
-  <button type="button" data-screen="tools"><span class="ic">🧮</span>الحاسبات</button>
+  <button type="button" data-screen="quizzes"><span class="ic">📝</span>الاختبارات</button>
   <button type="button" data-screen="more"><span class="ic">☰</span>المزيد</button>
 </nav>
 
 <script>
-/* ===== عدستي app router + tools ===== */
+/* ===== عدستي app router ===== */
 (function(){
   var SCREENS = {
     home: ['appHome'],
     lessons: ['top','path','basics','light','composition','mobile','types','more','editing','cheatsheet','mistakes','plan','faq'],
     gallery: ['gallery'],
-    tools: ['tools'],
-    more: ['quiz','quiz2','service']
+    quizzes: ['quiz','quiz2'],
+    more: ['service']
   };
   var ALL = [];
   Object.keys(SCREENS).forEach(function(k){ ALL = ALL.concat(SCREENS[k]); });
@@ -3250,44 +3198,12 @@ function $(id){return document.getElementById(id)}
     });
   }
   // initial route from hash
-  var h0 = location.hash.slice(1);
+  var h0 = location.hash.slice(1); if(h0==='tools') h0='quizzes';
   if (SCREENS[h0]) show(h0);
   else if (h0 && screenOf(h0)) show(screenOf(h0), h0);
   else show('home');
   try{ history.replaceState({view:'screen', screen:current, target:null}, '', location.hash || '#home'); }catch(e){}
 
-  /* --- tools --- */
-  var APS=[1.4,2,2.8,4,5.6,8,11,16,22], SHS=['1/8000','1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8'], SHV=[8000,4000,2000,1000,500,250,125,60,30,15,8], ISOS=[100,200,400,800,1600,3200,6400];
-  function $(id){ return document.getElementById(id); }
-  function updExp(){
-    var ap=APS[+$('toolAp').value], sh=SHV[+$('toolSh').value], iso=ISOS[+$('toolIso').value];
-    $('toolApOut').textContent='f/'+ap; $('toolShOut').textContent=SHS[+$('toolSh').value]; $('toolIsoOut').textContent=iso;
-    var ev=Math.log2(ap*ap*sh)-Math.log2(iso/100); // EV at ISO100 equivalent
-    var ref=+$('toolLight').value; // scene EV chosen by the user (Sunny 16 = EV 15)
-    var stops=ref-ev;
-    var bright=Math.max(.15,Math.min(2.6,Math.pow(2,stops*.55)));
-    $('toolExpImg').style.filter='brightness('+bright.toFixed(2)+')';
-    var verdict = stops>1.5?'الصورة هتبقى فاتحة زيادة (محروقة) ☀️':stops<-1.5?'الصورة هتبقى غامقة 🌙':'تعريض متوازن لحالة الإضاءة دي ✅';
-    $('toolExpOut').textContent='قيمة التعريض EV ≈ '+ev.toFixed(1)+' — '+verdict;
-  }
-  ['toolAp','toolSh','toolIso','toolLight'].forEach(function(id){ $(id).addEventListener('input',updExp); $(id).addEventListener('change',updExp); }); updExp();
-  function updDof(){
-    var f=+$('dofF').value, ap=APS[+$('dofAp').value], d=+$('dofD').value*1000, c=0.029;
-    $('dofFOut').textContent=f+'مم'; $('dofApOut').textContent='f/'+ap; $('dofDOut').textContent=(d/1000)+' متر';
-    var H=(f*f)/(ap*c)+f;
-    var near=(d*(H-f))/(H+d-2*f), far=(d*(H-f))/(H-d);
-    var farTxt = far<0||!isFinite(far)?'لحد اللانهاية ∞':(far/1000).toFixed(2)+' متر';
-    $('dofOut').textContent='الحدة من '+(near/1000).toFixed(2)+' متر إلى '+farTxt+' — عمق المجال '+(far>0&&isFinite(far)?((far-near)/1000).toFixed(2)+' متر':'كبير جدًا');
-  }
-  ['dofF','dofAp','dofD'].forEach(function(id){ $(id).addEventListener('input',updDof); }); updDof();
-  function mins(t){ var p=t.split(':'); return (+p[0])*60+(+p[1]); }
-  function fmt(m){ m=((m%1440)+1440)%1440; var hh=Math.floor(m/60), mm=m%60; return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm; }
-  function updGolden(){
-    var sr=mins($('sunrise').value||'06:45'), ss=mins($('sunset').value||'16:55');
-    $('goldenOut').innerHTML='🌅 ذهبية الصبح: '+fmt(sr)+' – '+fmt(sr+60)+'<br>🌇 ذهبية المغرب: '+fmt(ss-60)+' – '+fmt(ss)+'<br>💙 الساعة الزرقا: '+fmt(ss)+' – '+fmt(ss+30);
-  }
-  ['sunrise','sunset'].forEach(function(id){ $(id).addEventListener('input',updGolden); }); updGolden();
-  $('thirdsToggle').addEventListener('change',function(){ $('thirdsGrid').style.display=this.checked?'':'none'; });
 })();
 </script>
 
