@@ -695,7 +695,7 @@ footer p strong{color:#e8c879}
 }
 </style>
 
-<link rel="stylesheet" href="./theme.css?v=5"><style id="boda-signature-logo">
+<link rel="stylesheet" href="./theme.css?v=6"><style id="boda-signature-logo">
 .topnav .brand{gap:2px!important}
 .topnav .brand .boda-signature-logo{height:74px!important;width:auto!important;max-width:min(62vw,320px)!important;object-fit:contain!important;border-radius:0!important;border:none!important;box-shadow:none!important;background:transparent!important;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(232,189,85,.18))!important}
 @media(max-width:560px){.topnav .brand .boda-signature-logo{height:64px!important;max-width:58vw!important}}
@@ -2981,7 +2981,11 @@ function $(id){return document.getElementById(id)}
   var __scrollTick = false;
   window.addEventListener('scroll', function(){
     if(__scrollTick) return; __scrollTick = true;
-    requestAnimationFrame(function(){ __scrollTick = false; resolveKeysNow(); });
+    /* Throttled: resolving image keys measures layout, so doing it on
+       every scroll frame made scrolling stutter on phones. */
+    setTimeout(function(){ __scrollTick = false;
+      if(document.querySelector('img[data-imgkey]')) resolveKeysNow();
+    }, 250);
   }, { passive: true });
   sweep();
 })();
