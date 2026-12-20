@@ -237,3 +237,29 @@ button,input,select,textarea{font-family:"IBM Plex Sans Arabic",sans-serif!impor
 .card,.sim,.tool-card,.searchbar,.price-card,.quiz-result{background:linear-gradient(145deg,rgba(22,64,127,.72),rgba(5,10,24,.88))!important;backdrop-filter:blur(14px) saturate(130%);border-color:rgba(217,184,119,.42)!important}
 .btn.gold,.btn.amber,.path-num{background:var(--gold-grad)!important;color:#1a1205!important}
 a{color:#bcd2f2}
+
+
+/* El Messiri + smaller realistic glass (2026-12-20) */
+body,button,input,select,textarea{font-family:"El Messiri",serif!important;letter-spacing:0}
+h1,h2,h3,h4,.brand-adasti,.drawer-head strong,.path-body b,.folder-card .folder-meta b,.app-h,.app-greet,.sec-head h2,.boda-hero h2,.quiz-q h3,.tool-card h3,.folder-view-head h3,.sec-card b,.feat-card b{font-family:"El Messiri",serif!important;letter-spacing:0}
+.boda-hero{min-height:178px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -16px 26px rgba(0,10,40,.35),0 14px 30px rgba(0,0,0,.5)!important}
+.boda-hero:before{background:linear-gradient(118deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 30%,transparent 52%),linear-gradient(180deg,rgba(255,255,255,.16),transparent 38%)!important}
+.boda-hero-body{padding:18px 18px 34px!important}
+.boda-hero h2{font-size:clamp(24px,6vw,34px)!important;line-height:1.35!important}
+.boda-hero .gold-btn{padding:9px 22px!important;border-radius:999px!important}
+.feat-card{position:relative!important;flex-basis:205px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.38)!important;background:linear-gradient(145deg,rgba(22,64,127,.55),rgba(5,10,24,.82))!important;backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -14px 24px rgba(0,10,40,.35),0 14px 30px rgba(0,0,0,.5)!important}
+.feat-card img{height:104px!important;object-fit:cover!important}
+.feat-card .fc-body{padding:10px 13px 13px!important}
+.sec-card{position:relative!important;overflow:hidden!important;padding:13px 6px 11px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.38)!important;background:linear-gradient(145deg,rgba(22,64,127,.55),rgba(5,10,24,.82))!important;backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -14px 24px rgba(0,10,40,.35),0 14px 30px rgba(0,0,0,.5)!important}
+.sec-card .ic{font-size:26px!important}
+.card,.sim,.tool-card,.searchbar,.price-card,.quiz-result,.folder-card,.g-item,.type-card{position:relative!important;border:1px solid rgba(255,255,255,.34)!important;background:linear-gradient(145deg,rgba(22,64,127,.55),rgba(5,10,24,.85))!important;backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -14px 24px rgba(0,10,40,.32),0 14px 30px rgba(0,0,0,.48)!important}
+.feat-card:before,.sec-card:before,.folder-card:before,.g-item:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.07) 30%,transparent 52%),linear-gradient(180deg,rgba(255,255,255,.14),transparent 38%)}
+.g-item img{aspect-ratio:16/10!important;object-fit:cover!important}
+.type-card img{aspect-ratio:16/9!important;object-fit:cover!important}
+.bottom-nav{background:rgba(10,22,52,.72)!important;backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(236,217,168,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.55)!important}
+@media(max-width:560px){
+ .boda-hero{min-height:178px!important}
+ .feat-card{flex-basis:190px!important}
+ .feat-card img{height:96px!important}
+ .sec-card{padding:11px 4px 9px!important}
+}
