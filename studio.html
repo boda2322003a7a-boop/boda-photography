@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدستي — استوديو تعديل الصور ومساعد عدستي التجريبي</title>
+<style>
+:root{--bg:#060503;--card:#171106;--ink:#f7efdb;--muted:#c9b992;--gold:#f5c542;--gold2:#ffd94d;--line:#4a3a14}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tajawal,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 90px}h1,h2{font-family:system-ui;color:#fff}h1 em{color:var(--gold2);font-style:normal}
+.badge{display:inline-block;background:#241a08;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:2px 14px;font-weight:800}
+.card{background:linear-gradient(180deg,#1a1206,#0f0a04);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.btn{background:linear-gradient(180deg,#ffd94d,#df9f06);color:#171106;border:0;border-radius:12px;padding:12px 20px;font-weight:900;cursor:pointer;font-family:inherit}
+.btn.dark{background:#241a08;color:var(--gold2);border:1px solid var(--gold)}
+input[type=text],textarea{width:100%;background:#0d0a05;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--gold)}label{display:block;margin-top:10px;color:var(--muted);font-weight:700}
+canvas{max-width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.chat{max-height:320px;overflow:auto}.msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:85%}.me{background:#241a08;margin-inline-start:auto}.bot{background:#171106;border:1px solid var(--line)}
+.post{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0a05}.small{color:var(--muted);font-size:14px}
+</style></head><body><div class="wrap">
+<a class="badge" href="index.html" style="text-decoration:none">← رجوع لعدستي</a>
+<h1>جديد في <em>عدستي</em> 📸</h1>
+<p>استوديو تعديل الصور · مساعد عدستي التجريبي · مجتمع المصورين قريبًا</p>
+<div class="tabs"><a class="btn" href="#studio">🎨 الاستوديو</a><a class="btn dark" href="#ai">🤖 المساعد</a></div>
+
+<section class="card" id="studio"><h2>🎨 استوديو تعديل الصور</h2>
+<p class="small">ارفع صورة وعدّلها على جهازك، من غير ما تترفع لأي سيرفر.</p>
+<input type="file" id="file" accept="image/*"><br><br>
+<canvas id="cv" width="640" height="400"></canvas>
+<label>السطوع <input type="range" id="br" min="40" max="160" value="100"></label>
+<label>التباين <input type="range" id="ct" min="40" max="160" value="100"></label>
+<label>تشبع الألوان <input type="range" id="st" min="0" max="200" value="100"></label>
+<p><button class="btn dark" onclick="preset('gold')">ذهبي</button> <button class="btn dark" onclick="preset('bw')">أبيض وأسود</button> <button class="btn dark" onclick="preset('reset')">رجوع</button> <button class="btn" onclick="download()">تنزيل الصورة ⬇️</button></p>
+</section>
+
+<section class="card" id="ai"><h2>🤖 مساعد عدستي التجريبي</h2>
+<p class="small">نسخة تجريبية بتجاوب من دروس عدستي عن التعريض والإضاءة والبورتريه والماكرو، مش نموذج ذكاء اصطناعي كامل لسه.</p>
+<div class="chat" id="chat"><div class="msg bot">أهلًا! اسألني عن التصوير 📸 جرّب: إزاي أعزل الخلفية؟</div></div>
+<p><input type="text" id="q" placeholder="اكتب سؤالك..."></p>
+<button class="btn" onclick="ask()">اسأل</button>
+</section>
+
+<p class="small">عدستي: bodaya23.vercel.app · BODA Photography</p>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let img=new Image(),loaded=false;
+function demo(){const g=ctx.createLinearGradient(0,0,0,400);g.addColorStop(0,'#2b1d05');g.addColorStop(.6,'#f5c542');g.addColorStop(1,'#171106');ctx.fillStyle=g;ctx.fillRect(0,0,640,400);ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(320,210,55,0,7);ctx.fill();ctx.fillStyle='#060503';ctx.fillRect(0,300,640,100);ctx.fillStyle='#ffd94d';ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText('ارفع صورتك وجرّب التعديل',320,360)}
+function draw(){if(!loaded){demo();return}ctx.filter=`brightness(${br.value}%) contrast(${ct.value}%) saturate(${st.value}%)`;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);ctx.filter='none'}
+const br=document.getElementById('br'),ct=document.getElementById('ct'),st=document.getElementById('st');
+[br,ct,st].forEach(e=>e.oninput=draw);
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;img.onload=()=>{const m=3000,k=Math.min(1,m/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);loaded=true;draw()};img.src=URL.createObjectURL(f)};
+function preset(p){if(p=='gold'){br.value=108;ct.value=115;st.value=135}if(p=='bw'){br.value=105;ct.value=120;st.value=0}if(p=='reset'){br.value=ct.value=st.value=100}draw()}
+function download(){const a=document.createElement('a');a.download='adasti-edit.jpg';a.href=cv.toDataURL('image/jpeg',0.92);a.click()}function downloadPng(){const a=document.createElement('a');a.download='adasti-edit.png';a.href=cv.toDataURL();a.click()}draw();
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const answers=[['عزل|خلفية|ضباب','قرّب من اللي بتصوره، وبعّده عن الخلفية، وافتح العدسة على أوسع فتحة. بالموبايل جرّب وضع البورتريه.'],['تعريض|مثلث','مثلث التعريض: فتحة العدسة، سرعة الغالق، والأيزو. غيّر واحد، ووازن بالباقيين.'],['ماكرو|قريب','قرّب على قد ما الموبايل يسمح، ثبّت إيدك، ودوس على النقطة عشان الفوكس يظبط.'],['ليل|نجوم','ثبّت الموبايل، أيزو عالي بحساب، وغالق بطيء. النجوم نقط من 15 لـ20 ثانية.'],['بورتريه','نور شباك جانبي، خلفية بعيدة، وفوكس على العين الأقرب للكاميرا.']];
+function ask(){const q=document.getElementById('q'),v=q.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${esc(v)}</div>`;let a='سؤال حلو! جرّب تسأل عن عزل الخلفية، التعريض، الماكرو، الليل، أو البورتريه، وهتلاقي الدرس كامل في عدستي.';for(const[k,t]of answers)if(new RegExp(k).test(v))a=t;chat.innerHTML+=`<div class="msg bot">${a}</div>`;q.value='';chat.scrollTop=9999}
+</script><script defer src="/_vercel/insights/script.js"></script></body></html>
