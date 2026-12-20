@@ -11,20 +11,26 @@
 *{box-sizing:border-box}body{margin:0;font-family:'El Messiri',sans-serif;background:linear-gradient(180deg,#050508,#0a1630 55%,#050508);color:#fff;max-width:480px;margin:auto;padding-bottom:78px}
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(5,5,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,201,138,.35)}
 header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
-.stories{display:flex;gap:14px;overflow:auto;padding:14px 16px 6px}.story{text-align:center;font-size:12px;flex:0 0 auto}.ring{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#e8c98a,#050508,#e8c98a)}.ring div{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0a1630,#b0843e);display:grid;place-items:center;font-size:26px;border:3px solid #050508}
+.stories{display:flex;gap:14px;overflow:auto;padding:14px 16px 6px;overscroll-behavior-x:contain;scrollbar-width:none}.story{text-align:center;font-size:12px;flex:0 0 auto}.ring{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#e8c98a,#050508,#e8c98a)}.ring div{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0a1630,#b0843e);display:grid;place-items:center;font-size:26px;border:3px solid #050508}
 .composer{margin:10px 14px;padding:12px;border-radius:18px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);display:flex;gap:10px;align-items:center}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e8c98a,#b0843e);display:grid;place-items:center;color:#111;font-weight:700;flex:0 0 auto}
-.composer input{flex:1;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:11px 14px;color:#fff;font-family:inherit}
-.post{margin:14px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.35);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+.composer input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:11px 14px;color:#fff;font-family:inherit}
+.post{margin:14px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.35);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);border-radius:22px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 640px}
 .phead{display:flex;gap:10px;align-items:center;padding:12px 14px}.phead small{display:block;color:#afbed7}.dots{margin-inline-start:auto}
-.photo{height:340px;background:radial-gradient(circle at 50% 42%,#fae8c3 0 52px,transparent 53px),linear-gradient(180deg,#4669af,#ebc391 58%,#080a12);display:grid;place-items:center;font-size:84px;position:relative}
-.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%)}
-.actions{display:flex;align-items:center;gap:22px;padding:12px 14px 4px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions .like svg{fill:#e8c98a}.actions .like.off svg{fill:none}.edit{margin-inline-start:auto;background:#e8c98a!important;color:#08080a!important;font-size:15px!important;font-weight:700;border-radius:999px;padding:7px 14px!important;font-family:inherit}
-.likes,.caption,.comments{padding:3px 14px}.caption span{color:#dee6f8}.comments{color:#afbed7;font-size:14px;padding-bottom:12px}
+.post-photo{display:block;width:100%;height:340px;object-fit:cover;background:#080a12}
+.actions{display:flex;align-items:center;gap:18px;padding:10px 14px 2px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center;font-family:inherit}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions .like svg{fill:#e8c98a}.actions .like.off svg{fill:none}.actions .edit{margin-inline-start:auto;background:#e8c98a;color:#08080a;font-size:15px;font-weight:700;border-radius:999px;padding:8px 15px;display:block}
+.likes,.caption{padding:3px 14px}.caption span{color:#dee6f8}
+.comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment .avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
+.comment-form{display:flex;gap:8px;align-items:center}.comment-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 13px;color:#fff;font-family:inherit}.comment-form button,.gold-btn{background:#e8c98a;color:#08080a;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}.ghost-btn{background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.55);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
 .note{margin:14px;padding:12px;border-radius:16px;background:rgba(232,201,138,.10);border:1px solid rgba(232,201,138,.4);color:#fae8c3;font-size:14px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);font-size:22px}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
-dialog{border:1px solid rgba(232,201,138,.4);border-radius:22px;background:#080a12;color:#fff;width:min(92vw,420px);font-family:inherit}dialog::backdrop{background:rgba(0,0,0,.7)}dialog label{display:block;margin:12px 0}dialog input[type=range]{width:100%}dialog button{background:#e8c98a;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:700}
-.post{content-visibility:auto;contain-intrinsic-size:auto 560px}.stories{overscroll-behavior-x:contain;scrollbar-width:none}html{scroll-behavior:auto}</style></head><body>
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
+dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080a12;color:#fff;width:min(94vw,430px);max-height:92dvh;overflow:auto;padding:16px;font-family:inherit}dialog::backdrop{background:rgba(0,0,0,.78)}dialog h3{margin:0 0 4px;color:#e8c98a}dialog .sub{margin:0 0 12px;color:#afbed7;font-size:14px}
+#editImg{display:block;width:100%;height:min(46dvh,360px);object-fit:contain;background:#000;border-radius:16px;border:1px solid rgba(232,201,138,.35)}
+dialog label{display:block;margin:13px 0 0}dialog label span{display:flex;justify-content:space-between;color:#fae8c3}dialog input[type=range]{width:100%;accent-color:#e8c98a;height:34px}
+#editCaption{width:100%;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.3);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit;resize:vertical}
+.dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.dialog-actions .gold-btn{flex:1}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:20;background:#e8c98a;color:#08080a;font-weight:700;border-radius:999px;padding:11px 18px;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+html{scroll-behavior:auto}</style></head><body>
 <header><b>مجتمع عدستي 📸</b><span class="icon">🔍 &nbsp; 🔔</span></header>
 <div class="note" role="note" style="margin-top:12px"><b>⚠️ معاينة محلية بس:</b> اللي تنشره أو تعدّله هنا بيظهر على جهازك انت بس، ومش بيترفع ولا بيتحفظ ولا حد تاني بيشوفه. المجتمع الحقيقي هيشتغل بعد ربط الحسابات وقاعدة البيانات.</div>
 <div class="stories">
@@ -34,21 +40,172 @@ dialog{border:1px solid rgba(232,201,138,.4);border-radius:22px;background:#080a
 <div class="story"><div class="ring"><div>🏙️</div></div>مدينة</div>
 <div class="story"><div class="ring"><div>🌿</div></div>طبيعة</div>
 </div>
-<div class="composer"><div class="avatar">ب</div><input id="cap" placeholder="انشر صورتك… اكتب عنوانها"><label style="cursor:pointer;font-size:24px">🖼️<input id="file" type="file" accept="image/*" hidden></label></div>
-<main id="feed">
-<article class="post">
-<div class="phead"><div class="avatar">م</div><div><b>مثال توضيحي</b><small>اتصورت بالموبايل · من ساعة</small></div><span class="dots">•••</span></div>
-<div class="photo">🌅</div>
-<div class="actions"><button class="like" aria-label="لايك" aria-pressed="true" onclick="like(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button><button aria-label="تعليق" onclick="document.getElementById('c1').focus()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button><button aria-label="شير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.5 19 3l-1.8 6.2"/><path d="M19 3c-4.5 1.2-7.5 4-9 8-1 2.8-.6 6 1.2 8.5"/></svg></button><button class="edit" onclick="document.getElementById('ed').showModal()">🎨 عدّل عليها</button></div>
-<div class="likes"><b>مثال توضيحي — مش منشور حقيقي</b></div>
-<div class="caption"><b>مثال توضيحي</b> <span>الغروب من فوق السطح، رأيكم في الألوان؟</span></div>
-<div class="comments">شوف التعليقات…<br><input id="c1" placeholder="اكتب تعليق…" style="width:100%;margin-top:8px;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:9px 12px;color:#fff;font-family:inherit"></div>
-</article>
-</main>
+<div class="composer"><div class="avatar">ب</div><input id="cap" placeholder="انشر صورتك… اكتب عنوانها"><label style="cursor:pointer;font-size:24px" aria-label="اختر صورة للنشر">🖼️<input id="file" type="file" accept="image/*" hidden></label></div>
+<main id="feed"></main>
 <div class="note">دي معاينة محلية بس — النشر والتفاعل الحقيقي محتاج حسابات وقاعدة بيانات، ومفيش ناس وهمية.</div>
 <nav class="bottom-nav" aria-label="التنقل الرئيسي"><a href="index.html#home">🏠<small>الرئيسية</small></a><a href="index.html#lessons">🎓<small>الدروس</small></a><a href="studio.html">🎨<small>الاستوديو</small></a><a href="community.html" class="on" aria-current="page">👥<small>المجتمع</small></a><a href="index.html#quiz">📝<small>الاختبارات</small></a><a href="index.html#more">☰<small>المزيد</small></a></nav>
-<dialog id="ed"><h3>عدّل على الصورة 🎨</h3><label>السطوع <input type="range" min="50" max="150" value="100"></label><label>التباين <input type="range" min="50" max="150" value="100"></label><label>التشبع <input type="range" min="0" max="200" value="100"></label><p>في النسخة الحقيقية: تنزّل نسختك أو ترجع بيها لصاحب الصورة.</p><button onclick="document.getElementById('ed').close()">تمام</button></dialog>
+
+<dialog id="ed" aria-labelledby="editTitle">
+<h3 id="editTitle">عدّل على الصورة 🎨</h3>
+<p class="sub">الصورة قدامك، حرّك السلايدرز وشوف التعديل بيحصل على طول. دوس مطولًا على الصورة عشان تشوف الأصل.</p>
+<img id="editImg" alt="معاينة الصورة وانت بتعدّل عليها">
+<label><span>السطوع <output id="oBright">100</output></span><input id="sBright" type="range" min="50" max="150" value="100"></label>
+<label><span>التباين <output id="oContrast">100</output></span><input id="sContrast" type="range" min="50" max="150" value="100"></label>
+<label><span>التشبع <output id="oSat">100</output></span><input id="sSat" type="range" min="0" max="200" value="100"></label>
+<label><span>الدفء <output id="oWarm">0</output></span><input id="sWarm" type="range" min="0" max="60" value="0"></label>
+<label>اكتب لصاحب الصورة<textarea id="editCaption" rows="2" placeholder="مثلًا: زوّدت دفء الغروب وخففت الظل… ايه رأيك؟"></textarea></label>
+<div class="dialog-actions">
+<button class="gold-btn" id="publishEdit" type="button">انشر التعديل كتعليق</button>
+<button class="ghost-btn" id="downloadEdit" type="button">نزّل نسختك</button>
+<button class="ghost-btn" id="cancelEdit" type="button">إلغاء</button>
+</div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-function like(b){const off=b.classList.toggle('off');b.setAttribute('aria-pressed',String(!off))}
-document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const cap=document.getElementById('cap').value||'صورتي الجديدة';const a=document.createElement('article');a.className='post';a.innerHTML=`<div class="phead"><div class="avatar">ب</div><div><b>بودا</b><small>الآن · معاينة محلية</small></div></div><img src="${url}" style="width:100%;display:block"><div class="actions"><button class="like" aria-label="لايك" aria-pressed="true" onclick="like(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button><button aria-label="تعليق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button><button aria-label="شير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.5 19 3l-1.8 6.2"/><path d="M19 3c-4.5 1.2-7.5 4-9 8-1 2.8-.6 6 1.2 8.5"/></svg></button><button class="edit" onclick="document.getElementById('ed').showModal()">🎨 عدّل عليها</button></div><div class="caption"><b>بودا</b> <span></span></div>`;a.querySelector('.caption span').textContent=cap;document.getElementById('feed').prepend(a);window.scrollTo({top:0,behavior:'smooth'})});
+const $=s=>document.querySelector(s);
+const feed=$('#feed'),dialog=$('#ed'),editImg=$('#editImg'),toastEl=$('#toast');
+let toastTimer,currentPost=null,postSeq=0;
+const ICONS={
+like:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>',
+comment:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.5 19 3l-1.8 6.2"/><path d="M19 3c-4.5 1.2-7.5 4-9 8-1 2.8-.6 6 1.2 8.5"/></svg>'};
+const EXAMPLE_IMG='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4669af"/><stop offset=".55" stop-color="#ebc391"/><stop offset="1" stop-color="#080a12"/></linearGradient></defs><rect width="900" height="700" fill="url(#g)"/><circle cx="450" cy="300" r="95" fill="#fae8c3"/><path d="M0 560 L220 430 L420 560 L610 450 L900 590 L900 700 L0 700Z" fill="#080a12"/></svg>`);
+
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),3200)}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+
+function createPost({owner,meta,caption,imgSrc,example=false}){
+  const post=el('article','post');post.id='post-'+(++postSeq);post.dataset.owner=owner;post.dataset.caption=caption;
+  const head=el('div','phead');head.append(el('div','avatar',owner.trim()[0]||'ب'));
+  const who=el('div');who.append(el('b',null,owner),el('small',null,meta));head.append(who,el('span','dots','•••'));
+  const img=el('img','post-photo');img.src=imgSrc;img.alt=caption||'صورة منشورة في مجتمع عدستي';img.loading='lazy';
+  const actions=el('div','actions');
+  const like=el('button','like');like.type='button';like.dataset.action='like';like.setAttribute('aria-label','لايك');like.setAttribute('aria-pressed','true');like.innerHTML=ICONS.like;
+  const comment=el('button');comment.type='button';comment.dataset.action='comment';comment.setAttribute('aria-label','تعليق');comment.innerHTML=ICONS.comment;
+  const share=el('button');share.type='button';share.dataset.action='share';share.setAttribute('aria-label','مشاركة');share.innerHTML=ICONS.share;
+  const edit=el('button','edit','🎨 عدّل عليها');edit.type='button';edit.dataset.action='edit';
+  actions.append(like,comment,share,edit);
+  post.append(head,img,actions);
+  if(example){const l=el('div','likes');l.append(el('b',null,'مثال توضيحي — مش منشور حقيقي'));post.append(l)}
+  const cap=el('div','caption');cap.append(el('b',null,owner),document.createTextNode(' '),el('span',null,caption));post.append(cap);
+  const comments=el('section','comments');comments.setAttribute('aria-label','التعليقات');
+  comments.append(el('div','comment-list'));
+  const form=el('form','comment-form');
+  const input=el('input');input.placeholder='اكتب تعليق…';input.setAttribute('aria-label','اكتب تعليق');input.autocomplete='off';
+  const send=el('button',null,'انشر');send.type='submit';
+  form.append(input,send);comments.append(form);post.append(comments);
+  return post;
+}
+
+function addComment(post,{text='',imgSrc=null,edited=false}){
+  const list=post.querySelector('.comment-list');
+  const item=el('div','comment');item.append(el('div','avatar','ب'));
+  const body=el('div','comment-body');
+  const title=el('div');title.append(el('b',null,'بودا'));
+  if(edited)title.append(el('span','edit-badge','🎨 عدّل على الصورة'));
+  body.append(title,el('small',null,'الآن · معاينة محلية'));
+  if(text)body.append(el('p',null,text));
+  if(imgSrc){const img=el('img');img.src=imgSrc;img.alt='نسخة معدّلة من صورة المنشور';body.append(img)}
+  item.append(body);list.append(item);
+  return item;
+}
+
+feed.append(createPost({owner:'مثال توضيحي',meta:'اتصورت بالموبايل · من ساعة',caption:'الغروب من فوق السطح، رأيكم في الألوان؟',imgSrc:EXAMPLE_IMG,example:true}));
+
+const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm:$('#sWarm')};
+const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm')};
+function filterValue(){return `brightness(${sliders.bright.value}%) contrast(${sliders.contrast.value}%) saturate(${sliders.sat.value}%) sepia(${sliders.warm.value}%)`}
+function applyLive(){
+  editImg.style.filter=filterValue();
+  for(const k in sliders)outputs[k].textContent=sliders[k].value;
+}
+Object.values(sliders).forEach(s=>s.addEventListener('input',applyLive));
+editImg.addEventListener('pointerdown',()=>editImg.style.filter='none');
+['pointerup','pointerleave','pointercancel'].forEach(ev=>editImg.addEventListener(ev,applyLive));
+
+function openEditor(post){
+  currentPost=post;
+  editImg.src=post.querySelector('.post-photo').src;
+  sliders.bright.value=100;sliders.contrast.value=100;sliders.sat.value=100;sliders.warm.value=0;
+  $('#editCaption').value='';
+  applyLive();
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+}
+function closeEditor(){if(dialog.open)dialog.close();else dialog.removeAttribute('open')}
+
+async function renderEdited(){
+  const img=new Image();img.crossOrigin='anonymous';
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=editImg.src});
+  const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.filter=filterValue();ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',.92);
+}
+
+$('#publishEdit').addEventListener('click',async()=>{
+  if(!currentPost)return;
+  const btn=$('#publishEdit');btn.disabled=true;btn.textContent='بننشر التعديل…';
+  try{
+    const editedSrc=await renderEdited();
+    const text=$('#editCaption').value.trim()||'عملت تعديل على صورتك، ايه رأيك؟';
+    const post=currentPost;
+    const comment=addComment(post,{text,imgSrc:editedSrc,edited:true});
+    closeEditor();
+    comment.scrollIntoView({behavior:'smooth',block:'center'});
+    toast('اتنشر تعديلك كتعليق تحت الصورة، وصاحب المنشور هيشوفه هنا');
+  }catch(e){toast('معرفناش نجهز الصورة المعدّلة، جرّب صورة JPG أو PNG')}
+  finally{btn.disabled=false;btn.textContent='انشر التعديل كتعليق'}
+});
+$('#downloadEdit').addEventListener('click',async()=>{
+  try{const a=document.createElement('a');a.href=await renderEdited();a.download='adasti-edited.jpg';a.click();toast('نسختك المعدّلة نزلت')}
+  catch(e){toast('معرفناش ننزّل الصورة، جرّب تاني')}
+});
+$('#cancelEdit').addEventListener('click',closeEditor);
+
+async function sharePost(post){
+  const url='https://bodaya23.vercel.app/community.html#'+post.id;
+  const data={title:'مجتمع عدستي 📸',text:`شوف الصورة دي في مجتمع عدستي: ${post.dataset.caption||''}`,url};
+  if(navigator.share){
+    try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(url);toast('اتنسخ لينك المنشور، الصقه في أي مكان')}
+  catch(e){
+    const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    t.remove();toast(ok?'اتنسخ لينك المنشور، الصقه في أي مكان':'انسخ اللينك ده: '+url);
+  }
+}
+
+feed.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-action]');if(!btn)return;
+  const post=btn.closest('.post');if(!post)return;
+  const action=btn.dataset.action;
+  if(action==='like'){const off=btn.classList.toggle('off');btn.setAttribute('aria-pressed',String(!off))}
+  else if(action==='comment'){const input=post.querySelector('.comment-form input');input.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>input.focus({preventScroll:true}),350)}
+  else if(action==='share')sharePost(post);
+  else if(action==='edit')openEditor(post);
+});
+feed.addEventListener('submit',e=>{
+  const form=e.target.closest('.comment-form');if(!form)return;
+  e.preventDefault();
+  const post=form.closest('.post'),input=form.querySelector('input'),text=input.value.trim();
+  if(!text){input.focus();return}
+  const comment=addComment(post,{text});
+  input.value='';
+  comment.scrollIntoView({behavior:'smooth',block:'center'});
+  toast('اتنشر تعليقك');
+});
+
+$('#file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const cap=$('#cap').value.trim()||'صورتي الجديدة';
+  const post=createPost({owner:'بودا',meta:'الآن · معاينة محلية',caption:cap,imgSrc:url});
+  feed.prepend(post);$('#cap').value='';e.target.value='';
+  post.scrollIntoView({behavior:'smooth',block:'start'});
+  toast('اتنشرت صورتك في المعاينة المحلية');
+});
 </script><script defer src="/_vercel/insights/script.js"></script></body></html>
