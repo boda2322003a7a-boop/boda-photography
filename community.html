@@ -5,6 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="عدستي"><meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="مجتمع عدستي"><meta property="og:description" content="انشر صورتك وتفاعل وعدّل على صور المصورين.">
 <meta property="og:url" content="https://bodaya23.vercel.app/community.html">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050508">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'El Messiri',sans-serif;background:linear-gradient(180deg,#050508,#0a1630 55%,#050508);color:#fff;max-width:480px;margin:auto;padding-bottom:78px}
@@ -44,20 +45,32 @@ dialog label{display:block;margin:13px 0 0}dialog label span{display:flex;justif
 .empty{margin:14px;padding:26px 16px;text-align:center;border-radius:22px;background:rgba(8,10,18,.96);border:1px dashed rgba(232,201,138,.45);color:#dee6f8}
 .dots{background:none;border:0;color:#e8c98a;font-size:18px;cursor:pointer}
 button:disabled{opacity:.55}
-html{scroll-behavior:auto}</style></head><body>
-<header><b>مجتمع عدستي 📸</b><span class="icon">🔍 &nbsp; 🔔</span></header>
+html{scroll-behavior:auto}
+.bell{position:relative;background:rgba(232,201,138,.12);border:1px solid rgba(232,201,138,.45);color:#e8c98a;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.badge{position:absolute;top:-4px;inset-inline-end:-4px;background:#e5484d;color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;font-weight:700;display:none;place-items:center;padding:0 5px}
+.badge.show{display:grid}
+.cats{display:flex;gap:8px;overflow:auto;padding:12px 14px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cat{flex:0 0 auto;background:rgba(255,255,255,.07);border:1px solid rgba(232,201,138,.35);color:#fae8c3;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer}
+.cat.on{background:#e8c98a;color:#08080a}
+.cat-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
+.follow-btn{margin-inline-start:auto;background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.6);border-radius:999px;padding:6px 13px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px}
+.follow-btn.on{background:#e8c98a;color:#08080a}
+.notif-list{display:grid;gap:10px;margin-top:12px}
+.notif{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.22);border-radius:16px;padding:11px 13px;color:#fff;font-family:inherit;cursor:pointer}
+.notif.unread{border-color:#e8c98a;background:rgba(232,201,138,.14)}
+.notif b{color:#fae8c3}.notif small{display:block;color:#afbed7;margin-top:2px}
+.notif .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 auto;margin-top:7px;visibility:hidden}
+.notif.unread .dot{visibility:visible}
+.preview select{width:100%;margin-top:10px;background:#0a1630;border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit}
+</style></head><body>
+<header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
 <div class="authbar" id="authbar"></div>
-<div class="stories">
-<div class="story"><div class="ring"><div>➕</div></div>صورتك</div>
-<div class="story"><div class="ring"><div>🌅</div></div>غروب</div>
-<div class="story"><div class="ring"><div>🐱</div></div>قطط</div>
-<div class="story"><div class="ring"><div>🏙️</div></div>مدينة</div>
-<div class="story"><div class="ring"><div>🌿</div></div>طبيعة</div>
-</div>
+<div class="cats" id="cats" role="tablist" aria-label="تصنيفات الصور"></div>
 <div class="composer"><div class="avatar" id="myAvatar">؟</div><label class="pick" aria-label="اختر صورة للنشر">📷 اختر صورة من المعرض<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
 <section class="preview" id="preview" aria-label="معاينة الصورة قبل النشر">
 <img id="previewImg" alt="معاينة مصغرة لصورتك قبل النشر">
 <textarea id="cap" maxlength="500" rows="2" placeholder="اكتب الكابشن بتاع الصورة…"></textarea>
+<select id="postCategory" aria-label="تصنيف الصورة"></select>
 <label class="allow" style="margin-inline:0"><input type="checkbox" id="allowEdits" checked> اسمح للناس تعدّل على صورتي وترجعلي نسختها في تعليق</label>
 <div class="row"><button class="gold-btn" id="publishPost" type="button">انشر الصورة</button><button class="ghost-btn" id="cancelPost" type="button">إلغاء</button></div>
 </section>
@@ -65,6 +78,14 @@ html{scroll-behavior:auto}</style></head><body>
 <div class="note">احترم صور غيرك: التعديل مسموح بس لما صاحب الصورة يسمح، والمحتوى المخالف بيتمسح.</div>
 <nav class="bottom-nav" aria-label="التنقل الرئيسي"><a href="index.html#home">🏠<small>الرئيسية</small></a><a href="index.html#lessons">🎓<small>الدروس</small></a><a href="studio.html">🎨<small>الاستوديو</small></a><a href="community.html" class="on" aria-current="page">👥<small>المجتمع</small></a><a href="index.html#quiz">📝<small>الاختبارات</small></a><a href="index.html#more">☰<small>المزيد</small></a></nav>
 
+
+<dialog id="notifDialog" aria-labelledby="notifTitle">
+<h3 id="notifTitle">الإشعارات 🔔</h3>
+<p class="sub">منشورات جديدة وتعليقات وتعديلات على صورك هتظهر هنا على طول.</p>
+<button class="gold-btn" id="enablePush" type="button" style="width:100%">فعّل إشعارات الموبايل حتى والموقع مقفول</button>
+<div class="notif-list" id="notifList"></div>
+<div class="dialog-actions"><button class="ghost-btn" id="closeNotif" type="button">اقفل</button></div>
+</dialog>
 <dialog id="ed" aria-labelledby="editTitle">
 <h3 id="editTitle">عدّل على الصورة 🎨</h3>
 <p class="sub">الصورة قدامك، حرّك السلايدرز وشوف التعديل بيحصل على طول. دوس مطولًا على الصورة عشان تشوف الأصل.</p>
@@ -90,6 +111,9 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=s=>document.querySelector(s);
 const feed=$('#feed'),dialog=$('#ed'),editImg=$('#editImg'),toastEl=$('#toast');
 let toastTimer,currentPost=null,me=null,myName='',usernameChosen=false,pendingFile=null,pendingUrl=null,editingName=false;
+const VAPID_PUBLIC_KEY='BHD-fb5fF_l9zFBBwPB2-KNgWneHMHR7isLU_vCnE-33ctpb9qAQWJpQZ8kD9AjwoGVb4XtTU9PodeRUSCq9Hkk';
+const CATEGORIES=[['الكل','✨'],['عام','📸'],['طبيعة','🌿'],['حيوانات','🐱'],['مباني','🏙️'],['بورتريه','👤'],['غروب','🌅'],['أكل','🍽️'],['شارع','🚶']];
+let activeCat='الكل',followingOnly=false,myFollows=new Set(),notifications=[],notifChannel=null,allPosts=[];
 const ICONS={
 like:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>',
 comment:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>',
@@ -100,6 +124,36 @@ function publicUrl(path){return sb.storage.from('community').getPublicUrl(path).
 function timeAgo(iso){const s=(Date.now()-new Date(iso))/1000;if(s<60)return'الآن';if(s<3600)return'من '+Math.floor(s/60)+' دقيقة';if(s<86400)return'من '+Math.floor(s/3600)+' ساعة';return'من '+Math.floor(s/86400)+' يوم'}
 function needUsername(){toast('اكتب اسم المستخدم بتاعك فوق الأول، هو ده اللي هيظهر للناس مش اسم الجيميل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#usernameInput');if(i)setTimeout(()=>i.focus(),400)}
 function needLogin(){toast('سجّل دخولك بالإيميل فوق الأول عشان تنشر وتتفاعل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#authEmail');if(i)setTimeout(()=>i.focus(),400)}
+
+
+/* ===== التصنيفات ===== */
+function renderCats(){
+  const box=$('#cats');box.replaceChildren();
+  CATEGORIES.forEach(([name,icon])=>{
+    const b=el('button','cat'+(!followingOnly&&activeCat===name?' on':''),icon+' '+name);
+    b.type='button';b.setAttribute('role','tab');
+    b.onclick=()=>{activeCat=name;followingOnly=false;renderCats();renderFeed()};
+    box.append(b);
+  });
+  if(me){
+    const b=el('button','cat'+(followingOnly?' on':''),'👥 اللي بتابعهم');
+    b.type='button';
+    b.onclick=()=>{followingOnly=true;renderCats();renderFeed()};
+    box.append(b);
+  }
+  const sel=$('#postCategory');
+  if(sel&&!sel.options.length){
+    CATEGORIES.slice(1).forEach(([name,icon])=>{
+      const o=document.createElement('option');o.value=name;o.textContent=icon+' تصنيف: '+name;sel.append(o);
+    });
+  }
+}
+async function loadFollows(){
+  myFollows=new Set();
+  if(!me)return;
+  const {data}=await sb.from('follows').select('following_id').eq('follower_id',me.id);
+  (data||[]).forEach(f=>myFollows.add(f.following_id));
+}
 
 /* ===== تسجيل الدخول برابط على الإيميل ===== */
 function renderAuth(){
@@ -188,8 +242,14 @@ function postNode(p){
   post.dataset.caption=p.caption||'';post.dataset.allowEdits=p.allow_edits?'1':'';
   const owner=(p.profiles&&p.profiles.display_name)||'مصور';
   const head=el('div','phead');head.append(el('div','avatar',owner.trim()[0]||'م'));
-  const who=el('div');who.append(el('b',null,owner),el('small',null,timeAgo(p.created_at)+(p.allow_edits?' · التعديل مسموح':' · التعديل مش مسموح')));
+  const who=el('div');const nameLine=el('div');nameLine.append(el('b',null,owner));
+  if(p.category&&p.category!=='عام')nameLine.append(el('span','cat-badge',p.category));
+  who.append(nameLine,el('small',null,timeAgo(p.created_at)+(p.allow_edits?' · التعديل مسموح':' · التعديل مش مسموح')));
   head.append(who);
+  if(me&&me.id!==p.author_id){
+    const fb=el('button','follow-btn'+(myFollows.has(p.author_id)?' on':''),myFollows.has(p.author_id)?'بتتابعه ✓':'تابع');
+    fb.type='button';fb.dataset.follow=p.author_id;head.append(fb);
+  }
   if(me&&me.id===p.author_id){
     const del=el('button','dots','🗑️');del.type='button';del.title='امسح منشورك';del.setAttribute('aria-label','امسح منشورك');
     del.onclick=async()=>{if(!confirm('تمسح المنشور ده؟'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);if(error)toast('معرفناش نمسح، جرّب تاني');else{post.remove();toast('اتمسح المنشور')}};
@@ -218,18 +278,33 @@ function postNode(p){
   post.append(head,img,actions,likeLine,cap,comments);
   return post;
 }
-async function loadFeed(){
-  const {data,error}=await sb.from('posts')
-    .select('id,caption,image_path,allow_edits,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
-    .order('created_at',{ascending:false}).limit(50);
+function renderFeed(){
   feed.replaceChildren();
-  if(error){
-    feed.append(el('div','empty','معرفناش نحمّل المنشورات دلوقتي، حدّث الصفحة وجرّب تاني.'));
+  let list=allPosts;
+  if(followingOnly)list=list.filter(p=>myFollows.has(p.author_id));
+  else if(activeCat!=='الكل')list=list.filter(p=>(p.category||'عام')===activeCat);
+  if(!list.length){
+    feed.append(el('div','empty',followingOnly?'لسه ما بتتابعش حد أو اللي بتتابعهم ما نشروش 📸 دوس «تابع» على أي مصور يعجبك':
+      activeCat==='الكل'?'لسه مفيش صور منشورة 📸 كن أول واحد ينشر صورته في مجتمع عدستي!':
+      'لسه مفيش صور في تصنيف «'+activeCat+'» 📸 كن أول واحد ينشر فيه!'));
     return;
   }
-  if(!data.length){feed.append(el('div','empty','لسه مفيش صور منشورة 📸 كن أول واحد ينشر صورته في مجتمع عدستي!'));return}
-  data.forEach(p=>feed.append(postNode(p)));
+  list.forEach(p=>feed.append(postNode(p)));
   if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView({block:'center'})}
+}
+async function loadFeed(){
+  const {data,error}=await sb.from('posts')
+    .select('id,caption,image_path,allow_edits,category,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
+    .order('created_at',{ascending:false}).limit(50);
+  if(error){
+    // قبل تشغيل SQL التصنيفات: جرّب من غير category عشان الفيد ما يقعش
+    const retry=await sb.from('posts')
+      .select('id,caption,image_path,allow_edits,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
+      .order('created_at',{ascending:false}).limit(50);
+    if(retry.error){feed.replaceChildren(el('div','empty','معرفناش نحمّل المنشورات دلوقتي، حدّث الصفحة وجرّب تاني.'));return}
+    allPosts=retry.data||[];
+  }else allPosts=data||[];
+  renderFeed();
 }
 
 /* ===== رفع الصور مضغوطة ===== */
@@ -278,8 +353,9 @@ $('#publishPost').addEventListener('click',async()=>{
   const btn=$('#publishPost');btn.disabled=true;btn.textContent='بننشر صورتك…';
   try{
     const path=await uploadImage(await toJpegBlob(pendingFile));
-    const {error}=await sb.from('posts').insert({author_id:me.id,caption:$('#cap').value.trim(),image_path:path,allow_edits:$('#allowEdits').checked});
-    if(error)throw error;
+    let ins=await sb.from('posts').insert({author_id:me.id,caption:$('#cap').value.trim(),image_path:path,allow_edits:$('#allowEdits').checked,category:$('#postCategory').value});
+    if(ins.error)ins=await sb.from('posts').insert({author_id:me.id,caption:$('#cap').value.trim(),image_path:path,allow_edits:$('#allowEdits').checked});
+    if(ins.error)throw ins.error;
     clearPending();toast('اتنشرت صورتك في المجتمع 🎉');await loadFeed();
     feed.firstElementChild&&feed.firstElementChild.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){toast('معرفناش ننشر الصورة، جرّب JPG أو PNG أصغر')}
@@ -347,6 +423,21 @@ async function sharePost(post){
   catch(e){toast('انسخ اللينك ده: '+url)}
 }
 feed.addEventListener('click',async e=>{
+  const fbtn=e.target.closest('button[data-follow]');
+  if(fbtn){
+    if(!me){needLogin();return}
+    if(!usernameChosen){needUsername();return}
+    const target=fbtn.dataset.follow,was=myFollows.has(target);
+    fbtn.disabled=true;
+    const q=was?sb.from('follows').delete().eq('follower_id',me.id).eq('following_id',target)
+               :sb.from('follows').insert({follower_id:me.id,following_id:target});
+    const {error}=await q;fbtn.disabled=false;
+    if(error){toast('المتابعة لسه بتجهز، جرّب بعد شوية');return}
+    if(was)myFollows.delete(target);else myFollows.add(target);
+    document.querySelectorAll('button[data-follow="'+target+'"]').forEach(b=>{b.classList.toggle('on',!was);b.textContent=!was?'بتتابعه ✓':'تابع'});
+    toast(was?'لغيت المتابعة':'بقيت بتتابعه، منشوراته هتظهرلك في «اللي بتابعهم» 👥');
+    return;
+  }
   const btn=e.target.closest('button[data-action]');if(!btn)return;
   const post=btn.closest('.post');if(!post)return;
   const action=btn.dataset.action,postId=post.dataset.postId;
@@ -384,6 +475,109 @@ feed.addEventListener('submit',async e=>{
   input.value='';node.scrollIntoView({behavior:'smooth',block:'center'});toast('اتنشر تعليقك');
 });
 
-sb.auth.onAuthStateChange(async()=>{await refreshMe();loadFeed()});
-refreshMe().then(loadFeed);
+
+/* ===== الإشعارات ===== */
+function unreadCount(){return notifications.filter(n=>!n.is_read).length}
+function renderBadge(){
+  const b=$('#bellBadge'),n=unreadCount();
+  b.textContent=n>99?'99+':n;b.classList.toggle('show',n>0);
+}
+function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',edit:'🎨',like:'❤️',follow:'👥'}[t]||'🔔'}
+function renderNotifs(){
+  const list=$('#notifList');list.replaceChildren();
+  if(!me){list.append(el('div','empty','سجّل دخولك بالإيميل عشان توصلك إشعارات المنشورات والتعليقات.'));return}
+  if(!notifications.length){list.append(el('div','empty','لسه مفيش إشعارات 🔔 أول ما حد ينشر أو يعلّق على صورتك هتلاقيه هنا.'));return}
+  notifications.forEach(n=>{
+    const item=el('button','notif'+(n.is_read?'':' unread'));item.type='button';
+    item.append(el('span','dot'));
+    const body=el('span');
+    body.append(el('b',null,notifIcon(n.type)+' '+(n.title||'عدستي')),el('span',null,n.body||''),el('small',null,timeAgo(n.created_at)));
+    item.append(body);
+    item.onclick=async()=>{
+      n.is_read=true;renderBadge();
+      sb.from('notifications').update({is_read:true}).eq('id',n.id).then(()=>{});
+      const d=$('#notifDialog');if(d.open)d.close();
+      if(n.post_id){
+        activeCat='الكل';followingOnly=false;renderCats();renderFeed();
+        const t=document.getElementById('post-'+n.post_id);
+        if(t)t.scrollIntoView({behavior:'smooth',block:'center'});
+        else{location.hash='post-'+n.post_id;await loadFeed()}
+      }
+    };
+    list.append(item);
+  });
+}
+async function loadNotifications(){
+  if(!me){notifications=[];renderBadge();return}
+  const {data,error}=await sb.from('notifications')
+    .select('id,type,post_id,title,body,is_read,created_at')
+    .eq('user_id',me.id).order('created_at',{ascending:false}).limit(50);
+  if(error){notifications=[];renderBadge();return}
+  notifications=data||[];renderBadge();
+}
+function subscribeNotifications(){
+  if(notifChannel){sb.removeChannel(notifChannel);notifChannel=null}
+  if(!me)return;
+  notifChannel=sb.channel('notifs-'+me.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+me.id},payload=>{
+      const n=payload.new;
+      if(notifications.some(x=>x.id===n.id))return;
+      notifications.unshift(n);renderBadge();
+      toast(notifIcon(n.type)+' '+(n.body||n.title||'إشعار جديد'));
+      if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker){
+        navigator.serviceWorker.ready.then(reg=>reg.showNotification(n.title||'عدستي 📸',{body:n.body||'',icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',data:{url:n.post_id?'community.html#post-'+n.post_id:'community.html'}})).catch(()=>{});
+      }
+      if(n.type==='new_post')loadFeed();
+    })
+    .subscribe();
+}
+$('#bellBtn').addEventListener('click',async()=>{
+  if(!me){needLogin();return}
+  await loadNotifications();renderNotifs();
+  const d=$('#notifDialog');
+  if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
+  const unread=notifications.filter(n=>!n.is_read).map(n=>n.id);
+  if(unread.length){
+    setTimeout(async()=>{
+      await sb.from('notifications').update({is_read:true}).in('id',unread);
+      notifications.forEach(n=>n.is_read=true);renderBadge();
+    },1200);
+  }
+});
+$('#closeNotif').addEventListener('click',()=>{const d=$('#notifDialog');if(d.open)d.close();else d.removeAttribute('open')});
+
+/* ===== Web Push: إشعارات والموقع مقفول ===== */
+function urlBase64ToUint8Array(base64String){
+  const padding='='.repeat((4-base64String.length%4)%4);
+  const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base64);const out=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+  return out;
+}
+$('#enablePush').addEventListener('click',async()=>{
+  if(!me){needLogin();return}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    toast('متصفحك مش بيدعم إشعارات الموبايل، جرّب كروم وثبّت التطبيق من «المزيد»');return;
+  }
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){toast('لازم تسمح بالإشعارات من إعدادات المتصفح عشان توصلك');return}
+    const reg=await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+    const j=sub.toJSON();
+    const {error}=await sb.from('push_subscriptions').upsert(
+      {user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_agent:navigator.userAgent},
+      {onConflict:'endpoint'});
+    if(error)throw error;
+    toast('اتفعّلت إشعارات الموبايل 🔔 هتوصلك حتى والموقع مقفول');
+  }catch(e){toast('معرفناش نفعّل الإشعارات دلوقتي، جرّب تاني بعد شوية')}
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+setInterval(()=>{if(me&&!document.hidden)loadNotifications()},60000);
+
+sb.auth.onAuthStateChange(async()=>{await refreshMe();await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
+renderCats();
+refreshMe().then(async()=>{await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
 </script><script defer src="/_vercel/insights/script.js"></script></body></html>

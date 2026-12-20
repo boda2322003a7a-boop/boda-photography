@@ -1,8 +1,8 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v20';
+var CACHE = 'adasti-v21';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
- './offline.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css'
+ './offline.html','./community.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css'
 ];
 function themed(res){
  if(!res || !res.ok) return res;
@@ -44,5 +44,30 @@ self.addEventListener('fetch',function(event){
    if(res&&res.status===200){var copy=res.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
    return res;
   });
+ }));
+});
+
+/* Web Push: إشعارات مجتمع عدستي والموقع مقفول */
+self.addEventListener('push',function(event){
+ var data={};
+ try{data=event.data?event.data.json():{};}catch(e){data={body:event.data?event.data.text():''};}
+ var title=data.title||'عدستي 📸';
+ var options={
+  body:data.body||'فيه جديد في مجتمع عدستي',
+  icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',
+  tag:data.tag||'adasti-community',
+  data:{url:(data.data&&data.data.url)||data.url||'community.html'}
+ };
+ event.waitUntil(self.registration.showNotification(title,options));
+});
+self.addEventListener('notificationclick',function(event){
+ event.notification.close();
+ var url=(event.notification.data&&event.notification.data.url)||'community.html';
+ event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(function(list){
+  for(var i=0;i<list.length;i++){
+   var c=list[i];
+   if(c.url.indexOf('community.html')!==-1&&'focus' in c){c.navigate(url);return c.focus();}
+  }
+  return clients.openWindow(url);
  }));
 });
