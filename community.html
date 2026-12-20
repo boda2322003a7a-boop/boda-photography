@@ -112,11 +112,14 @@ function renderAuth(){
       const name=input.value.trim().replace(/\s+/g,' ');
       if(name.length<2){toast('اسم المستخدم لازم يكون حرفين على الأقل');input.focus();return}
       if(name.includes('@')){toast('اسم المستخدم من غير @ ومن غير إيميل');input.focus();return}
+      if(name==='مصور'){toast('الاسم ده محجوز، اختار اسم تاني');input.focus();return}
       btn.disabled=true;btn.textContent='بنحفظ…';
+      const {data:taken}=await sb.from('profiles').select('id').ilike('display_name',name.replace(/[%_\\]/g,'\\$&')).neq('id',me.id).limit(1);
+      if(taken&&taken.length){btn.disabled=false;btn.textContent='احفظ اسم المستخدم';toast('اسم المستخدم ده مستخدم قبل كده، اختار اسم تاني');input.focus();return}
+      const {error:e2}=await sb.from('profiles').upsert({id:me.id,display_name:name},{onConflict:'id'});
+      if(e2){btn.disabled=false;btn.textContent='احفظ اسم المستخدم';toast(e2.code==='23505'?'اسم المستخدم ده مستخدم قبل كده، اختار اسم تاني':'معرفناش نحفظ الاسم، جرّب تاني');input.focus();return}
       const {error}=await sb.auth.updateUser({data:{username:name,username_chosen:true}});
       if(!error){
-        const {error:e2}=await sb.from('profiles').upsert({id:me.id,display_name:name},{onConflict:'id'});
-        if(e2){btn.disabled=false;btn.textContent='احفظ اسم المستخدم';toast('معرفناش نحفظ الاسم، جرّب تاني');return}
         myName=name;usernameChosen=true;editingName=false;renderAuth();loadFeed();
         toast('تمام، اسمك اللي هيظهر للناس: '+name);
       }else{btn.disabled=false;btn.textContent='احفظ اسم المستخدم';toast('معرفناش نحفظ الاسم، جرّب تاني')}
