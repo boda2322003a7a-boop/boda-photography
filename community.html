@@ -107,9 +107,16 @@ html{scroll-behavior:auto}
 <script>
 const SUPABASE_URL='https://tkvtnljpibhrqorcfawj.supabase.co';
 const SUPABASE_KEY='sb_publishable_9pzIwLBDn_D6fpGveIVVFg_fvSY5VPZ';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=s=>document.querySelector(s);
 const feed=$('#feed'),dialog=$('#ed'),editImg=$('#editImg'),toastEl=$('#toast');
+let sb=null;
+try{
+  if(!window.supabase||!window.supabase.createClient)throw new Error('supabase-lib-missing');
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+}catch(e){
+  if(feed)feed.innerHTML='<div style="text-align:center;padding:36px 18px;line-height:1.9"><div style="font-size:40px">📡</div><strong>المجتمع مش قادر يتصل دلوقتي</strong><p>ممكن النت ضعيف أو الخدمة مش متاحة لحظيًا. جرّب تحدّث الصفحة، ولو استمرت المشكلة ارجع بعد شوية.</p><button type="button" onclick="location.reload()" style="padding:12px 26px;border-radius:14px;border:0;font-weight:800;cursor:pointer">حدّث الصفحة 🔄</button></div>';
+  throw e;
+}
 let toastTimer,currentPost=null,me=null,myName='',usernameChosen=false,pendingFile=null,pendingUrl=null,editingName=false;
 const VAPID_PUBLIC_KEY='BHD-fb5fF_l9zFBBwPB2-KNgWneHMHR7isLU_vCnE-33ctpb9qAQWJpQZ8kD9AjwoGVb4XtTU9PodeRUSCq9Hkk';
 const CATEGORIES=[['الكل','✨'],['عام','📸'],['طبيعة','🌿'],['حيوانات','🐱'],['مباني','🏙️'],['بورتريه','👤'],['غروب','🌅'],['أكل','🍽️'],['شارع','🚶']];
