@@ -62,7 +62,7 @@ html{scroll-behavior:auto}
 .notif .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 auto;margin-top:7px;visibility:hidden}
 .notif.unread .dot{visibility:visible}
 .preview select{width:100%;margin-top:10px;background:#0a1630;border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit}
-</style></head><body>
+</style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body>
 <header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
 <div class="authbar" id="authbar"></div>
 <div class="cats" id="cats" role="tablist" aria-label="تصنيفات الصور"></div>
@@ -587,4 +587,4 @@ setInterval(()=>{if(me&&!document.hidden)loadNotifications()},60000);
 sb.auth.onAuthStateChange(async()=>{await refreshMe();await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
 renderCats();
 refreshMe().then(async()=>{await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
-</script><script defer src="/_vercel/insights/script.js"></script><script src="./transitions.js?v=1" defer></script></body></html>
+</script><script defer src="/_vercel/insights/script.js"></script></body></html>

@@ -1,4 +1,4 @@
-/* عدستي — professional visual transitions 2026-12-21
+/* عدستي — professional visual transitions v2 2026-12-22 — smooth cross-page navigation
    Lightweight: transform/opacity only, no extra blur (mobile perf).
    Page enter, scroll reveal, button press + ripple, sliding bottom-nav
    indicator, card lift/shine. Respects prefers-reduced-motion. */
@@ -7,7 +7,23 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css = [
-    'html{scroll-behavior:smooth}',
+    'html{scroll-behavior:smooth;background:#050a18;color-scheme:dark}',
+    /* cross-page View Transitions (Chrome/Android): old page fades/slides out, new in; bottom nav stays put */
+    '@view-transition{navigation:auto}',
+    '::view-transition-old(root){animation:adasti-vt-out .26s cubic-bezier(.4,0,1,1) both}',
+    '::view-transition-new(root){animation:adasti-vt-in .38s cubic-bezier(.22,1,.36,1) both}',
+    '@keyframes adasti-vt-out{to{opacity:0;transform:translateY(-10px) scale(.995)}}',
+    '@keyframes adasti-vt-in{from{opacity:0;transform:translateY(14px) scale(.995)}}',
+    '.bottom-nav{view-transition-name:adasti-bottom-nav;z-index:90}',
+    '::view-transition-old(adasti-bottom-nav),::view-transition-new(adasti-bottom-nav){animation:none;mix-blend-mode:normal}',
+    /* fallback veil: matching royal-blue bg (no white flash) + gold progress line */
+    '#adasti-veil{position:fixed;inset:0;z-index:85;pointer-events:none;opacity:0;transition:opacity .24s ease;background:radial-gradient(120% 90% at 50% 0%,#0d2a5e 0%,#050a18 55%)}',
+    '#adasti-veil.show{opacity:1}',
+    '#adasti-veil::before{content:"";position:absolute;top:0;inset-inline-start:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,transparent,#e8c98a,#d9b877);box-shadow:0 0 12px rgba(232,201,138,.8)}',
+    '#adasti-veil.show::before{animation:adasti-load .9s cubic-bezier(.22,1,.36,1) forwards}',
+    '@keyframes adasti-load{0%{transform:scaleX(0)}55%{transform:scaleX(.72)}100%{transform:scaleX(.92)}}',
+    'html.adasti-arriving body{opacity:0}',
+    'html.adasti-arrived body{opacity:1;transition:opacity .34s ease}',
     '@keyframes adasti-page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}',
     '.adasti-enter{animation:adasti-page-in .5s cubic-bezier(.22,1,.36,1) both}',
     '.adasti-screen-in{animation:adasti-page-in .42s cubic-bezier(.22,1,.36,1) both}',
@@ -46,6 +62,9 @@
     '@media (prefers-reduced-motion: reduce){',
     ' html{scroll-behavior:auto}',
     ' .adasti-enter,.adasti-screen-in,.adasti-ripple{animation:none!important}',
+    ' ::view-transition-old(root),::view-transition-new(root){animation:none!important}',
+    ' #adasti-veil,#adasti-veil::before{transition:none!important;animation:none!important}',
+    ' html.adasti-arriving body{opacity:1}',
     ' .adasti-reveal{opacity:1;transform:none;transition:none}',
     ' button,.btn,.gold-btn,.ghost-btn,.chip-btn,.cat,.follow-btn,.menu-btn,.search-btn,.drawer nav a,.bottom-nav a,.bottom-nav button,.card,.feat-card,.sec-card,.path-card,.folder-card,.type-card,.home-card,.soon-card,.post,.bottom-nav .adasti-nav-ind,.drawer{transition:none!important}',
     ' button:active,.btn:active,.gold-btn:active,.ghost-btn:active,.chip-btn:active,.bottom-nav a:active,.bottom-nav button:active,.sec-card:active,.feat-card:active,.home-card:active,.path-card:active,.folder-card:active{transform:none}',
@@ -56,12 +75,115 @@
   style.textContent = css;
   document.head.appendChild(style);
 
+  /* ---- smooth cross-page navigation ---- */
+  var crossDocVT = !reduced && ('startViewTransition' in document);
+  var arriving = false;
+  try {
+    arriving = sessionStorage.getItem('adasti-nav') === '1';
+    if (arriving) sessionStorage.removeItem('adasti-nav');
+  } catch (e) {}
+  if (arriving && !reduced && !crossDocVT) document.documentElement.classList.add('adasti-arriving');
+
+  function veil(show) {
+    var v = document.getElementById('adasti-veil');
+    if (!v) {
+      v = document.createElement('div');
+      v.id = 'adasti-veil';
+      v.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(v);
+    }
+    if (show) { void v.offsetWidth; v.classList.add('show'); }
+    else v.classList.remove('show');
+    return v;
+  }
+  function internalLink(a) {
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return null;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (url.pathname === location.pathname && url.search === location.search) return null; /* same page / hash */
+    return url;
+  }
+  var prefetched = {};
+  function prefetch(url) {
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = 1;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url.href;
+    l.as = 'document';
+    document.head.appendChild(l);
+  }
+  /* speculation rules: browser prefetches internal pages on hover/touch intent */
+  try {
+    var sr = document.createElement('script');
+    sr.type = 'speculationrules';
+    sr.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*.html' }, eagerness: 'moderate' }] });
+    document.head.appendChild(sr);
+  } catch (e) {}
+
+  document.addEventListener('pointerover', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    var u = internalLink(a); if (u) prefetch(u);
+  }, { passive: true });
+  document.addEventListener('touchstart', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    var u = internalLink(a); if (u) prefetch(u);
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    var u = internalLink(a); if (u) prefetch(u);
+  });
+
+  if (!reduced && !crossDocVT) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      var url = internalLink(a);
+      if (!url) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('adasti-nav', '1'); } catch (err) {}
+      veil(true);
+      setTimeout(function () { location.href = url.href; }, 230);
+    });
+  }
+  /* bfcache restore: never come back covered */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      document.documentElement.classList.remove('adasti-arriving');
+      var v = document.getElementById('adasti-veil');
+      if (v) v.classList.remove('show');
+    }
+  });
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   }
 
   ready(function () {
+    if (arriving && !reduced && !crossDocVT) {
+      veil(true);
+      requestAnimationFrame(function () {
+        document.documentElement.classList.add('adasti-arrived');
+        document.documentElement.classList.remove('adasti-arriving');
+        veil(false);
+      });
+      setTimeout(function () { /* safety: never stay hidden */
+        document.documentElement.classList.remove('adasti-arriving');
+        veil(false);
+      }, 900);
+    }
+    /* idle-prefetch bottom-nav destinations so taps feel instant */
+    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1200); };
+    idle(function () {
+      document.querySelectorAll('.bottom-nav a[href]').forEach(function (a) {
+        var u = internalLink(a); if (u) prefetch(u);
+      });
+    });
     /* ---- page enter ---- */
     var main = document.querySelector('main') || document.querySelector('body > section') || document.body;
     if (!reduced && main && main !== document.body) main.classList.add('adasti-enter');
