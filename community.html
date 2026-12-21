@@ -106,6 +106,7 @@ html{scroll-behavior:auto}
 <div id="editStage"><canvas id="editCanvas" aria-label="معاينة الصورة وانت بتعدّل عليها"></canvas><div id="selBox"></div></div>
 <p class="shape-hint" id="shapeHint">التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.</p>
 <button class="ghost-btn" id="clearSel" type="button" hidden>🧹 امسح التحديد</button>
+<label id="featherRow" hidden><span>نعومة الحواف <output id="oFeather">30</output></span><input id="sFeather" type="range" min="0" max="100" value="30" aria-label="نعومة حواف التحديد"></label>
 <label><span>السطوع <output id="oBright">100</output></span><input id="sBright" type="range" min="50" max="150" value="100"></label>
 <label><span>التباين <output id="oContrast">100</output></span><input id="sContrast" type="range" min="50" max="150" value="100"></label>
 <label><span>التشبع <output id="oSat">100</output></span><input id="sSat" type="range" min="0" max="200" value="100"></label>
@@ -386,10 +387,10 @@ $('#publishPost').addEventListener('click',async()=>{
 });
 
 /* ===== التعديل على صورة غيرك ===== */
-const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm:$('#sWarm')};
-const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm')};
+const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm:$('#sWarm'),feather:$('#sFeather')};
+const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm'),feather:$('#oFeather')};
 const editStage=$('#editStage'),editCanvas=$('#editCanvas'),selBox=$('#selBox');
-let editImage=null,editShape='all',selection=null,dragStart=null,showOriginal=false,renderQueued=false;
+let editImage=null,editShape='all',selection=null,dragStart=null,dragMode=null,moveOffset=null,showOriginal=false,renderQueued=false;
 function filterValue(){return `brightness(${sliders.bright.value}%) contrast(${sliders.contrast.value}%) saturate(${sliders.sat.value}%) sepia(${sliders.warm.value}%)`}
 function shapePath(ctx,w,h){
   const x=selection.x*w,y=selection.y*h,sw=selection.w*w,sh=selection.h*h;
@@ -412,7 +413,7 @@ function compositeCanvas(maxSide){
   if(!selection)return out;
   const mask=document.createElement('canvas');mask.width=w;mask.height=h;
   const mctx=mask.getContext('2d');
-  mctx.filter='blur('+Math.max(2,Math.round(Math.min(w,h)*0.012))+'px)';
+  const featherPx=Math.round((Number(sliders.feather.value)/100)*Math.min(w,h)*0.12);if(featherPx>0)mctx.filter='blur('+featherPx+'px)';
   mctx.fillStyle='#fff';shapePath(mctx,w,h);mctx.fill();
   fctx.globalCompositeOperation='destination-in';fctx.drawImage(mask,0,0);
   ctx.drawImage(filtered,0,0);
@@ -442,10 +443,10 @@ function setShape(shape){
   editShape=shape;
   document.querySelectorAll('.shape-btn').forEach(b=>b.classList.toggle('on',b.dataset.shape===shape));
   editStage.classList.toggle('selecting',shape!=='all');
-  $('#clearSel').hidden=shape==='all';
+  $('#clearSel').hidden=shape==='all';$('#featherRow').hidden=shape==='all';
   $('#shapeHint').textContent=shape==='all'
     ?'التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.'
-    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله، والسلايدرز هتشتغل جوّه التحديد بس وباقي الصورة زي ما هو.';
+    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه لفوق أو لتحت أو لأي مكان، واسحب من برّه عشان ترسم من جديد. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
   queuePreview();
 }
 document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.shape)));
@@ -454,32 +455,53 @@ function stagePoint(e){
   const r=editCanvas.getBoundingClientRect();
   return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
 }
+function insideSelection(pt){
+  if(!selection||selection.w<0.02||selection.h<0.02)return false;
+  if(editShape==='circle'){
+    const dx=(pt.x-(selection.x+selection.w/2))/(selection.w/2);
+    const dy=(pt.y-(selection.y+selection.h/2))/(selection.h/2);
+    return dx*dx+dy*dy<=1;
+  }
+  return pt.x>=selection.x&&pt.x<=selection.x+selection.w&&pt.y>=selection.y&&pt.y<=selection.y+selection.h;
+}
 editStage.addEventListener('pointerdown',e=>{
   if(editShape==='all'){showOriginal=true;queuePreview();return}
-  e.preventDefault();editStage.setPointerCapture(e.pointerId);
-  dragStart=stagePoint(e);
-  selection={x:dragStart.x,y:dragStart.y,w:0,h:0};
-  updateSelBox();
+  e.preventDefault();try{editStage.setPointerCapture(e.pointerId)}catch(err){}
+  const pt=stagePoint(e);
+  if(insideSelection(pt)){
+    dragMode='move';dragStart=pt;
+    moveOffset={x:pt.x-selection.x,y:pt.y-selection.y};
+    editStage.style.cursor='grabbing';
+  }else{
+    dragMode='draw';dragStart=pt;
+    selection={x:pt.x,y:pt.y,w:0,h:0};
+    updateSelBox();
+  }
 });
 editStage.addEventListener('pointermove',e=>{
-  if(!dragStart)return;
+  if(!dragStart||!dragMode)return;
   const pt=stagePoint(e);
-  selection={x:Math.min(dragStart.x,pt.x),y:Math.min(dragStart.y,pt.y),
-             w:Math.abs(pt.x-dragStart.x),h:Math.abs(pt.y-dragStart.y)};
+  if(dragMode==='move'&&selection){
+    selection.x=Math.min(1-selection.w,Math.max(0,pt.x-moveOffset.x));
+    selection.y=Math.min(1-selection.h,Math.max(0,pt.y-moveOffset.y));
+  }else{
+    selection={x:Math.min(dragStart.x,pt.x),y:Math.min(dragStart.y,pt.y),
+               w:Math.abs(pt.x-dragStart.x),h:Math.abs(pt.y-dragStart.y)};
+  }
   updateSelBox();queuePreview();
 });
 function endDrag(){
-  if(dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
-  dragStart=null;showOriginal=false;queuePreview();
+  if(dragMode==='draw'&&dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
+  dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;editStage.style.cursor='';queuePreview();
 }
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>editStage.addEventListener(ev,endDrag));
 function openEditor(post){
   if(!me){needLogin();return}
   if(!usernameChosen){needUsername();return}
   currentPost=post;
-  sliders.bright.value=100;sliders.contrast.value=100;sliders.sat.value=100;sliders.warm.value=0;
+  sliders.bright.value=100;sliders.contrast.value=100;sliders.sat.value=100;sliders.warm.value=0;sliders.feather.value=30;
   $('#editCaption').value='';
-  selection=null;dragStart=null;showOriginal=false;setShape('all');applyLive();
+  selection=null;dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;setShape('all');applyLive();
   editImage=new Image();editImage.crossOrigin='anonymous';
   editImage.onload=()=>drawPreview();
   editImage.onerror=()=>toast('معرفناش نحمّل الصورة للتعديل، جرّب تاني');
