@@ -1,8 +1,8 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v21';
+var CACHE = 'adasti-v22';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
- './offline.html','./community.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css'
+ './offline.html','./community.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js'
 ];
 function themed(res){
  if(!res || !res.ok) return res;
@@ -10,7 +10,7 @@ function themed(res){
  if(type.indexOf('text/html')===-1) return res;
  return res.clone().text().then(function(html){
   if(html.indexOf('theme.css')===-1){
-   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=2"></head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=7"></head>');
   }
   var headers=new Headers(res.headers);
   headers.delete('content-length');headers.delete('content-encoding');
