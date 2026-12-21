@@ -23,6 +23,7 @@ header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
 .comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment .avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
 .comment-actions{display:flex;gap:8px;margin-top:9px}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions .del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
 .comment-edit{margin-top:9px;display:grid;gap:8px}.comment-edit textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:10px 12px;color:#fff;font-family:inherit;resize:vertical}.comment-edit .row{display:flex;gap:8px}.comment-edit .gold-btn,.comment-edit .ghost-btn{padding:8px 18px;font-size:14px}
+.replies{display:grid;gap:10px;margin-top:10px;margin-inline-start:43px;padding-inline-start:12px;border-inline-start:2px solid rgba(232,201,138,.35)}.replies:empty{display:none}.replies .comment .avatar{width:28px;height:28px;font-size:12px}.reply-form{display:flex;gap:8px;align-items:center;margin-top:9px}.reply-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:999px;padding:9px 13px;color:#fff;font-family:inherit}.reply-form .gold-btn,.reply-form .ghost-btn{padding:8px 14px;font-size:14px}
 .comment-form{display:flex;gap:8px;align-items:center}.comment-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 13px;color:#fff;font-family:inherit}.comment-form button,.gold-btn{background:#e8c98a;color:#08080a;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}.ghost-btn{background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.55);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
 .note{margin:14px;padding:12px;border-radius:16px;background:rgba(232,201,138,.10);border:1px solid rgba(232,201,138,.4);color:#fae8c3;font-size:14px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
@@ -253,12 +254,13 @@ async function refreshMe(){
 /* ===== المنشورات ===== */
 function syncCommentCache(c,removed){
   allPosts.forEach(p=>{if(!p.comments)return;
-    if(removed)p.comments=p.comments.filter(x=>x.id!==c.id);
+    if(removed)p.comments=p.comments.filter(x=>x.id!==c.id&&x.parent_id!==c.id);
     else p.comments.forEach(x=>{if(x.id===c.id)x.body=c.body});
   });
 }
-function commentNode(c){
-  const item=el('div','comment');item.dataset.commentId=c.id;
+function commentNode(c,postId){
+  const wrap=el('div','comment-wrap');wrap.dataset.commentId=c.id;if(postId)wrap.dataset.postId=postId;
+  const item=el('div','comment');
   const name=(c.profiles&&c.profiles.display_name)||'مصور';
   item.append(el('div','avatar',name.trim()[0]||'م'));
   const body=el('div','comment-body');
@@ -269,8 +271,44 @@ function commentNode(c){
   if(c.body){textEl=el('p',null,c.body);body.append(textEl)}
   let imgEl=null;
   if(c.edited_image_path){imgEl=el('img');imgEl.src=publicUrl(c.edited_image_path);imgEl.alt='نسخة معدّلة من صورة المنشور';imgEl.loading='lazy';body.append(imgEl)}
-  if(me&&me.id===c.author_id){
+  {
     const actions=el('div','comment-actions');
+    const replyBtn=el('button',null,'↩️ رد');replyBtn.type='button';replyBtn.setAttribute('aria-label','رد على التعليق');
+    replyBtn.onclick=()=>{
+      if(!me){needLogin();return}
+      if(!usernameChosen){needUsername();return}
+      const existing=body.querySelector('.reply-form');
+      if(existing){existing.querySelector('input').focus();return}
+      const form=el('form','reply-form');
+      const input=el('input');input.maxLength=500;input.autocomplete='off';
+      input.placeholder='رد على '+name+'…';input.setAttribute('aria-label','اكتب ردك على '+name);
+      if(c.parent_id)input.value='@'+name+' ';
+      const send=el('button','gold-btn','انشر الرد');send.type='submit';
+      const cancel=el('button','ghost-btn','إلغاء');cancel.type='button';
+      cancel.onclick=()=>form.remove();
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const text=input.value.trim();if(!text){input.focus();return}
+        const pid=postId||wrap.dataset.postId||(wrap.closest('.post')||{}).dataset?.postId;
+        if(!pid){toast('معرفناش ننشر الرد دلوقتي، جرّب تاني');return}
+        send.disabled=true;send.textContent='بننشر…';
+        const topId=c.parent_id||c.id;
+        const {data,error}=await sb.from('comments')
+          .insert({post_id:pid,author_id:me.id,body:text,parent_id:topId})
+          .select('id,body,edited_image_path,is_edit,created_at,author_id,parent_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
+        if(error||!data){send.disabled=false;send.textContent='انشر الرد';toast('الردود لسه بتتجهز، جرّب تاني بعد شوية');return}
+        form.remove();
+        const postEl=wrap.closest('.post');
+        const topWrap=postEl?postEl.querySelector('.comment-wrap[data-comment-id="'+topId+'"]'):null;
+        const box=topWrap?topWrap.querySelector(':scope > .replies'):null;
+        const node=commentNode(data,pid);
+        if(box){box.append(node);node.scrollIntoView({behavior:'smooth',block:'center'})}
+        toast('اتنشر ردك ↩️');
+      };
+      form.append(input,send,cancel);body.append(form);input.focus();
+    };
+    actions.append(replyBtn);
+    if(me&&me.id===c.author_id){
     const editBtn=el('button',null,'✏️ عدّل');editBtn.type='button';editBtn.setAttribute('aria-label','عدّل تعليقك');
     const delBtn=el('button','del','🗑️ امسح');delBtn.type='button';delBtn.setAttribute('aria-label','امسح تعليقك');
     editBtn.onclick=()=>{
@@ -310,11 +348,15 @@ function commentNode(c){
       const {data,error}=await sb.from('comments').delete()
         .eq('id',c.id).eq('author_id',me.id).select('id');
       if(error||!data||!data.length){delBtn.disabled=false;editBtn.disabled=false;toast('معرفناش نمسح التعليق دلوقتي، جرّب تاني');return}
-      syncCommentCache(c,true);item.remove();toast('اتمسح تعليقك');
+      syncCommentCache(c,true);wrap.remove();toast(c.parent_id?'اتمسح ردك':'اتمسح تعليقك');
     };
-    actions.append(editBtn,delBtn);body.append(actions);
+    actions.append(editBtn,delBtn);
+    }
+    body.append(actions);
   }
-  item.append(body);return item;
+  item.append(body);wrap.append(item);
+  if(!c.parent_id)wrap.append(el('div','replies'));
+  return wrap;
 }
 function postNode(p){
   const post=el('article','post');post.id='post-'+p.id;post.dataset.postId=p.id;
@@ -349,7 +391,14 @@ function postNode(p){
   const cap=el('div','caption');cap.append(el('b',null,owner),document.createTextNode(' '),el('span',null,p.caption||''));
   const comments=el('section','comments');comments.setAttribute('aria-label','التعليقات');
   const list=el('div','comment-list');
-  (p.comments||[]).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).forEach(c=>list.append(commentNode(c)));
+  const sorted=(p.comments||[]).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const ids=new Set(sorted.map(c=>c.id)),boxes={};
+  sorted.filter(c=>!c.parent_id||!ids.has(c.parent_id)).forEach(c=>{
+    const node=commentNode(c,p.id);list.append(node);boxes[c.id]=node.querySelector(':scope > .replies');
+  });
+  sorted.filter(c=>c.parent_id&&ids.has(c.parent_id)).forEach(c=>{
+    const box=boxes[c.parent_id];if(box)box.append(commentNode(c,p.id));
+  });
   const form=el('form','comment-form');
   const input=el('input');input.placeholder='اكتب تعليق…';input.maxLength=500;input.setAttribute('aria-label','اكتب تعليق');input.autocomplete='off';
   const send=el('button',null,'انشر');send.type='submit';
@@ -372,18 +421,21 @@ function renderFeed(){
   if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView({block:'center'})}
 }
 async function loadFeed(){
-  const {data,error}=await sb.from('posts')
-    .select('id,caption,image_path,allow_edits,category,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
-    .order('created_at',{ascending:false}).limit(50);
-  if(error){
-    // قبل تشغيل SQL التصنيفات: جرّب من غير category عشان الفيد ما يقعش
-    const retry=await sb.from('posts')
-      .select('id,caption,image_path,allow_edits,created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name))')
-      .order('created_at',{ascending:false}).limit(50);
-    if(retry.error){feed.replaceChildren(el('div','empty','معرفناش نحمّل المنشورات دلوقتي، حدّث الصفحة وجرّب تاني.'));return}
-    allPosts=retry.data||[];
-  }else allPosts=data||[];
-  renderFeed();
+  const base='id,caption,image_path,allow_edits,';
+  const tail=',created_at,author_id,profiles:profiles!posts_author_id_fkey(display_name),likes(user_id),comments(id,body,edited_image_path,is_edit,created_at,author_id,';
+  const prof='profiles:profiles!comments_author_id_fkey(display_name))';
+  // جرّب بالردود والتصنيفات، ولو SQL لسه ما اتشغلش ارجع تدريجيًا عشان الفيد ما يقعش
+  const tries=[
+    base+'category'+tail+'parent_id,'+prof,
+    base+'category'+tail+prof,
+    base.replace(/,$/,'')+tail+'parent_id,'+prof,
+    base.replace(/,$/,'')+tail+prof
+  ];
+  for(const sel of tries){
+    const {data,error}=await sb.from('posts').select(sel).order('created_at',{ascending:false}).limit(50);
+    if(!error){allPosts=data||[];renderFeed();return}
+  }
+  feed.replaceChildren(el('div','empty','معرفناش نحمّل المنشورات دلوقتي، حدّث الصفحة وجرّب تاني.'));
 }
 
 /* ===== رفع الصور مضغوطة ===== */
@@ -581,7 +633,7 @@ $('#publishEdit').addEventListener('click',async()=>{
       .insert({post_id:currentPost.dataset.postId,author_id:me.id,body:text,edited_image_path:path,is_edit:true})
       .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
     if(error)throw error;
-    const node=commentNode(data);
+    data.parent_id=null;const node=commentNode(data,currentPost.dataset.postId);
     currentPost.querySelector('.comment-list').append(node);
     closeEditor();node.scrollIntoView({behavior:'smooth',block:'center'});
     toast('اتنشر تعديلك كتعليق، وصاحب الصورة هيشوفه 🎨');
@@ -652,7 +704,7 @@ feed.addEventListener('submit',async e=>{
     .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
   send.disabled=false;
   if(error){toast('معرفناش ننشر التعليق، جرّب تاني');return}
-  const node=commentNode(data);post.querySelector('.comment-list').append(node);
+  data.parent_id=null;const node=commentNode(data,post.dataset.postId);post.querySelector('.comment-list').append(node);
   input.value='';node.scrollIntoView({behavior:'smooth',block:'center'});toast('اتنشر تعليقك');
 });
 
@@ -663,7 +715,7 @@ function renderBadge(){
   const b=$('#bellBadge'),n=unreadCount();
   b.textContent=n>99?'99+':n;b.classList.toggle('show',n>0);
 }
-function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',edit:'🎨',like:'❤️',follow:'👥'}[t]||'🔔'}
+function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',reply:'↩️',edit:'🎨',like:'❤️',follow:'👥'}[t]||'🔔'}
 function renderNotifs(){
   const list=$('#notifList');list.replaceChildren();
   if(!me){list.append(el('div','empty','سجّل دخولك بالإيميل عشان توصلك إشعارات المنشورات والتعليقات.'));return}
