@@ -21,6 +21,8 @@ header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
 .actions{display:flex;align-items:center;gap:18px;padding:10px 14px 2px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center;font-family:inherit}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions .like svg{fill:#e8c98a}.actions .like.off svg{fill:none}.actions .edit{margin-inline-start:auto;background:#e8c98a;color:#08080a;font-size:15px;font-weight:700;border-radius:999px;padding:8px 15px;display:block}
 .likes,.caption{padding:3px 14px}.caption span{color:#dee6f8}
 .comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment .avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
+.comment-actions{display:flex;gap:8px;margin-top:9px}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions .del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
+.comment-edit{margin-top:9px;display:grid;gap:8px}.comment-edit textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:10px 12px;color:#fff;font-family:inherit;resize:vertical}.comment-edit .row{display:flex;gap:8px}.comment-edit .gold-btn,.comment-edit .ghost-btn{padding:8px 18px;font-size:14px}
 .comment-form{display:flex;gap:8px;align-items:center}.comment-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 13px;color:#fff;font-family:inherit}.comment-form button,.gold-btn{background:#e8c98a;color:#08080a;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}.ghost-btn{background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.55);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
 .note{margin:14px;padding:12px;border-radius:16px;background:rgba(232,201,138,.10);border:1px solid rgba(232,201,138,.4);color:#fae8c3;font-size:14px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
@@ -249,16 +251,69 @@ async function refreshMe(){
 }
 
 /* ===== المنشورات ===== */
+function syncCommentCache(c,removed){
+  allPosts.forEach(p=>{if(!p.comments)return;
+    if(removed)p.comments=p.comments.filter(x=>x.id!==c.id);
+    else p.comments.forEach(x=>{if(x.id===c.id)x.body=c.body});
+  });
+}
 function commentNode(c){
-  const item=el('div','comment');
+  const item=el('div','comment');item.dataset.commentId=c.id;
   const name=(c.profiles&&c.profiles.display_name)||'مصور';
   item.append(el('div','avatar',name.trim()[0]||'م'));
   const body=el('div','comment-body');
   const title=el('div');title.append(el('b',null,name));
   if(c.is_edit)title.append(el('span','edit-badge','🎨 عدّل على الصورة'));
   body.append(title,el('small',null,timeAgo(c.created_at)));
-  if(c.body)body.append(el('p',null,c.body));
-  if(c.edited_image_path){const img=el('img');img.src=publicUrl(c.edited_image_path);img.alt='نسخة معدّلة من صورة المنشور';img.loading='lazy';body.append(img)}
+  let textEl=null;
+  if(c.body){textEl=el('p',null,c.body);body.append(textEl)}
+  let imgEl=null;
+  if(c.edited_image_path){imgEl=el('img');imgEl.src=publicUrl(c.edited_image_path);imgEl.alt='نسخة معدّلة من صورة المنشور';imgEl.loading='lazy';body.append(imgEl)}
+  if(me&&me.id===c.author_id){
+    const actions=el('div','comment-actions');
+    const editBtn=el('button',null,'✏️ عدّل');editBtn.type='button';editBtn.setAttribute('aria-label','عدّل تعليقك');
+    const delBtn=el('button','del','🗑️ امسح');delBtn.type='button';delBtn.setAttribute('aria-label','امسح تعليقك');
+    editBtn.onclick=()=>{
+      if(body.querySelector('.comment-edit'))return;
+      actions.hidden=true;if(textEl)textEl.hidden=true;
+      const form=el('form','comment-edit');
+      const ta=el('textarea');ta.rows=2;ta.maxLength=500;ta.value=c.body||'';
+      ta.placeholder=c.edited_image_path?'اكتب كلامك على التعديل…':'اكتب تعليقك…';
+      ta.setAttribute('aria-label','نص التعليق بعد التعديل');
+      const row=el('div','row');
+      const save=el('button','gold-btn','احفظ');save.type='submit';
+      const cancel=el('button','ghost-btn','إلغاء');cancel.type='button';
+      const close=()=>{form.remove();actions.hidden=false;if(textEl)textEl.hidden=false};
+      cancel.onclick=close;
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const val=ta.value.trim();
+        if(!val&&!c.edited_image_path){toast('التعليق ما ينفعش يبقى فاضي');ta.focus();return}
+        save.disabled=true;save.textContent='بنحفظ…';
+        const {data,error}=await sb.from('comments').update({body:val})
+          .eq('id',c.id).eq('author_id',me.id).select('id,body').single();
+        if(error||!data){save.disabled=false;save.textContent='احفظ';toast('معرفناش نعدّل التعليق دلوقتي، جرّب تاني');return}
+        c.body=data.body;syncCommentCache(c,false);
+        if(c.body){
+          if(!textEl){textEl=el('p');body.insertBefore(textEl,imgEl||actions)}
+          textEl.textContent=c.body;
+        }else if(textEl){textEl.remove();textEl=null}
+        close();toast('اتعدّل تعليقك ✅');
+      };
+      row.append(save,cancel);form.append(ta,row);
+      body.insertBefore(form,imgEl||null);
+      ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+    };
+    delBtn.onclick=async()=>{
+      if(!confirm('تمسح تعليقك ده؟ مش هتعرف ترجّعه بعد كده.'))return;
+      delBtn.disabled=true;editBtn.disabled=true;
+      const {data,error}=await sb.from('comments').delete()
+        .eq('id',c.id).eq('author_id',me.id).select('id');
+      if(error||!data||!data.length){delBtn.disabled=false;editBtn.disabled=false;toast('معرفناش نمسح التعليق دلوقتي، جرّب تاني');return}
+      syncCommentCache(c,true);item.remove();toast('اتمسح تعليقك');
+    };
+    actions.append(editBtn,delBtn);body.append(actions);
+  }
   item.append(body);return item;
 }
 function postNode(p){
