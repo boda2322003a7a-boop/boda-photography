@@ -2095,7 +2095,7 @@ footer p strong{color:#e8c879}
     <h2>عايز تعدّل صورك؟ <span class="gold">كلّمني واتساب</span></h2>
     <p>ابعتهالي على الواتساب وأنا أعدّلها لك باحتراف: تحسين الإضاءة والألوان والحدة، وإزالة الشوائب، ولمسة سينمائية طبيعية من غير مبالغة — بنفس أسلوب التعديل اللي اتعلمته في درس التعديل هنا.</p>
   </div>
-  <div class="grid2">
+  <div class="card" style="margin:14px 0;text-align:center"><h3>📲 ثبّت تطبيق عدستي على موبايلك</h3><p>خليه معاك على طول من الشاشة الرئيسية.</p><button type="button" class="installBtn2" style="background:linear-gradient(145deg,#f1d58e,#d4a544);color:#111722;border:1px solid #f7e6b7;border-radius:14px;padding:14px 28px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit">📲 ثبّت التطبيق</button><p class="installHint2" hidden style="color:#c9b992"></p></div><div class="grid2">
     <div class="card price-card">
       <h3>📸 صورة واحدة</h3>
       <div class="price-big">٢٥ <small>جنيه</small></div>
@@ -2127,7 +2127,7 @@ footer p strong{color:#e8c879}
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة بحجم كبير">
   <button type="button" id="lightboxClose" aria-label="إغلاق">✕</button>
-  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_145__" alt="صورة من معرض أعمال بودا">
+  <img id="lightboxImg" alt="صورة من معرض أعمال بودا">
 </div>
 
 </main>
@@ -2144,7 +2144,7 @@ footer p strong{color:#e8c879}
       <a href="contact.html">اتصل بنا</a>
     </nav>
     <p>للتواصل وطلب تعديل الصور: <a href="https://wa.me/201099478557" target="_blank" rel="noopener"><strong>كلمني واتساب</strong></a></p>
-    <p id="installWrap" hidden>
+    <p id="installWrap">
       <button id="installBtn" type="button" style="background:transparent;color:#ffd94d;border:1.5px solid #e3ac1c;border-radius:14px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 0 18px rgba(227,172,28,.35)">📲 ثبّت تطبيق عدستي</button>
     </p>
     <p id="installHint" hidden style="color:#c9b992"></p>
@@ -2552,13 +2552,16 @@ buildQuiz([2,4,4], 'quiz2Box', 'quizResult2');
     var img = it.querySelector('img');
     // Show the light thumbnail first so the lightbox is never a black
     // box, then upgrade to the full-size photo once it has downloaded.
-    var thumb = img.getAttribute('data-src') || img.getAttribute('data-imgkey') || img.getAttribute('src');
+    var key = img.getAttribute('data-imgkey');
+    var cur = img.getAttribute('src') || '';
+    var thumb = (cur.length > 100) ? cur : null; // real loaded photo, not 1px placeholder
     var full = img.getAttribute('data-full');
-    if(thumb && thumb.indexOf('__IMG_') === 0){
-      if(window.__loadImgKey) window.__loadImgKey(thumb, function(d){ if(d && lb.classList.contains('open')) lbImg.src = d; });
-      thumb = (window.__IMGS && window.__IMGS[thumb]) || null;
+    if(key){
+      if(window.__IMGS && window.__IMGS[key]) thumb = window.__IMGS[key];
+      else if(window.__loadImgKey) window.__loadImgKey(key, function(d){ if(d && lb.classList.contains('open')) lbImg.src = d; });
     }
-    if(thumb) lbImg.src = thumb;
+    if(!thumb){ var ds = img.getAttribute('data-src') || ''; if(ds.length > 100) thumb = ds; }
+    if(thumb) lbImg.src = thumb; else lbImg.removeAttribute('src');
     lbImg.alt = img.alt;
     lb.classList.add('open');
     lbOpen = true;
@@ -3067,7 +3070,7 @@ function $(id){return document.getElementById(id)}
   var hint = document.getElementById('installHint');
   if (!wrap || !btn) return;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (standalone) return; // already installed: keep button hidden
+  if (standalone) { wrap.hidden = true; document.querySelectorAll('.installBtn2').forEach(function(b){b.hidden=true;}); return; }
   wrap.hidden = false;
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function(e){
@@ -3078,18 +3081,14 @@ function $(id){return document.getElementById(id)}
     wrap.hidden = true;
     if (hint) hint.hidden = true;
   });
-  btn.addEventListener('click', function(){
-    if (deferred) {
-      deferred.prompt();
-      deferred.userChoice.then(function(){ deferred = null; });
-      return;
-    }
+  function doInstall(h){
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); return; }
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    hint.textContent = isIOS
-      ? 'على الآيفون: دوس زر المشاركة ⬆️ تحت، وبعدين اختار «إضافة إلى الشاشة الرئيسية».'
-      : 'من متصفح كروم: دوس على ⋮ فوق، وبعدين اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-    hint.hidden = false;
-  });
+    var msg = isIOS ? 'على الآيفون: دوس زر المشاركة ⬆️ تحت، وبعدين اختار «إضافة إلى الشاشة الرئيسية».' : 'من متصفح كروم: دوس على ⋮ فوق، وبعدين اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    [hint,h].forEach(function(x){ if(x){ x.textContent=msg; x.hidden=false; } });
+  }
+  btn.addEventListener('click', function(){ doInstall(null); });
+  document.querySelectorAll('.installBtn2').forEach(function(b){ b.addEventListener('click', function(){ doInstall(b.parentElement.querySelector('.installHint2')); }); });
 })();
 </script>
 
