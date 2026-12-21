@@ -25,7 +25,16 @@ header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
 .note{margin:14px;padding:12px;border-radius:16px;background:rgba(232,201,138,.10);border:1px solid rgba(232,201,138,.4);color:#fae8c3;font-size:14px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
 dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080a12;color:#fff;width:min(94vw,430px);max-height:92dvh;overflow:auto;padding:16px;font-family:inherit}dialog::backdrop{background:rgba(0,0,0,.78)}dialog h3{margin:0 0 4px;color:#e8c98a}dialog .sub{margin:0 0 12px;color:#afbed7;font-size:14px}
-#editImg{display:block;width:100%;height:min(46dvh,360px);object-fit:contain;background:#000;border-radius:16px;border:1px solid rgba(232,201,138,.35)}
+#editStage{position:relative;width:fit-content;max-width:100%;margin:auto;background:#000;border-radius:16px;border:1px solid rgba(232,201,138,.35);overflow:hidden;line-height:0}
+#editCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(46dvh,360px)}
+#editStage.selecting{touch-action:none;cursor:crosshair}
+#selBox{position:absolute;display:none;border:2px dashed #e8c98a;background:rgba(232,201,138,.10);box-shadow:0 0 0 9999px rgba(0,0,0,.28);pointer-events:none}
+#selBox.circle{border-radius:50%}
+.shape-row{display:flex;gap:8px;margin:0 0 10px}
+.shape-btn{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(232,201,138,.4);color:#fae8c3;border-radius:999px;padding:10px 6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:15px}
+.shape-btn.on{background:#e8c98a;color:#08080a}
+.shape-hint{margin:8px 0 0;color:#afbed7;font-size:13px;line-height:1.7}
+#clearSel{margin-top:8px;width:100%}
 dialog label{display:block;margin:13px 0 0}dialog label span{display:flex;justify-content:space-between;color:#fae8c3}dialog input[type=range]{width:100%;accent-color:#e8c98a;height:34px}
 #editCaption{width:100%;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.3);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit;resize:vertical}
 .dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.dialog-actions .gold-btn{flex:1}
@@ -88,8 +97,15 @@ html{scroll-behavior:auto}
 </dialog>
 <dialog id="ed" aria-labelledby="editTitle">
 <h3 id="editTitle">عدّل على الصورة 🎨</h3>
-<p class="sub">الصورة قدامك، حرّك السلايدرز وشوف التعديل بيحصل على طول. دوس مطولًا على الصورة عشان تشوف الأصل.</p>
-<img id="editImg" alt="معاينة الصورة وانت بتعدّل عليها">
+<p class="sub">اختار تعدّل الصورة كلها ولا جزء منها بس: ارسم دايرة أو مربع على الحتة اللي عاوزها، والسلايدرز هتشتغل جوّه التحديد بس.</p>
+<div class="shape-row" role="group" aria-label="شكل منطقة التعديل">
+<button class="shape-btn on" type="button" data-shape="all">✨ الكل</button>
+<button class="shape-btn" type="button" data-shape="circle">⭕ دايرة</button>
+<button class="shape-btn" type="button" data-shape="rect">⬜ مربع</button>
+</div>
+<div id="editStage"><canvas id="editCanvas" aria-label="معاينة الصورة وانت بتعدّل عليها"></canvas><div id="selBox"></div></div>
+<p class="shape-hint" id="shapeHint">التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.</p>
+<button class="ghost-btn" id="clearSel" type="button" hidden>🧹 امسح التحديد</button>
 <label><span>السطوع <output id="oBright">100</output></span><input id="sBright" type="range" min="50" max="150" value="100"></label>
 <label><span>التباين <output id="oContrast">100</output></span><input id="sContrast" type="range" min="50" max="150" value="100"></label>
 <label><span>التشبع <output id="oSat">100</output></span><input id="sSat" type="range" min="0" max="200" value="100"></label>
@@ -108,7 +124,7 @@ html{scroll-behavior:auto}
 const SUPABASE_URL='https://tkvtnljpibhrqorcfawj.supabase.co';
 const SUPABASE_KEY='sb_publishable_9pzIwLBDn_D6fpGveIVVFg_fvSY5VPZ';
 const $=s=>document.querySelector(s);
-const feed=$('#feed'),dialog=$('#ed'),editImg=$('#editImg'),toastEl=$('#toast');
+const feed=$('#feed'),dialog=$('#ed'),toastEl=$('#toast');
 let sb=null;
 try{
   if(!window.supabase||!window.supabase.createClient)throw new Error('supabase-lib-missing');
@@ -372,34 +388,114 @@ $('#publishPost').addEventListener('click',async()=>{
 /* ===== التعديل على صورة غيرك ===== */
 const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm:$('#sWarm')};
 const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm')};
+const editStage=$('#editStage'),editCanvas=$('#editCanvas'),selBox=$('#selBox');
+let editImage=null,editShape='all',selection=null,dragStart=null,showOriginal=false,renderQueued=false;
 function filterValue(){return `brightness(${sliders.bright.value}%) contrast(${sliders.contrast.value}%) saturate(${sliders.sat.value}%) sepia(${sliders.warm.value}%)`}
-function applyLive(){editImg.style.filter=filterValue();for(const k in sliders)outputs[k].textContent=sliders[k].value}
-Object.values(sliders).forEach(s=>s.addEventListener('input',applyLive));
-editImg.addEventListener('pointerdown',()=>editImg.style.filter='none');
-['pointerup','pointerleave','pointercancel'].forEach(ev=>editImg.addEventListener(ev,applyLive));
+function shapePath(ctx,w,h){
+  const x=selection.x*w,y=selection.y*h,sw=selection.w*w,sh=selection.h*h;
+  ctx.beginPath();
+  if(editShape==='circle')ctx.ellipse(x+sw/2,y+sh/2,Math.abs(sw/2),Math.abs(sh/2),0,0,Math.PI*2);
+  else ctx.rect(x,y,sw,sh);
+}
+/* يرسم الصورة المعدّلة على كانفس بالمقاس المطلوب: الكل، أو جوّه التحديد بس بحافة ناعمة */
+function compositeCanvas(maxSide){
+  const scale=Math.min(1,maxSide/Math.max(editImage.naturalWidth,editImage.naturalHeight));
+  const w=Math.max(1,Math.round(editImage.naturalWidth*scale));
+  const h=Math.max(1,Math.round(editImage.naturalHeight*scale));
+  const out=document.createElement('canvas');out.width=w;out.height=h;
+  const ctx=out.getContext('2d');
+  ctx.drawImage(editImage,0,0,w,h);
+  if(showOriginal)return out;
+  const filtered=document.createElement('canvas');filtered.width=w;filtered.height=h;
+  const fctx=filtered.getContext('2d');fctx.filter=filterValue();fctx.drawImage(editImage,0,0,w,h);
+  if(editShape==='all'){ctx.drawImage(filtered,0,0);return out}
+  if(!selection)return out;
+  const mask=document.createElement('canvas');mask.width=w;mask.height=h;
+  const mctx=mask.getContext('2d');
+  mctx.filter='blur('+Math.max(2,Math.round(Math.min(w,h)*0.012))+'px)';
+  mctx.fillStyle='#fff';shapePath(mctx,w,h);mctx.fill();
+  fctx.globalCompositeOperation='destination-in';fctx.drawImage(mask,0,0);
+  ctx.drawImage(filtered,0,0);
+  return out;
+}
+function drawPreview(){
+  if(!editImage)return;
+  const c=compositeCanvas(900);
+  editCanvas.width=c.width;editCanvas.height=c.height;
+  editCanvas.getContext('2d').drawImage(c,0,0);
+  updateSelBox();
+}
+function queuePreview(){
+  if(renderQueued)return;renderQueued=true;
+  requestAnimationFrame(()=>{renderQueued=false;drawPreview()});
+}
+function updateSelBox(){
+  if(editShape==='all'||!selection){selBox.style.display='none';return}
+  selBox.style.display='block';
+  selBox.className=editShape==='circle'?'circle':'';
+  selBox.style.left=(selection.x*100)+'%';selBox.style.top=(selection.y*100)+'%';
+  selBox.style.width=(selection.w*100)+'%';selBox.style.height=(selection.h*100)+'%';
+}
+function applyLive(){for(const k in sliders)outputs[k].textContent=sliders[k].value;queuePreview()}
+Object.values(sliders).forEach(sl=>sl.addEventListener('input',applyLive));
+function setShape(shape){
+  editShape=shape;
+  document.querySelectorAll('.shape-btn').forEach(b=>b.classList.toggle('on',b.dataset.shape===shape));
+  editStage.classList.toggle('selecting',shape!=='all');
+  $('#clearSel').hidden=shape==='all';
+  $('#shapeHint').textContent=shape==='all'
+    ?'التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.'
+    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله، والسلايدرز هتشتغل جوّه التحديد بس وباقي الصورة زي ما هو.';
+  queuePreview();
+}
+document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.shape)));
+$('#clearSel').addEventListener('click',()=>{selection=null;queuePreview();toast('اتمسح التحديد، ارسم واحد جديد أو اختار «الكل»')});
+function stagePoint(e){
+  const r=editCanvas.getBoundingClientRect();
+  return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
+}
+editStage.addEventListener('pointerdown',e=>{
+  if(editShape==='all'){showOriginal=true;queuePreview();return}
+  e.preventDefault();editStage.setPointerCapture(e.pointerId);
+  dragStart=stagePoint(e);
+  selection={x:dragStart.x,y:dragStart.y,w:0,h:0};
+  updateSelBox();
+});
+editStage.addEventListener('pointermove',e=>{
+  if(!dragStart)return;
+  const pt=stagePoint(e);
+  selection={x:Math.min(dragStart.x,pt.x),y:Math.min(dragStart.y,pt.y),
+             w:Math.abs(pt.x-dragStart.x),h:Math.abs(pt.y-dragStart.y)};
+  updateSelBox();queuePreview();
+});
+function endDrag(){
+  if(dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
+  dragStart=null;showOriginal=false;queuePreview();
+}
+['pointerup','pointercancel','pointerleave'].forEach(ev=>editStage.addEventListener(ev,endDrag));
 function openEditor(post){
   if(!me){needLogin();return}
   if(!usernameChosen){needUsername();return}
   currentPost=post;
-  editImg.crossOrigin='anonymous';
-  editImg.src=post.querySelector('.post-photo').src;
   sliders.bright.value=100;sliders.contrast.value=100;sliders.sat.value=100;sliders.warm.value=0;
-  $('#editCaption').value='';applyLive();
+  $('#editCaption').value='';
+  selection=null;dragStart=null;showOriginal=false;setShape('all');applyLive();
+  editImage=new Image();editImage.crossOrigin='anonymous';
+  editImage.onload=()=>drawPreview();
+  editImage.onerror=()=>toast('معرفناش نحمّل الصورة للتعديل، جرّب تاني');
+  editImage.src=post.querySelector('.post-photo').src;
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
 function closeEditor(){if(dialog.open)dialog.close();else dialog.removeAttribute('open')}
 async function renderEditedBlob(){
-  const img=new Image();img.crossOrigin='anonymous';
-  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=editImg.src});
-  const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
-  const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
-  const ctx=canvas.getContext('2d');ctx.filter=filterValue();ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  if(!editImage||!editImage.naturalWidth)throw new Error('no-image');
+  showOriginal=false;
+  const canvas=compositeCanvas(1600);
   return await new Promise(res=>canvas.toBlob(res,'image/jpeg',.88));
 }
 $('#publishEdit').addEventListener('click',async()=>{
   if(!currentPost||!me)return;
+  if(editShape!=='all'&&!selection){toast('ارسم '+(editShape==='circle'?'الدايرة':'المربع')+' على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
   const btn=$('#publishEdit');btn.disabled=true;btn.textContent='بننشر التعديل…';
   try{
     const path=await uploadImage(await renderEditedBlob());
@@ -416,6 +512,7 @@ $('#publishEdit').addEventListener('click',async()=>{
   finally{btn.disabled=false;btn.textContent='انشر التعديل كتعليق'}
 });
 $('#downloadEdit').addEventListener('click',async()=>{
+  if(editShape!=='all'&&!selection){toast('ارسم التحديد على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(await renderEditedBlob());a.download='adasti-edited.jpg';a.click();toast('نسختك المعدّلة نزلت')}
   catch(e){toast('معرفناش ننزّل الصورة، جرّب تاني')}
 });
