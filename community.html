@@ -64,8 +64,8 @@ html{scroll-behavior:auto}
 .preview select{width:100%;margin-top:10px;background:#0a1630;border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit}
 </style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body>
 <header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
-<div class="authbar" id="authbar"></div>
 <div class="cats" id="cats" role="tablist" aria-label="تصنيفات الصور"></div>
+<div class="authbar" id="authbar"></div>
 <div class="composer"><div class="avatar" id="myAvatar">؟</div><label class="pick" aria-label="اختر صورة للنشر">📷 اختر صورة من المعرض<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
 <section class="preview" id="preview" aria-label="معاينة الصورة قبل النشر">
 <img id="previewImg" alt="معاينة مصغرة لصورتك قبل النشر">
@@ -129,8 +129,8 @@ function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearT
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function publicUrl(path){return sb.storage.from('community').getPublicUrl(path).data.publicUrl}
 function timeAgo(iso){const s=(Date.now()-new Date(iso))/1000;if(s<60)return'الآن';if(s<3600)return'من '+Math.floor(s/60)+' دقيقة';if(s<86400)return'من '+Math.floor(s/3600)+' ساعة';return'من '+Math.floor(s/86400)+' يوم'}
-function needUsername(){toast('اكتب اسم المستخدم بتاعك فوق الأول، هو ده اللي هيظهر للناس مش اسم الجيميل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#usernameInput');if(i)setTimeout(()=>i.focus(),400)}
-function needLogin(){toast('سجّل دخولك بالإيميل فوق الأول عشان تنشر وتتفاعل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#authEmail');if(i)setTimeout(()=>i.focus(),400)}
+function needUsername(){toast('اكتب اسم المستخدم بتاعك الأول، هو ده اللي هيظهر للناس مش اسم الجيميل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#usernameInput');if(i)setTimeout(()=>i.focus(),400)}
+function needLogin(){toast('سجّل دخولك بالإيميل الأول عشان تنشر وتتفاعل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#authEmail');if(i)setTimeout(()=>i.focus(),400)}
 
 
 /* ===== التصنيفات ===== */
