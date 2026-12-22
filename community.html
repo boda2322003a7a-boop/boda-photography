@@ -21,7 +21,7 @@ header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
 .actions{display:flex;align-items:center;gap:18px;padding:10px 14px 2px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center;font-family:inherit}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions .like svg{fill:#e8c98a}.actions .like.off svg{fill:none}.actions .edit{margin-inline-start:auto;background:#e8c98a;color:#08080a;font-size:15px;font-weight:700;border-radius:999px;padding:8px 15px;display:block}
 .likes,.caption{padding:3px 14px}.caption span{color:#dee6f8}
 .comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment .avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
-.comment-actions{display:flex;gap:8px;margin-top:9px}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions .del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
+.comment-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}.comment-actions button.liked{background:#e8c98a;color:#08080a}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions .del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
 .comment-edit{margin-top:9px;display:grid;gap:8px}.comment-edit textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:10px 12px;color:#fff;font-family:inherit;resize:vertical}.comment-edit .row{display:flex;gap:8px}.comment-edit .gold-btn,.comment-edit .ghost-btn{padding:8px 18px;font-size:14px}
 .replies{display:grid;gap:10px;margin-top:10px;margin-inline-start:43px;padding-inline-start:12px;border-inline-start:2px solid rgba(232,201,138,.35)}.replies:empty{display:none}.replies .comment .avatar{width:28px;height:28px;font-size:12px}.reply-form{display:flex;gap:8px;align-items:center;margin-top:9px}.reply-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:999px;padding:9px 13px;color:#fff;font-family:inherit}.reply-form .gold-btn,.reply-form .ghost-btn{padding:8px 14px;font-size:14px}
 .comment-form{display:flex;gap:8px;align-items:center}.comment-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 13px;color:#fff;font-family:inherit}.comment-form button,.gold-btn{background:#e8c98a;color:#08080a;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}.ghost-btn{background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.55);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
@@ -354,6 +354,21 @@ function commentNode(c,postId){
   if(c.edited_image_path){imgEl=el('img');imgEl.src=publicUrl(c.edited_image_path);imgEl.alt='نسخة معدّلة من صورة المنشور';imgEl.loading='lazy';body.append(imgEl)}
   {
     const actions=el('div','comment-actions');
+    const clikes=c.comment_likes||[];let cliked=!!(me&&clikes.some(l=>l.user_id===me.id));let ccount=clikes.length;
+    const likeBtn=el('button',cliked?'liked':'','❤️ '+(ccount||''));likeBtn.type='button';likeBtn.setAttribute('aria-label','إعجاب بالتعليق');likeBtn.setAttribute('aria-pressed',String(cliked));
+    likeBtn.onclick=async()=>{
+      if(!me){needLogin();return}
+      if(!usernameChosen){needUsername();return}
+      likeBtn.disabled=true;
+      const {error}=cliked?await sb.from('comment_likes').delete().eq('comment_id',c.id).eq('user_id',me.id)
+        :await sb.from('comment_likes').insert({comment_id:c.id,user_id:me.id});
+      likeBtn.disabled=false;
+      if(error){toast('إعجاب التعليقات بيجهز، جرّب تاني بعد شوية');return}
+      cliked=!cliked;ccount+=cliked?1:-1;
+      likeBtn.className=cliked?'liked':'';likeBtn.textContent='❤️ '+(ccount||'');likeBtn.setAttribute('aria-pressed',String(cliked));
+      c.comment_likes=cliked?[...clikes,{user_id:me.id}]:clikes.filter(l=>l.user_id!==me.id);
+    };
+    actions.append(likeBtn);
     const replyBtn=el('button',null,'↩️ رد');replyBtn.type='button';replyBtn.setAttribute('aria-label','رد على التعليق');
     replyBtn.onclick=()=>{
       if(!me){needLogin();return}
@@ -507,6 +522,7 @@ async function loadFeed(){
   const prof='profiles:profiles!comments_author_id_fkey(display_name))';
   // جرّب بالردود والتصنيفات، ولو SQL لسه ما اتشغلش ارجع تدريجيًا عشان الفيد ما يقعش
   const tries=[
+    base+'category'+tail+'parent_id,comment_likes(user_id),'+prof,
     base+'category'+tail+'parent_id,'+prof,
     base+'category'+tail+prof,
     base.replace(/,$/,'')+tail+'parent_id,'+prof,
@@ -807,7 +823,7 @@ function renderBadge(){
   const b=$('#bellBadge'),n=unreadCount();
   b.textContent=n>99?'99+':n;b.classList.toggle('show',n>0);
 }
-function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',reply:'↩️',edit:'🎨',like:'❤️',follow:'👥'}[t]||'🔔'}
+function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',reply:'↩️',edit:'🎨',like:'❤️',follow:'👥',comment_like:'❤️'}[t]||'🔔'}
 function renderNotifs(){
   const list=$('#notifList');list.replaceChildren();
   if(!me){list.append(el('div','empty','سجّل دخولك بالإيميل عشان توصلك إشعارات المنشورات والتعليقات.'));return}
