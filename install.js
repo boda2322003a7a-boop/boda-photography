@@ -1,0 +1,89 @@
+/* عدستي — زرار تثبيت التطبيق: ظاهر دايمًا في الفوتر وأعلى «المزيد» */
+(function(){
+  if (window.__adastiInstall) return; window.__adastiInstall = true;
+  var deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  var style = document.createElement('style');
+  style.textContent =
+    '.adasti-install-card{margin:16px auto;max-width:560px;text-align:center;background:linear-gradient(160deg,rgba(232,201,138,.16),rgba(10,20,40,.55));border:1.5px solid rgba(232,201,138,.65);border-radius:18px;padding:18px 16px;box-shadow:0 8px 26px rgba(0,0,0,.35)}'+
+    '.adasti-install-card h3{margin:0 0 6px;font-size:20px;color:#f1d58e}'+
+    '.adasti-install-card p{margin:0 0 12px;color:#d8c9a3;font-size:15px;line-height:1.7}'+
+    '.adasti-install-btn{background:linear-gradient(145deg,#f1d58e,#d4a544);color:#111722;border:1px solid #f7e6b7;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(212,165,68,.35);min-height:52px}'+
+    '.adasti-install-btn:active{transform:scale(.97)}'+
+    '.adasti-install-modal{position:fixed;inset:0;z-index:999;background:rgba(3,6,14,.78);display:flex;align-items:center;justify-content:center;padding:18px}'+
+    '.adasti-install-box{background:linear-gradient(165deg,#10264a,#081426);border:1.5px solid rgba(232,201,138,.7);border-radius:20px;max-width:430px;width:100%;padding:22px 20px;color:#f5ecd7;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.6)}'+
+    '.adasti-install-box h3{margin:0 0 12px;color:#f1d58e;font-size:21px;text-align:center}'+
+    '.adasti-install-box ol{margin:0 0 14px;padding-inline-start:22px;line-height:2;font-size:16px}'+
+    '.adasti-install-close{width:100%;background:linear-gradient(145deg,#f1d58e,#d4a544);color:#111722;border:none;border-radius:13px;padding:13px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;min-height:50px}';
+  document.head.appendChild(style);
+
+  function makeCard(){
+    var card = document.createElement('div');
+    card.className = 'adasti-install-card';
+    card.innerHTML = '<h3>📲 ثبّت تطبيق عدستي على موبايلك</h3>'+
+      '<p>نزّله على الشاشة الرئيسية وافتحه زي أي تطبيق، من غير ما تدور على اللينك كل مرة.</p>'+
+      '<button type="button" class="adasti-install-btn">'+(standalone?'✅ التطبيق مثبّت على جهازك':'📲 ثبّت تطبيق عدستي')+'</button>';
+    card.querySelector('button').addEventListener('click', doInstall);
+    return card;
+  }
+
+  function showSteps(){
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var steps = isIOS
+      ? '<li>دوس زر <strong>المشاركة ⬆️</strong> تحت في سفاري.</li><li>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>دوس <strong>«إضافة»</strong>، هتلاقي أيقونة عدستي على شاشتك.</li>'
+      : '<li>افتح الموقع من متصفح <strong>كروم</strong>.</li><li>دوس على <strong>⋮</strong> فوق على الشمال/اليمين.</li><li>اختار <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>أكّد التثبيت، هتلاقي أيقونة عدستي على شاشتك.</li>';
+    var modal = document.createElement('div');
+    modal.className = 'adasti-install-modal';
+    modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+    modal.innerHTML = '<div class="adasti-install-box"><h3>📲 تثبيت تطبيق عدستي</h3><ol>'+steps+'</ol>'+
+      '<button type="button" class="adasti-install-close">تمام، فهمت ✅</button></div>';
+    function close(){ modal.remove(); }
+    modal.addEventListener('click', function(e){ if(e.target===modal) close(); });
+    modal.querySelector('.adasti-install-close').addEventListener('click', close);
+    document.body.appendChild(modal);
+  }
+
+  function doInstall(){
+    if (standalone) { showSteps(); return; }
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; }).catch(function(){ showSteps(); });
+      return;
+    }
+    showSteps();
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', function(){
+    standalone = true;
+    document.querySelectorAll('.adasti-install-btn').forEach(function(b){ b.textContent = '✅ التطبيق مثبّت على جهازك'; });
+  });
+
+  function place(){
+    /* أعلى قسم «المزيد» في الرئيسية */
+    var more = document.getElementById('more');
+    if (more && !more.querySelector('.adasti-install-card')) {
+      more.insertBefore(makeCard(), more.firstChild);
+    }
+    /* الفوتر في كل الصفحات، أو قبل الشريط السفلي لو مفيش فوتر */
+    var footer = document.querySelector('footer');
+    if (footer) {
+      if (!footer.querySelector('.adasti-install-card')) footer.insertBefore(makeCard(), footer.firstChild);
+    } else {
+      var nav = document.querySelector('.bottom-nav');
+      var holder = document.createElement('div');
+      holder.style.cssText = 'padding:10px 14px 110px';
+      holder.appendChild(makeCard());
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(holder, nav);
+      else document.body.appendChild(holder);
+    }
+    /* أي زرار تثبيت قديم يشتغل بنفس الطريقة */
+    document.querySelectorAll('#installBtn,.installBtn2').forEach(function(b){
+      b.addEventListener('click', doInstall);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
+  else place();
+})();
