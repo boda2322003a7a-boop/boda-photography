@@ -280,18 +280,32 @@ function renderAuth(){
     $('#myAvatar').textContent=(myName.trim()[0]||'ب');
   }else{
     const input=el('input');input.id='authEmail';input.type='email';input.placeholder='إيميلك عشان تسجل دخول';input.autocomplete='email';
-    const btn=el('button','gold-btn','ابعتلي رابط الدخول');btn.type='button';
+    const btn=el('button','gold-btn','ابعتلي كود الدخول');btn.type='button';
+    const code=el('input');code.id='authCode';code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=6;code.placeholder='اكتب الكود اللي وصلك في الإيميل (6 أرقام)';code.style.display='none';
+    const verify=el('button','gold-btn','سجّل دخول بالكود');verify.type='button';verify.style.display='none';
+    let sentEmail='';
     btn.onclick=async()=>{
       const email=input.value.trim();if(!email.includes('@')){toast('اكتب إيميل صحيح');input.focus();return}
       btn.disabled=true;btn.textContent='بنبعت…';
       const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/community.html'}});
-      btn.disabled=false;btn.textContent='ابعتلي رابط الدخول';
-      toast(error?'معرفناش نبعت الرابط، جرّب تاني':'افتح إيميلك ودوس رابط الدخول، وهترجع هنا مسجل');
+      btn.disabled=false;btn.textContent='ابعت الكود تاني';
+      if(error){toast('معرفناش نبعت الكود، جرّب تاني');return}
+      sentEmail=email;code.style.display='';verify.style.display='';code.focus();
+      toast('افتح إيميلك، هتلاقي كود من 6 أرقام، اكتبه هنا من غير ما تخرج من التطبيق');
+    };
+    verify.onclick=async()=>{
+      const token=code.value.trim();if(!/^\d{6}$/.test(token)){toast('اكتب الكود الـ6 أرقام زي ما وصلك');code.focus();return}
+      verify.disabled=true;verify.textContent='بنأكد…';
+      const {error}=await sb.auth.verifyOtp({email:sentEmail||input.value.trim(),token,type:'email'});
+      verify.disabled=false;verify.textContent='سجّل دخول بالكود';
+      if(error){toast('الكود غلط أو انتهى، اطلب كود جديد');return}
+      toast('تمام، سجلت دخولك هنا وهتفضل مسجل');
+      await refreshMe();loadFeed();
     };
     const standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches;
     bar.append(el('span','hint',standalone
       ?'انت فاتح من التطبيق المثبّت 📲 سجّل من هنا وهتفضل مسجل على طول في التطبيق. الدخول من المتصفح لوحده ومش بيتنقل للتطبيق.'
-      :'سجّل من المتصفح ده وهتفضل مسجل على طول فيه. لو ثبّت التطبيق بعد كده، سجّل جواه مرة واحدة بس لأنه منفصل عن المتصفح.'),input,btn);
+      :'سجّل بالكود اللي هيوصلك في الإيميل وهتفضل مسجل هنا. الرابط اللي في الإيميل بيفتح المتصفح، الكود هو اللي بيسجّلك في المكان اللي انت فاتح منه.'),input,btn,code,verify);
     $('#myAvatar').textContent='؟';
   }
 }
