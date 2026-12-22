@@ -86,7 +86,7 @@ html{scroll-behavior:auto}
 </style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body>
 <header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
 <div class="statsrow" id="statsRow" hidden aria-label="إحصائيات مجتمع عدستي — للأدمن بس">
-<div class="stat"><b id="memberCount">…</b><span>👥 أعضاء المجتمع</span><small id="memberHint">بنعدّ المسجلين</small></div>
+<button type="button" class="stat" id="membersBtn" style="font-family:inherit;cursor:pointer" aria-label="شوف أسماء أعضاء المجتمع"><b id="memberCount">…</b><span>👥 أعضاء المجتمع</span><small id="memberHint">دوس تشوف الأسماء</small></button>
 <div class="stat"><b id="installCount">…</b><span>📲 تثبيت التطبيق</span><small>العدّ بدأ 22 ديسمبر</small></div>
 <div class="stat"><b id="todayCount">…</b><span>👀 زيارات النهاردة</span><small>جلسات مش أشخاص</small></div>
 </div>
@@ -111,6 +111,12 @@ html{scroll-behavior:auto}
 <button class="gold-btn" id="enablePush" type="button" style="width:100%">فعّل إشعارات الموبايل حتى والموقع مقفول</button>
 <div class="notif-list" id="notifList"></div>
 <div class="dialog-actions"><button class="ghost-btn" id="closeNotif" type="button">اقفل</button></div>
+</dialog>
+<dialog id="membersDialog" aria-labelledby="membersTitle">
+<h3 id="membersTitle">👥 أعضاء المجتمع</h3>
+<p class="sub" id="membersSub">الأسماء دي ظاهرة ليك انت بس يا أدمن، من غير إيميلات.</p>
+<div class="notif-list" id="membersList"></div>
+<div class="dialog-actions"><button class="ghost-btn" id="closeMembers" type="button">اقفل</button></div>
 </dialog>
 <dialog id="ed" aria-labelledby="editTitle">
 <h3 id="editTitle">عدّل على الصورة 🎨</h3>
@@ -178,14 +184,14 @@ async function loadMemberCount(){
     const {count,error}=await sb.from('profiles').select('id',{count:'exact',head:true});
     if(error||count==null)throw error||new Error('no-count');
     countEl.textContent=count.toLocaleString('ar-EG');
-    if(hintEl)hintEl.textContent=count===1?'مصور واحد لحد دلوقتي':'مصور مسجل';
+    if(hintEl)hintEl.textContent='دوس تشوف الأسماء';
   }catch(e){
     // بديل: عدّ الصفوف نفسها لو عدّاد head اترفض
     try{
       const {data,error}=await sb.from('profiles').select('id').limit(1000);
       if(error)throw error;
       countEl.textContent=(data||[]).length.toLocaleString('ar-EG');
-      if(hintEl)hintEl.textContent='مصور مسجل';
+      if(hintEl)hintEl.textContent='دوس تشوف الأسماء';
     }catch(e2){countEl.textContent='؟';if(hintEl)hintEl.textContent='معرفناش نعدّ الأعضاء دلوقتي، حدّث الصفحة'}
   }
 }
@@ -836,6 +842,24 @@ function subscribeNotifications(){
     })
     .subscribe();
 }
+$('#membersBtn').addEventListener('click',async()=>{
+  if(!isAdmin)return;
+  const d=$('#membersDialog'),list=$('#membersList');
+  list.replaceChildren(el('div','empty','بنحمّل الأعضاء…'));
+  if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
+  const {data,error}=await sb.from('profiles').select('display_name,is_admin').order('display_name');
+  list.replaceChildren();
+  if(error||!data){list.append(el('div','empty','معرفناش نحمّل الأعضاء دلوقتي، جرّب تاني'));return}
+  $('#membersTitle').textContent='👥 أعضاء المجتمع ('+data.length.toLocaleString('ar-EG')+')';
+  data.forEach(m=>{
+    const item=el('div','notif');item.style.cursor='default';
+    const body=el('span');
+    body.append(el('b',null,(m.display_name||'مصور')+(m.is_admin?' 👑 أدمن':'')));
+    item.append(el('div','avatar',(m.display_name||'م').trim()[0]||'م'),body);
+    list.append(item);
+  });
+});
+$('#closeMembers').addEventListener('click',()=>{const d=$('#membersDialog');if(d.open)d.close();else d.removeAttribute('open')});
 $('#bellBtn').addEventListener('click',async()=>{
   if(!me){needLogin();return}
   await loadNotifications();renderNotifs();
