@@ -54,9 +54,36 @@
     showSteps();
   }
 
+  /* ===== إحصائيات عدستي: زيارات النهاردة + تثبيت التطبيق =====
+     العدّ بدأ 2026-12-22؛ التثبيتات اللي قبل كده مش معروفة ومش بتتحسب. */
+  var COUNT='https://countapi.mileshilliard.com/api/v1/';
+  function cairoDate(){
+    try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+    catch(e){return new Date().toISOString().slice(0,10);}
+  }
+  var todayKey='boda-ar-lens-visits-'+cairoDate();
+  window.__adastiStats={todayKey:todayKey,installsKey:'boda-ar-lens-installs'};
+  function hit(key){return fetch(COUNT+'hit/'+key).then(function(r){return r.json();}).catch(function(){});}
+  try{
+    if(sessionStorage.getItem('adasti-day-counted')!==todayKey){
+      hit(todayKey).then(function(){try{sessionStorage.setItem('adasti-day-counted',todayKey);}catch(e){}});
+    }
+  }catch(e){hit(todayKey);}
+  function countInstall(){
+    try{
+      if(localStorage.getItem('adasti-install-counted')==='1')return;
+      hit('boda-ar-lens-installs').then(function(){
+        try{localStorage.setItem('adasti-install-counted','1');}catch(e){}
+      });
+    }catch(e){hit('boda-ar-lens-installs');}
+  }
+  /* تثبيت يدوي (آيفون/إضافة للشاشة) مفيهوش appinstalled، فأول فتح من التطبيق المثبّت بيتحسب مرة واحدة للجهاز */
+  if(standalone)countInstall();
+
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', function(){
     standalone = true;
+    countInstall();
     document.querySelectorAll('.adasti-install-btn').forEach(function(b){ b.textContent = '✅ التطبيق مثبّت على جهازك'; });
   });
 

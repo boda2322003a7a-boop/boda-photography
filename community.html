@@ -74,11 +74,24 @@ html{scroll-behavior:auto}
 .notif b{color:#fae8c3}.notif small{display:block;color:#afbed7;margin-top:2px}
 .notif .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 auto;margin-top:7px;visibility:hidden}
 .notif.unread .dot{visibility:visible}
+.memberbar{margin:12px 14px 0;padding:11px 14px;border-radius:999px;background:rgba(232,201,138,.13);border:1px solid rgba(232,201,138,.5);color:#fae8c3;font-weight:800;text-align:center;font-size:16px}
+.memberbar small{display:block;color:#afbed7;font-weight:400;font-size:12px;margin-top:2px}
+.statsrow{display:flex;gap:8px;margin:10px 14px 0}
+.statsrow[hidden]{display:none}
+.stat{flex:1;text-align:center;padding:11px 4px;border-radius:18px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.4)}
+.stat b{display:block;font-size:22px;color:#e8c98a;line-height:1.2}
+.stat span{font-size:12px;color:#dee6f8}
+.stat small{display:block;font-size:10px;color:#afbed7;margin-top:2px}
 .preview select{width:100%;margin-top:10px;background:#0a1630;border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit}
 </style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body>
 <header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
+<div class="statsrow" id="statsRow" hidden aria-label="إحصائيات مجتمع عدستي — للأدمن بس">
+<div class="stat"><b id="memberCount">…</b><span>👥 أعضاء المجتمع</span><small id="memberHint">بنعدّ المسجلين</small></div>
+<div class="stat"><b id="installCount">…</b><span>📲 تثبيت التطبيق</span><small>العدّ بدأ 22 ديسمبر</small></div>
+<div class="stat"><b id="todayCount">…</b><span>👀 زيارات النهاردة</span><small>جلسات مش أشخاص</small></div>
+</div>
 <div class="cats" id="cats" role="tablist" aria-label="تصنيفات الصور"></div>
-<div class="authbar" id="authbar"></div>
+<div class="authbar" id="authbar"><span class="hint">بنفتح حسابك… ⏳</span></div>
 <div class="composer"><div class="avatar" id="myAvatar">؟</div><label class="pick" aria-label="اختر صورة للنشر">📷 اختر صورة من المعرض<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
 <section class="preview" id="preview" aria-label="معاينة الصورة قبل النشر">
 <img id="previewImg" alt="معاينة مصغرة لصورتك قبل النشر">
@@ -133,12 +146,16 @@ const feed=$('#feed'),dialog=$('#ed'),toastEl=$('#toast');
 let sb=null;
 try{
   if(!window.supabase||!window.supabase.createClient)throw new Error('supabase-lib-missing');
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{
+    persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,
+    storage:window.localStorage,
+    storageKey:'sb-tkvtnljpibhrqorcfawj-auth-token'
+  }});
 }catch(e){
   if(feed)feed.innerHTML='<div style="text-align:center;padding:36px 18px;line-height:1.9"><div style="font-size:40px">📡</div><strong>المجتمع مش قادر يتصل دلوقتي</strong><p>ممكن النت ضعيف أو الخدمة مش متاحة لحظيًا. جرّب تحدّث الصفحة، ولو استمرت المشكلة ارجع بعد شوية.</p><button type="button" onclick="location.reload()" style="padding:12px 26px;border-radius:14px;border:0;font-weight:800;cursor:pointer">حدّث الصفحة 🔄</button></div>';
   throw e;
 }
-let toastTimer,currentPost=null,me=null,myName='',usernameChosen=false,pendingFile=null,pendingUrl=null,editingName=false;
+let toastTimer,currentPost=null,me=null,myName='',usernameChosen=false,isAdmin=false,pendingFile=null,pendingUrl=null,editingName=false;
 const VAPID_PUBLIC_KEY='BHD-fb5fF_l9zFBBwPB2-KNgWneHMHR7isLU_vCnE-33ctpb9qAQWJpQZ8kD9AjwoGVb4XtTU9PodeRUSCq9Hkk';
 const CATEGORIES=[['الكل','✨'],['عام','📸'],['طبيعة','🌿'],['حيوانات','🐱'],['مباني','🏙️'],['بورتريه','👤'],['غروب','🌅'],['أكل','🍽️'],['شارع','🚶']];
 let activeCat='الكل',followingOnly=false,myFollows=new Set(),notifications=[],notifChannel=null,allPosts=[];
@@ -153,6 +170,44 @@ function timeAgo(iso){const s=(Date.now()-new Date(iso))/1000;if(s<60)return'ا�
 function needUsername(){toast('اكتب اسم المستخدم بتاعك الأول، هو ده اللي هيظهر للناس مش اسم الجيميل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#usernameInput');if(i)setTimeout(()=>i.focus(),400)}
 function needLogin(){toast('سجّل دخولك بالإيميل الأول عشان تنشر وتتفاعل');$('#authbar').scrollIntoView({behavior:'smooth',block:'center'});const i=$('#authEmail');if(i)setTimeout(()=>i.focus(),400)}
 
+
+/* ===== عدد أعضاء المجتمع ===== */
+async function loadMemberCount(){
+  const countEl=$('#memberCount'),hintEl=$('#memberHint');if(!countEl)return;
+  try{
+    const {count,error}=await sb.from('profiles').select('id',{count:'exact',head:true});
+    if(error||count==null)throw error||new Error('no-count');
+    countEl.textContent=count.toLocaleString('ar-EG');
+    if(hintEl)hintEl.textContent=count===1?'مصور واحد لحد دلوقتي':'مصور مسجل';
+  }catch(e){
+    // بديل: عدّ الصفوف نفسها لو عدّاد head اترفض
+    try{
+      const {data,error}=await sb.from('profiles').select('id').limit(1000);
+      if(error)throw error;
+      countEl.textContent=(data||[]).length.toLocaleString('ar-EG');
+      if(hintEl)hintEl.textContent='مصور مسجل';
+    }catch(e2){countEl.textContent='؟';if(hintEl)hintEl.textContent='معرفناش نعدّ الأعضاء دلوقتي، حدّث الصفحة'}
+  }
+}
+
+async function loadStats(){
+  const row=$('#statsRow');
+  if(!isAdmin){if(row)row.hidden=true;return}
+  if(row)row.hidden=false;
+  loadMemberCount();
+  const base='https://countapi.mileshilliard.com/api/v1/get/';
+  const todayKey=(window.__adastiStats&&window.__adastiStats.todayKey)||
+    'boda-ar-lens-visits-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const grab=async(key,elId)=>{
+    const el=document.getElementById(elId);if(!el)return;
+    try{
+      const r=await fetch(base+key);const d=await r.json();
+      el.textContent=(d&&typeof d.value==='number')?d.value.toLocaleString('ar-EG'):'٠';
+    }catch(e){el.textContent='؟'}
+  };
+  grab('boda-ar-lens-installs','installCount');
+  grab(todayKey,'todayCount');
+}
 
 /* ===== التصنيفات ===== */
 function renderCats(){
@@ -227,20 +282,25 @@ function renderAuth(){
       btn.disabled=false;btn.textContent='ابعتلي رابط الدخول';
       toast(error?'معرفناش نبعت الرابط، جرّب تاني':'افتح إيميلك ودوس رابط الدخول، وهترجع هنا مسجل');
     };
-    bar.append(input,btn);
+    const standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches;
+    bar.append(el('span','hint',standalone
+      ?'انت فاتح من التطبيق المثبّت 📲 سجّل من هنا وهتفضل مسجل على طول في التطبيق. الدخول من المتصفح لوحده ومش بيتنقل للتطبيق.'
+      :'سجّل من المتصفح ده وهتفضل مسجل على طول فيه. لو ثبّت التطبيق بعد كده، سجّل جواه مرة واحدة بس لأنه منفصل عن المتصفح.'),input,btn);
     $('#myAvatar').textContent='؟';
   }
 }
 async function refreshMe(){
   const {data}=await sb.auth.getSession();
   me=data.session?data.session.user:null;
-  myName='';usernameChosen=false;
+  myName='';usernameChosen=false;isAdmin=false;
   if(me){
     const meta=me.user_metadata||{};
     if(meta.username_chosen&&meta.username){
       myName=String(meta.username).trim();usernameChosen=!!myName;
       if(usernameChosen)await sb.from('profiles').upsert({id:me.id,display_name:myName},{onConflict:'id'});
     }
+    {const {data:own}=await sb.from('profiles').select('is_admin').eq('id',me.id).maybeSingle();
+     isAdmin=!!(own&&own.is_admin);}
     if(!usernameChosen){
       // اخفي اسم الجيميل: البروفايل يظهر "مصور" لحد ما يختار اسم مستخدم بنفسه
       const {data:prof}=await sb.from('profiles').select('display_name').eq('id',me.id).maybeSingle();
@@ -822,8 +882,23 @@ $('#enablePush').addEventListener('click',async()=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setInterval(()=>{if(me&&!document.hidden)loadNotifications()},60000);
 
-sb.auth.onAuthStateChange(async()=>{await refreshMe();await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
+let refreshing=null,refreshQueued=false;
+async function refreshAll(){
+  if(refreshing){refreshQueued=true;return refreshing}
+  refreshing=(async()=>{
+    await refreshMe();await loadFollows();renderCats();
+    loadFeed();loadNotifications();subscribeNotifications();loadStats();
+  })();
+  try{await refreshing}finally{refreshing=null;if(refreshQueued){refreshQueued=false;refreshAll()}}
+}
+sb.auth.onAuthStateChange((event)=>{if(event!=='INITIAL_SESSION')refreshAll()});
 renderCats();
-refreshMe().then(async()=>{await loadFollows();renderCats();loadFeed();loadNotifications();subscribeNotifications()});
+refreshAll();
+// الصفحة ممكن ترجع من ذاكرة المتصفح (bfcache) بحالة قديمة «مش مسجل» — نعيد فحص الجلسة
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshAll()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});
+window.addEventListener('online',()=>refreshAll());
+// اطلب من المتصفح ما يمسحش بيانات الموقع (ومنها جلسة الدخول) عند ضغط المساحة
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script><script defer src="/_vercel/insights/script.js"></script><script src="./install.js?v=1"></script>
 </body></html>
