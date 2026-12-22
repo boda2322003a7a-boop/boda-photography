@@ -15,14 +15,16 @@
 .btn{background:linear-gradient(180deg,#ffd94d,#df9f06);color:#171106;border:0;border-radius:12px;padding:12px 20px;font-weight:900;cursor:pointer;font-family:inherit}
 .btn.dark{background:#241a08;color:var(--gold2);border:1px solid var(--gold)}
 input[type=text],textarea{width:100%;background:#0d0a05;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit}
-input[type=range]{width:100%;accent-color:var(--gold)}label{display:block;margin-top:10px;color:var(--muted);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}label{display:block;margin-top:10px;color:var(--muted);font-weight:700}
 canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
 .preview-status{color:var(--gold2);font-weight:800;margin:10px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
 .chat{max-height:320px;overflow:auto}.msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:85%}.me{background:#241a08;margin-inline-start:auto}.bot{background:#171106;border:1px solid var(--line)}
 .post{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0a05}.small{color:var(--muted);font-size:14px}
 
-.stage{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage{position:sticky;top:6px;z-index:20;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(10,7,2,.96);border-radius:16px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+.stage canvas{width:auto;max-width:100%;max-height:min(38dvh,340px);margin:auto}
+@media(max-height:700px){.stage canvas{max-height:32dvh}}
 .before-badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.72);color:#ffd94d;border:1px solid var(--gold);border-radius:99px;padding:2px 16px;font-weight:900;z-index:3}
 .hold-hint{color:var(--muted);font-size:14px;margin:8px 0 0}
 .tool-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -36,7 +38,9 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 .group-tabs button.on{color:#171106;background:linear-gradient(180deg,#ffd94d,#df9f06);border-color:var(--gold)}
 .slider-row{margin-top:12px}
 .slider-row .lab{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}
-.slider-row output{color:var(--gold2);font-weight:900;min-width:44px;text-align:center;background:#241a08;border-radius:8px;padding:0 8px}
+.slider-row output{color:var(--gold2);font-weight:900;min-width:44px;text-align:center;background:#241a08;border-radius:8px;padding:0 8px;direction:ltr;unicode-bidi:isolate}
+.slider-scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:12px;margin-top:-4px}
+.slider-scale b{color:var(--gold2)}
 .slider-row input{height:34px;margin:0}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./theme.css?v=7"><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body><div class="wrap">
 <a class="badge" href="index.html" style="text-decoration:none">← رجوع لعدستي</a>
@@ -53,7 +57,7 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 <canvas id="cv" width="640" height="400" aria-label="معاينة الصورة أثناء التعديل. دوس مطولًا عشان تشوف الصورة قبل التعديل"></canvas>
 <span class="before-badge" id="beforeBadge" hidden>قبل</span>
 </div>
-<p class="hold-hint">👆 دوس مطولًا على الصورة تشوف «قبل»، وشيل صباعك ترجع لتعديلك على طول.</p>
+<p class="hold-hint">👆 الصورة ثابتة فوق وانت بتسكرول في التعديلات. دوس مطولًا عليها تشوف «قبل»، وشيل صباعك ترجع لتعديلك. السلايدر: الشمال ناقص واليمين زائد، والصفر في النص.</p>
 <div class="tool-row">
 <button class="btn" id="autoBtn" type="button">✨ تحسين تلقائي</button>
 <button class="btn dark" id="undoBtn" type="button" disabled>↩️ تراجع</button>
@@ -102,7 +106,7 @@ const PRESETS={
  'طبيعي':{},
  'ذهبي':{exposure:6,contrast:14,highlights:-12,shadows:14,saturation:16,vibrance:22,temperature:26,clarity:14,sharpness:18,vignette:14},
  'سينمائي':{contrast:22,highlights:-26,shadows:10,blacks:-14,saturation:-14,vibrance:8,temperature:-8,tint:6,clarity:20,fade:16,vignette:34,grain:14},
- 'بورتريه':{exposure:8,brightness:5,contrast:6,highlights:-18,shadows:24,whites:8,saturation:6,vibrance:20,temperature:12,clarity:-6,sharpness:22,vignette:18},
+ 'بورتريه':{exposure:8,brightness:5,contrast:6,highlights:-18,shadows:24,whites:8,saturation:6,vibrance:20,temperature:12,sharpness:22,vignette:18},
  'غروب':{exposure:4,contrast:16,highlights:-20,shadows:12,saturation:24,vibrance:30,temperature:42,tint:10,clarity:16,sharpness:16,vignette:22},
  'أبيض وأسود':{contrast:24,highlights:-14,shadows:10,blacks:-18,saturation:-100,clarity:26,sharpness:24,vignette:26,grain:18}
 };
@@ -121,11 +125,13 @@ GROUPS.forEach((g,gi)=>{
     const out=document.createElement('output');out.textContent='0';out.id='out-'+key;
     lab.append(name,out);
     const input=document.createElement('input');input.type='range';input.id='sl-'+key;
-    input.min=min;input.max=max;input.value=0;input.setAttribute('aria-label',label);
-    input.addEventListener('input',()=>{S[key]=Number(input.value);out.textContent=input.value;markPreset(null);queueRender()});
+    input.min=min;input.max=max;input.value=0;input.dir='ltr';input.setAttribute('aria-label',label);
+    const scale=document.createElement('div');scale.className='slider-scale';scale.setAttribute('aria-hidden','true');
+    scale.innerHTML=min<0?'<span>'+min+'</span><b>0</b><span>+'+max+'</span>':'<span>0</span><span>'+max+'</span>';
+    input.addEventListener('input',()=>{S[key]=Number(input.value);out.textContent=fmtVal(Number(input.value));markPreset(null);queueRender()});
     input.addEventListener('change',pushHistory);
     sliderEls[key]=input;outputEls[key]=out;
-    row.append(lab,input);panel.append(row);
+    row.append(lab,input,scale);panel.append(row);
   });
   panelsEl.append(panel);
 });
@@ -136,7 +142,8 @@ Object.keys(PRESETS).forEach(name=>{
   presetRow.append(b);
 });
 function markPreset(name){presetRow.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.preset===name))}
-function syncSliders(){for(const k in sliderEls){sliderEls[k].value=S[k];outputEls[k].textContent=S[k]}}
+function fmtVal(v){return v>0?'+'+v:String(v)}
+function syncSliders(){for(const k in sliderEls){const el=sliderEls[k];S[k]=Math.max(Number(el.min),Math.min(Number(el.max),S[k]||0));el.value=S[k];outputEls[k].textContent=fmtVal(S[k])}}
 /* ===== التاريخ: تراجع / إعادة ===== */
 let history=[],hIndex=-1;
 function snapshot(){return JSON.stringify({S,rotation,flipped})}

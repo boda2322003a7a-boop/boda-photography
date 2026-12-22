@@ -1,8 +1,8 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v29';
+var CACHE = 'adasti-v30';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
- './offline.html','./community.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js'
+ './offline.html','./community.html','./studio.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js'
 ];
 function themed(res){
  if(!res || !res.ok) return res;
