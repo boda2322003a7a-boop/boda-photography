@@ -289,7 +289,7 @@ function renderAuth(){
       btn.disabled=true;btn.textContent='بنبعت…';
       const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/community.html'}});
       btn.disabled=false;btn.textContent='ابعت الكود تاني';
-      if(error){toast('معرفناش نبعت الكود، جرّب تاني');return}
+      if(error){toast(error.status===429||/rate limit/i.test(error.message||'')?'طلبت أكواد كتير، استنى حوالي ساعة وجرّب تاني — الكود اللي وصلك قبل كده ممكن يكون لسه شغال':'معرفناش نبعت الكود، جرّب تاني');return}
       sentEmail=email;code.style.display='';verify.style.display='';code.focus();
       toast('افتح إيميلك، هتلاقي كود من 6 أرقام، اكتبه هنا من غير ما تخرج من التطبيق');
     };
