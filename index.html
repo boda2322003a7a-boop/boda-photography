@@ -1430,9 +1430,13 @@ footer p strong{color:#e8c879}
   <div class="sec-head centered">
     <span class="sec-kicker">Our Portfolio</span>
     <h2>معرض <span class="gold">أعمالي</span></h2>
-    <p>٢٠٥ صورة من شغلي الأصلي، متقسمة في ٦ فولدرات على حسب محتواها. دوس على أي فولدر عشان يفتح ويعرض صوره، ودوس على أي صورة عشان تشوفها كبيرة.</p>
+    <p>ابدأ بـ«⭐ المميزة» — أجمل مختارات من شغلي — وبعدها ٢٠٥ صورة من شغلي الأصلي متقسمة في ٦ فولدرات. دوس على أي فولدر عشان يفتح، ودوس على أي صورة عشان تشوفها كبيرة.</p>
   </div>
   <div class="folder-grid" id="folderGrid" role="group" aria-label="فولدرات المعرض">
+    <button type="button" class="folder-card" data-folder="featured" style="outline:2px solid rgba(232,201,138,.85);outline-offset:-2px">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_214__" alt="بلشون أبيض في المية — من أجمل صور بودا" loading="eager" decoding="async">
+      <span class="folder-meta"><b>⭐ المميزة — أجمل شغلي</b><span>٨ صور مختارة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
+    </button>
     <button type="button" class="folder-card" data-folder="nature">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_145__" alt="صورة من معرض أعمال بودا" loading="eager" decoding="async">
       <span class="folder-meta"><b>🌿 طبيعة ومناظر</b><span>٥٣ صورة</span><br><span class="folder-open">افتح الفولدر ←</span></span>
@@ -1465,6 +1469,12 @@ footer p strong{color:#e8c879}
       <span class="folder-count" id="folderCount"></span>
     </div>
   <div class="g-grid" id="galleryGrid">
+    <figure class="g-item" data-cat="featured" tabindex="0">
+      <img data-src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_214__" alt="بلشون أبيض واقف في المية وانعكاسه تحتها">
+    </figure>
+    <figure class="g-item" data-cat="featured" tabindex="0">
+      <img data-src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_213__" alt="غروب فوق تلال وبحيرة">
+    </figure>
     <figure class="g-item" data-cat="nature" tabindex="0">
       <img data-src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-imgkey="__IMG_145__" alt="صورة من معرض أعمال بودا">
     </figure>
@@ -2463,6 +2473,7 @@ buildQuiz([2,4,4], 'quiz2Box', 'quizResult2');
   var folderTitle = document.getElementById('folderTitle');
   var folderCount = document.getElementById('folderCount');
   var folderNames = {
+    featured: '⭐ المميزة — أجمل شغلي',
     nature: '🌿 طبيعة ومناظر',
     night: '🌙 تصوير ليلي ونجوم',
     macro: '🔍 ماكرو وتفاصيل',
@@ -2478,8 +2489,12 @@ buildQuiz([2,4,4], 'quiz2Box', 'quizResult2');
   // the lightbox first, then the folder, and only then leaves the site.
   function openFolder(cat, fromHistory){
     var count = 0;
+    var FEATURED_KEYS = ['__IMG_145__','__IMG_028__','__IMG_111__','__IMG_116__','__IMG_159__','__IMG_006__'];
     items.forEach(function(it){
-      var match = it.getAttribute('data-cat') === cat;
+      var img = it.querySelector('img');
+      var match = cat === 'featured'
+        ? (it.getAttribute('data-cat') === 'featured' || FEATURED_KEYS.indexOf(img && img.getAttribute('data-imgkey')) !== -1)
+        : it.getAttribute('data-cat') === cat;
       it.classList.toggle('g-hide', !match);
       if(match) count++;
     });
