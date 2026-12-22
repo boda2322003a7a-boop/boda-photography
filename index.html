@@ -3061,14 +3061,8 @@ function $(id){return document.getElementById(id)}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> -->
 <script>
 (function(){
-  var key='boda-ar-lens-visits', counted=false;
-  try{ counted=sessionStorage.getItem('ar-lens-counted')==='1'; }catch(e){}
-  var url='https://countapi.mileshilliard.com/api/v1/'+(counted?'get':'hit')+'/'+key;
-  fetch(url).then(function(r){return r.json();}).then(function(d){
-    if(d && typeof d.value==='number'){
-      try{ sessionStorage.setItem('ar-lens-counted','1'); }catch(e){}
-    }
-  }).catch(function(){});
+  /* العدّ نفسه في install.js بعد التأكد إن الزائر مش الأدمن المسجل؛ هنا قراءة بس */
+  fetch('https://countapi.mileshilliard.com/api/v1/get/boda-ar-lens-visits').catch(function(){});
 })();
 </script>
 
@@ -3227,6 +3221,6 @@ function $(id){return document.getElementById(id)}
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="./install.js?v=1"></script>
+<script src="./install.js?v=2"></script>
 </body>
 </html>

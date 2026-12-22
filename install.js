@@ -64,11 +64,39 @@
   var todayKey='boda-ar-lens-visits-'+cairoDate();
   window.__adastiStats={todayKey:todayKey,installsKey:'boda-ar-lens-installs'};
   function hit(key){return fetch(COUNT+'hit/'+key).then(function(r){return r.json();}).catch(function(){});}
-  try{
-    if(sessionStorage.getItem('adasti-day-counted')!==todayKey){
-      hit(todayKey).then(function(){try{sessionStorage.setItem('adasti-day-counted',todayKey);}catch(e){}});
-    }
-  }catch(e){hit(todayKey);}
+  /* زيارات الأدمن (بودا) وهو مسجل دخول ما تتحسبش خالص، لا في عدّاد
+     النهاردة ولا في الإجمالي. بنتأكد من جلسة Supabase المحفوظة قبل أي عدّ. */
+  function isAdminVisit(){
+    var raw=null;
+    try{raw=localStorage.getItem('sb-tkvtnljpibhrqorcfawj-auth-token');}catch(e){}
+    if(!raw)return Promise.resolve(false);
+    var session=null;
+    try{session=JSON.parse(raw);}catch(e){}
+    var user=session&&(session.user||(session.currentSession&&session.currentSession.user));
+    var token=session&&(session.access_token||(session.currentSession&&session.currentSession.access_token));
+    if(!user||!user.id||!token)return Promise.resolve(true); /* جلسة مش مفهومة: ما نعدّش احتياطيًا */
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},3000):null;
+    return fetch('https://tkvtnljpibhrqorcfawj.supabase.co/rest/v1/profiles?id=eq.'+encodeURIComponent(user.id)+'&select=is_admin',{
+      headers:{apikey:'sb_publishable_9pzIwLBDn_D6fpGveIVVFg_fvSY5VPZ',Authorization:'Bearer '+token},
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){return r.ok?r.json():null;}).then(function(rows){
+      if(timer)clearTimeout(timer);
+      if(!rows)return true; /* معرفناش نتأكد وانت مسجل: ما نعدّش */
+      return !!(rows[0]&&rows[0].is_admin);
+    }).catch(function(){if(timer)clearTimeout(timer);return true;});
+  }
+  isAdminVisit().then(function(admin){
+    if(admin)return;
+    try{
+      if(sessionStorage.getItem('adasti-day-counted')!==todayKey){
+        hit(todayKey).then(function(){try{sessionStorage.setItem('adasti-day-counted',todayKey);}catch(e){}});
+      }
+      if(sessionStorage.getItem('ar-lens-counted')!=='1'){
+        hit('boda-ar-lens-visits').then(function(){try{sessionStorage.setItem('ar-lens-counted','1');}catch(e){}});
+      }
+    }catch(e){hit(todayKey);hit('boda-ar-lens-visits');}
+  });
   function countInstall(){
     try{
       if(localStorage.getItem('adasti-install-counted')==='1')return;
