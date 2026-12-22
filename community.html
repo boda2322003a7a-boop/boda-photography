@@ -33,6 +33,7 @@ dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080
 #editStage.selecting{touch-action:none;cursor:crosshair}
 #selBox{position:absolute;display:none;border:2px dashed #e8c98a;background:rgba(232,201,138,.10);box-shadow:0 0 0 9999px rgba(0,0,0,.28);pointer-events:none}
 #selBox.circle{border-radius:50%}
+#beforeBadge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.72);color:#e8c98a;border:1px solid #e8c98a;border-radius:99px;padding:2px 16px;font-weight:900;z-index:3;line-height:1.7}
 .shape-row{display:flex;gap:8px;margin:0 0 10px}
 .shape-btn{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(232,201,138,.4);color:#fae8c3;border-radius:999px;padding:10px 6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:15px}
 .shape-btn.on{background:#e8c98a;color:#08080a}
@@ -106,7 +107,7 @@ html{scroll-behavior:auto}
 <button class="shape-btn" type="button" data-shape="circle">⭕ دايرة</button>
 <button class="shape-btn" type="button" data-shape="rect">⬜ مربع</button>
 </div>
-<div id="editStage"><canvas id="editCanvas" aria-label="معاينة الصورة وانت بتعدّل عليها"></canvas><div id="selBox"></div></div>
+<div id="editStage"><canvas id="editCanvas" aria-label="معاينة الصورة وانت بتعدّل عليها. دوس مطولًا عشان تشوف قبل التعديل"></canvas><div id="selBox"></div><span id="beforeBadge" hidden>قبل</span></div>
 <p class="shape-hint" id="shapeHint">التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.</p>
 <button class="ghost-btn" id="clearSel" type="button" hidden>🧹 امسح التحديد</button>
 <label id="featherRow" hidden><span>نعومة الحواف <output id="oFeather">30</output></span><input id="sFeather" type="range" min="0" max="100" value="30" aria-label="نعومة حواف التحديد"></label>
@@ -497,7 +498,7 @@ $('#publishPost').addEventListener('click',async()=>{
 const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm:$('#sWarm'),feather:$('#sFeather')};
 const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm'),feather:$('#oFeather')};
 const editStage=$('#editStage'),editCanvas=$('#editCanvas'),selBox=$('#selBox');
-let editImage=null,editShape='all',selection=null,dragStart=null,dragMode=null,moveOffset=null,showOriginal=false,renderQueued=false;
+let editImage=null,editShape='all',selection=null,dragStart=null,dragMode=null,moveOffset=null,showOriginal=false,renderQueued=false,holdTimer=null,holdStartPt=null,prevSelection=null;
 function filterValue(){return `brightness(${sliders.bright.value}%) contrast(${sliders.contrast.value}%) saturate(${sliders.sat.value}%) sepia(${sliders.warm.value}%)`}
 function shapePath(ctx,w,h){
   const x=selection.x*w,y=selection.y*h,sw=selection.w*w,sh=selection.h*h;
@@ -531,6 +532,7 @@ function drawPreview(){
   const c=compositeCanvas(900);
   editCanvas.width=c.width;editCanvas.height=c.height;
   editCanvas.getContext('2d').drawImage(c,0,0);
+  document.querySelector('#beforeBadge').hidden=!showOriginal;
   updateSelBox();
 }
 function queuePreview(){
@@ -552,7 +554,7 @@ function setShape(shape){
   editStage.classList.toggle('selecting',shape!=='all');
   $('#clearSel').hidden=shape==='all';$('#featherRow').hidden=shape==='all';
   $('#shapeHint').textContent=shape==='all'
-    ?'التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.'
+    ?'التعديل شغال على الصورة كلها. دوس مطولًا على الصورة تشوف «قبل» وشيل صباعك ترجع لتعديلك. أو اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.'
     :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه لفوق أو لتحت أو لأي مكان، واسحب من برّه عشان ترسم من جديد. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
   queuePreview();
 }
@@ -572,7 +574,13 @@ function insideSelection(pt){
   return pt.x>=selection.x&&pt.x<=selection.x+selection.w&&pt.y>=selection.y&&pt.y<=selection.y+selection.h;
 }
 editStage.addEventListener('pointerdown',e=>{
-  if(editShape==='all'){showOriginal=true;queuePreview();return}
+  holdStartPt=stagePoint(e);prevSelection=selection?{...selection}:null;
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>{
+    if(prevSelection!==undefined&&editShape!=='all'){selection=prevSelection}
+    dragStart=null;dragMode=null;moveOffset=null;showOriginal=true;updateSelBox();queuePreview();
+  },420);
+  if(editShape==='all'){return}
   e.preventDefault();try{editStage.setPointerCapture(e.pointerId)}catch(err){}
   const pt=stagePoint(e);
   if(insideSelection(pt)){
@@ -586,6 +594,8 @@ editStage.addEventListener('pointerdown',e=>{
   }
 });
 editStage.addEventListener('pointermove',e=>{
+  const pt0=stagePoint(e);
+  if(holdStartPt&&Math.hypot(pt0.x-holdStartPt.x,pt0.y-holdStartPt.y)>0.03){clearTimeout(holdTimer);holdTimer=null}
   if(!dragStart||!dragMode)return;
   const pt=stagePoint(e);
   if(dragMode==='move'&&selection){
@@ -598,10 +608,12 @@ editStage.addEventListener('pointermove',e=>{
   updateSelBox();queuePreview();
 });
 function endDrag(){
+  clearTimeout(holdTimer);holdTimer=null;holdStartPt=null;
   if(dragMode==='draw'&&dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
   dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;editStage.style.cursor='';queuePreview();
 }
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>editStage.addEventListener(ev,endDrag));
+editStage.addEventListener('contextmenu',e=>e.preventDefault());
 function openEditor(post){
   if(!me){needLogin();return}
   if(!usernameChosen){needUsername();return}

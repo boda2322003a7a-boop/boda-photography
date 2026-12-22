@@ -21,6 +21,23 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 .tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
 .chat{max-height:320px;overflow:auto}.msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:85%}.me{background:#241a08;margin-inline-start:auto}.bot{background:#171106;border:1px solid var(--line)}
 .post{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0a05}.small{color:var(--muted);font-size:14px}
+
+.stage{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.before-badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.72);color:#ffd94d;border:1px solid var(--gold);border-radius:99px;padding:2px 16px;font-weight:900;z-index:3}
+.hold-hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tool-row .btn{padding:9px 14px;font-size:15px}
+.tool-row .btn:disabled{opacity:.38;cursor:default}
+.preset-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.preset-row button{flex:0 0 auto;background:#241a08;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.preset-row button.on{border-color:var(--gold);background:#3a2a08}
+.group-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.group-tabs button{flex:1;background:#0d0a05;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer;font-family:inherit}
+.group-tabs button.on{color:#171106;background:linear-gradient(180deg,#ffd94d,#df9f06);border-color:var(--gold)}
+.slider-row{margin-top:12px}
+.slider-row .lab{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}
+.slider-row output{color:var(--gold2);font-weight:900;min-width:44px;text-align:center;background:#241a08;border-radius:8px;padding:0 8px}
+.slider-row input{height:34px;margin:0}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./theme.css?v=7"><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=2"></script></head><body><div class="wrap">
 <a class="badge" href="index.html" style="text-decoration:none">← رجوع لعدستي</a>
 <h1>🎨 استوديو <em>التعديل</em></h1>
@@ -28,15 +45,27 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 <div class="tabs"><a class="btn" href="#studio">🎨 الاستوديو</a><a class="btn dark" href="#ai">🤖 المساعد</a></div>
 
 <section class="card" id="studio"><h2>🎨 عدّل صورتك هنا</h2>
-<p class="small">ارفع صورة وعدّلها على جهازك، من غير ما تترفع لأي سيرفر.</p>
+<p class="small">ارفع صورة وعدّلها على جهازك بجودة عالية، من غير ما تترفع لأي سيرفر.</p>
 <label class="btn" for="file" style="display:inline-block">📷 اختار صورة للتعديل</label>
 <input type="file" id="file" accept="image/*" style="display:block;margin:12px 0">
 <p class="preview-status" id="previewStatus">معاينة الصورة هتظهر هنا 👇 ارفع صورتك وعدّل عليها</p>
-<canvas id="cv" width="640" height="400" aria-label="معاينة الصورة أثناء التعديل"></canvas>
-<label>السطوع <input type="range" id="br" min="40" max="160" value="100"></label>
-<label>التباين <input type="range" id="ct" min="40" max="160" value="100"></label>
-<label>تشبع الألوان <input type="range" id="st" min="0" max="200" value="100"></label>
-<p><button class="btn dark" onclick="preset('gold')">ذهبي</button> <button class="btn dark" onclick="preset('bw')">أبيض وأسود</button> <button class="btn dark" onclick="preset('reset')">رجوع</button> <button class="btn" onclick="download()">تنزيل الصورة ⬇️</button></p>
+<div class="stage" id="stage">
+<canvas id="cv" width="640" height="400" aria-label="معاينة الصورة أثناء التعديل. دوس مطولًا عشان تشوف الصورة قبل التعديل"></canvas>
+<span class="before-badge" id="beforeBadge" hidden>قبل</span>
+</div>
+<p class="hold-hint">👆 دوس مطولًا على الصورة تشوف «قبل»، وشيل صباعك ترجع لتعديلك على طول.</p>
+<div class="tool-row">
+<button class="btn" id="autoBtn" type="button">✨ تحسين تلقائي</button>
+<button class="btn dark" id="undoBtn" type="button" disabled>↩️ تراجع</button>
+<button class="btn dark" id="redoBtn" type="button" disabled>↪️ إعادة</button>
+<button class="btn dark" id="rotateBtn" type="button">🔄 تدوير</button>
+<button class="btn dark" id="flipBtn" type="button">↔️ قلب</button>
+<button class="btn dark" id="resetBtn" type="button">🧹 تصفير</button>
+</div>
+<div class="preset-row" id="presetRow" role="group" aria-label="فلاتر جاهزة"></div>
+<div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات أدوات التعديل"></div>
+<div id="sliderPanels"></div>
+<p class="tool-row"><button class="btn" id="dlJpg" type="button">تنزيل JPG بجودة عالية ⬇️</button> <button class="btn dark" id="dlPng" type="button">تنزيل PNG</button></p>
 </section>
 
 <section class="card" id="ai"><h2>🤖 مساعد عدستي التجريبي</h2>
@@ -49,15 +78,256 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 <p class="small">عدستي: bodaya23.vercel.app · BODA Photography</p>
 </div>
 <script>
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let img=new Image(),loaded=false;
-function demo(){const g=ctx.createLinearGradient(0,0,0,400);g.addColorStop(0,'#2b1d05');g.addColorStop(.6,'#f5c542');g.addColorStop(1,'#171106');ctx.fillStyle=g;ctx.fillRect(0,0,640,400);ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(320,210,55,0,7);ctx.fill();ctx.fillStyle='#060503';ctx.fillRect(0,300,640,100);ctx.fillStyle='#ffd94d';ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText('ارفع صورتك وجرّب التعديل',320,360)}
-function draw(){if(!loaded){demo();return}ctx.filter=`brightness(${br.value}%) contrast(${ct.value}%) saturate(${st.value}%)`;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);ctx.filter='none'}
-const br=document.getElementById('br'),ct=document.getElementById('ct'),st=document.getElementById('st');
-[br,ct,st].forEach(e=>e.oninput=draw);
-let objectUrl='';
-document.getElementById('file').onchange=e=>{const f=e.target.files[0],status=document.getElementById('previewStatus');if(!f)return;status.textContent='بنجهّز معاينة صورتك…';img.onload=()=>{const m=3000,k=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.max(1,Math.round(img.naturalWidth*k));cv.height=Math.max(1,Math.round(img.naturalHeight*k));loaded=true;draw();status.textContent='دي صورتك 👇 حرّك السلايدرز وشوف التعديل على طول';cv.scrollIntoView({behavior:'smooth',block:'center'});if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=''};img.onerror=()=>{loaded=false;draw();status.textContent='الصورة دي ما اتفتحتش هنا. جرّب صورة JPG أو PNG من المعرض.'};if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);img.src=objectUrl};
-function preset(p){if(p=='gold'){br.value=108;ct.value=115;st.value=135}if(p=='bw'){br.value=105;ct.value=120;st.value=0}if(p=='reset'){br.value=ct.value=st.value=100}draw()}
-function download(){const a=document.createElement('a');a.download='adasti-edit.jpg';a.href=cv.toDataURL('image/jpeg',0.92);a.click()}function downloadPng(){const a=document.createElement('a');a.download='adasti-edit.png';a.href=cv.toDataURL();a.click()}draw();
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const stage=document.getElementById('stage'),beforeBadge=document.getElementById('beforeBadge');
+let img=new Image(),loaded=false,objectUrl='',showBefore=false,renderQueued=false;
+let rotation=0,flipped=false;
+const GROUPS=[
+ {id:'light',label:'💡 إضاءة',items:[
+  ['exposure','التعريض',-100,100],['brightness','السطوع',-100,100],['contrast','التباين',-100,100],
+  ['highlights','الإضاءات العالية',-100,100],['shadows','الظلال',-100,100],
+  ['whites','الأبيض',-100,100],['blacks','الأسود',-100,100]]},
+ {id:'color',label:'🌈 ألوان',items:[
+  ['saturation','تشبع الألوان',-100,100],['vibrance','حيوية الألوان',-100,100],
+  ['temperature','حرارة اللون',-100,100],['tint','الصبغة',-100,100]]},
+ {id:'detail',label:'🔍 تفاصيل',items:[
+  ['sharpness','الحدة',0,100],['clarity','الوضوح',0,100]]},
+ {id:'fx',label:'✨ تأثيرات',items:[
+  ['fade','بهتان',0,100],['vignette','تظليل الحواف',0,100],['grain','حبيبات فيلم',0,100]]}
+];
+const DEFAULTS={};GROUPS.forEach(g=>g.items.forEach(([k])=>DEFAULTS[k]=0));
+let S={...DEFAULTS};
+const PRESETS={
+ 'طبيعي':{},
+ 'ذهبي':{exposure:6,contrast:14,highlights:-12,shadows:14,saturation:16,vibrance:22,temperature:26,clarity:14,sharpness:18,vignette:14},
+ 'سينمائي':{contrast:22,highlights:-26,shadows:10,blacks:-14,saturation:-14,vibrance:8,temperature:-8,tint:6,clarity:20,fade:16,vignette:34,grain:14},
+ 'بورتريه':{exposure:8,brightness:5,contrast:6,highlights:-18,shadows:24,whites:8,saturation:6,vibrance:20,temperature:12,clarity:-6,sharpness:22,vignette:18},
+ 'غروب':{exposure:4,contrast:16,highlights:-20,shadows:12,saturation:24,vibrance:30,temperature:42,tint:10,clarity:16,sharpness:16,vignette:22},
+ 'أبيض وأسود':{contrast:24,highlights:-14,shadows:10,blacks:-18,saturation:-100,clarity:26,sharpness:24,vignette:26,grain:18}
+};
+const sliderEls={},outputEls={};
+const tabsEl=document.getElementById('groupTabs'),panelsEl=document.getElementById('sliderPanels');
+GROUPS.forEach((g,gi)=>{
+  const tab=document.createElement('button');tab.type='button';tab.textContent=g.label;tab.setAttribute('role','tab');
+  tab.className=gi===0?'on':'';tab.onclick=()=>{tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tab));
+    panelsEl.querySelectorAll('.panel').forEach((pn,i)=>pn.hidden=i!==gi)};
+  tabsEl.append(tab);
+  const panel=document.createElement('div');panel.className='panel';panel.hidden=gi!==0;
+  g.items.forEach(([key,label,min,max])=>{
+    const row=document.createElement('div');row.className='slider-row';
+    const lab=document.createElement('div');lab.className='lab';
+    const name=document.createElement('label');name.textContent=label;name.htmlFor='sl-'+key;name.style.margin=0;
+    const out=document.createElement('output');out.textContent='0';out.id='out-'+key;
+    lab.append(name,out);
+    const input=document.createElement('input');input.type='range';input.id='sl-'+key;
+    input.min=min;input.max=max;input.value=0;input.setAttribute('aria-label',label);
+    input.addEventListener('input',()=>{S[key]=Number(input.value);out.textContent=input.value;markPreset(null);queueRender()});
+    input.addEventListener('change',pushHistory);
+    sliderEls[key]=input;outputEls[key]=out;
+    row.append(lab,input);panel.append(row);
+  });
+  panelsEl.append(panel);
+});
+const presetRow=document.getElementById('presetRow');
+Object.keys(PRESETS).forEach(name=>{
+  const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.preset=name;
+  b.onclick=()=>{S={...DEFAULTS,...PRESETS[name]};syncSliders();markPreset(name);render();pushHistory()};
+  presetRow.append(b);
+});
+function markPreset(name){presetRow.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.preset===name))}
+function syncSliders(){for(const k in sliderEls){sliderEls[k].value=S[k];outputEls[k].textContent=S[k]}}
+/* ===== التاريخ: تراجع / إعادة ===== */
+let history=[],hIndex=-1;
+function snapshot(){return JSON.stringify({S,rotation,flipped})}
+function pushHistory(){
+  const snap=snapshot();
+  if(history[hIndex]===snap)return;
+  history=history.slice(0,hIndex+1);history.push(snap);
+  if(history.length>60)history.shift();
+  hIndex=history.length-1;syncHistoryBtns();
+}
+function syncHistoryBtns(){
+  document.getElementById('undoBtn').disabled=hIndex<=0;
+  document.getElementById('redoBtn').disabled=hIndex>=history.length-1;
+}
+function restore(snap){const o=JSON.parse(snap);S={...DEFAULTS,...o.S};rotation=o.rotation;flipped=o.flipped;syncSliders();markPreset(null);render();syncHistoryBtns()}
+document.getElementById('undoBtn').onclick=()=>{if(hIndex>0){hIndex--;restore(history[hIndex])}};
+document.getElementById('redoBtn').onclick=()=>{if(hIndex<history.length-1){hIndex++;restore(history[hIndex])}};
+document.getElementById('resetBtn').onclick=()=>{S={...DEFAULTS};rotation=0;flipped=false;syncSliders();markPreset('طبيعي');render();pushHistory()};
+document.getElementById('rotateBtn').onclick=()=>{rotation=(rotation+90)%360;render();pushHistory()};
+document.getElementById('flipBtn').onclick=()=>{flipped=!flipped;render();pushHistory()};
+/* ===== معالجة الصورة ===== */
+const clamp01=v=>v<0?0:v>1?1:v;
+const smooth=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t)};
+function orientedCanvas(maxSide){
+  const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+  const swap=rotation%180!==0;
+  const c=document.createElement('canvas');c.width=swap?h:w;c.height=swap?w:h;
+  const x=c.getContext('2d');
+  x.translate(c.width/2,c.height/2);x.rotate(rotation*Math.PI/180);if(flipped)x.scale(-1,1);
+  x.drawImage(img,-w/2,-h/2,w,h);
+  return c;
+}
+function processPixels(canvas){
+  const x=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  const id=x.getImageData(0,0,w,h),d=id.data;
+  const expF=Math.pow(2,S.exposure/100),bri=S.brightness/100*0.28;
+  const con=S.contrast*1.28,conF=(259*(con+255))/(255*(259-con));
+  const hi=S.highlights/100,sh=S.shadows/100,wh=S.whites/100,bl=S.blacks/100;
+  const satF=1+S.saturation/100,vib=S.vibrance/100;
+  const temp=S.temperature/100,tint=S.tint/100,fade=S.fade/100;
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    r*=expF;g*=expF;b*=expF;
+    r+=bri;g+=bri;b+=bri;
+    r=conF*(r-0.5)+0.5;g=conF*(g-0.5)+0.5;b=conF*(b-0.5)+0.5;
+    let lum=0.2126*r+0.7152*g+0.0722*b;
+    const tone=hi*0.22*smooth(0.5,1,lum)
+      +sh*0.34*(1-smooth(0,0.55,lum))*lum*(1-lum)*2
+      +wh*0.25*smooth(0.7,1,lum)
+      +bl*0.25*(1-smooth(0,0.3,lum));
+    r+=tone;g+=tone;b+=tone;
+    r+=temp*0.16;b-=temp*0.16;
+    r+=tint*0.07;b+=tint*0.07;g-=tint*0.10;
+    lum=0.2126*r+0.7152*g+0.0722*b;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    const f=satF*(1+vib*(1-(mx-mn)));
+    r=lum+(r-lum)*f;g=lum+(g-lum)*f;b=lum+(b-lum)*f;
+    if(fade>0){const k=1-fade*0.28,lift=fade*0.14;r=r*k+lift;g=g*k+lift;b=b*k+lift}
+    d[i]=clamp01(r)*255;d[i+1]=clamp01(g)*255;d[i+2]=clamp01(b)*255;
+  }
+  x.putImageData(id,0,0);
+}
+function unsharp(canvas,radius,amount,midtone){
+  if(amount<=0)return;
+  const w=canvas.width,h=canvas.height;
+  const blur=document.createElement('canvas');blur.width=w;blur.height=h;
+  const bx=blur.getContext('2d');bx.filter='blur('+radius+'px)';bx.drawImage(canvas,0,0);
+  const x=canvas.getContext('2d');
+  const id=x.getImageData(0,0,w,h),bd=bx.getImageData(0,0,w,h).data,d=id.data;
+  for(let i=0;i<d.length;i+=4){
+    let a=amount;
+    if(midtone){const lum=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255;a*=1-Math.abs(lum-0.5)*1.6;if(a<0)a=0}
+    d[i]+= (d[i]-bd[i])*a;d[i+1]+=(d[i+1]-bd[i+1])*a;d[i+2]+=(d[i+2]-bd[i+2])*a;
+  }
+  x.putImageData(id,0,0);
+}
+let grainTile=null;
+function applyFx(canvas){
+  const w=canvas.width,h=canvas.height,x=canvas.getContext('2d');
+  if(S.vignette>0){
+    const rad=Math.hypot(w,h)/2;
+    const gr=x.createRadialGradient(w/2,h/2,rad*0.42,w/2,h/2,rad);
+    gr.addColorStop(0,'rgba(0,0,0,0)');
+    gr.addColorStop(1,'rgba(0,0,0,'+(S.vignette/100*0.68)+')');
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+  }
+  if(S.grain>0){
+    if(!grainTile){
+      grainTile=document.createElement('canvas');grainTile.width=grainTile.height=160;
+      const gx=grainTile.getContext('2d'),gid=gx.createImageData(160,160);
+      for(let i=0;i<gid.data.length;i+=4){const v=Math.random()*255;gid.data[i]=gid.data[i+1]=gid.data[i+2]=v;gid.data[i+3]=255}
+      gx.putImageData(gid,0,0);
+    }
+    x.save();x.globalAlpha=S.grain/100*0.32;x.globalCompositeOperation='overlay';
+    x.fillStyle=x.createPattern(grainTile,'repeat');x.fillRect(0,0,w,h);x.restore();
+  }
+}
+function renderTo(maxSide){
+  const c=orientedCanvas(maxSide);
+  if(showBefore)return c;
+  processPixels(c);
+  const base=Math.max(c.width,c.height);
+  unsharp(c,Math.max(2,base/160),S.clarity/100*1.15,true);
+  unsharp(c,1,S.sharpness/100*1.5,false);
+  applyFx(c);
+  return c;
+}
+function demo(){
+  cv.width=640;cv.height=400;
+  const g=ctx.createLinearGradient(0,0,0,400);g.addColorStop(0,'#2b1d05');g.addColorStop(.6,'#f5c542');g.addColorStop(1,'#171106');
+  ctx.fillStyle=g;ctx.fillRect(0,0,640,400);ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(320,210,55,0,7);ctx.fill();
+  ctx.fillStyle='#060503';ctx.fillRect(0,300,640,100);ctx.fillStyle='#ffd94d';ctx.font='bold 28px sans-serif';ctx.textAlign='center';
+  ctx.fillText('ارفع صورتك وجرّب التعديل',320,360);
+}
+function render(){
+  if(!loaded){demo();return}
+  const c=renderTo(1000);
+  cv.width=c.width;cv.height=c.height;
+  ctx.drawImage(c,0,0);
+  beforeBadge.hidden=!showBefore;
+}
+function queueRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;render()})}
+/* ===== دوسة مطولة: قبل / بعد ===== */
+let holdTimer=null;
+function startHold(e){
+  if(!loaded)return;
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>{showBefore=true;render()},320);
+}
+function endHold(){
+  clearTimeout(holdTimer);holdTimer=null;
+  if(showBefore){showBefore=false;render()}
+}
+stage.addEventListener('pointerdown',startHold);
+['pointerup','pointercancel','pointerleave'].forEach(ev=>stage.addEventListener(ev,endHold));
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+/* ===== تحميل الصورة ===== */
+document.getElementById('file').onchange=e=>{
+  const f=e.target.files[0],status=document.getElementById('previewStatus');if(!f)return;
+  status.textContent='بنجهّز معاينة صورتك…';
+  img.onload=()=>{
+    loaded=true;S={...DEFAULTS};rotation=0;flipped=false;syncSliders();markPreset('طبيعي');
+    history=[];hIndex=-1;render();pushHistory();
+    status.textContent='دي صورتك 👇 حرّك السلايدرز، ودوس مطولًا على الصورة تشوف قبل التعديل';
+    cv.scrollIntoView({behavior:'smooth',block:'center'});
+    if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';
+  };
+  img.onerror=()=>{loaded=false;render();status.textContent='الصورة دي ما اتفتحتش هنا. جرّب صورة JPG أو PNG من المعرض.'};
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(f);img.src=objectUrl;
+};
+/* ===== تحسين تلقائي ===== */
+document.getElementById('autoBtn').onclick=()=>{
+  if(!loaded){document.getElementById('previewStatus').textContent='ارفع صورة الأول وبعدين دوس تحسين تلقائي ✨';return}
+  const c=orientedCanvas(220),x=c.getContext('2d');
+  const d=x.getImageData(0,0,c.width,c.height).data;
+  let sum=0,dark=0,bright=0,satSum=0,n=0;
+  for(let i=0;i<d.length;i+=16){
+    const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    const lum=0.2126*r+0.7152*g+0.0722*b;
+    sum+=lum;if(lum<0.08)dark++;if(lum>0.92)bright++;
+    satSum+=Math.max(r,g,b)-Math.min(r,g,b);n++;
+  }
+  const avg=sum/n,darkR=dark/n,brightR=bright/n,avgSat=satSum/n;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+  S={...DEFAULTS,
+    exposure:clamp((0.5-avg)*130,-45,55),
+    contrast:clamp(10+Math.abs(avg-0.5)*30,8,28),
+    highlights:brightR>0.04?clamp(-brightR*260,-45,-12):-10,
+    shadows:darkR>0.05?clamp(darkR*220,14,48):16,
+    whites:6,blacks:-8,
+    saturation:avgSat<0.16?16:6,
+    vibrance:avgSat<0.16?30:18,
+    clarity:16,sharpness:28,vignette:10};
+  syncSliders();markPreset(null);render();pushHistory();
+  document.getElementById('previewStatus').textContent='اتعمل تحسين تلقائي ✨ دوس مطولًا على الصورة تقارن قبل وبعد، وظبط السلايدرز على ذوقك';
+};
+/* ===== تنزيل بجودة عالية ===== */
+function downloadAs(type){
+  if(!loaded){document.getElementById('previewStatus').textContent='ارفع صورة الأول عشان تنزّلها ⬇️';return}
+  showBefore=false;beforeBadge.hidden=true;
+  const c=renderTo(3000);
+  const a=document.createElement('a');
+  a.download=type==='png'?'adasti-edit.png':'adasti-edit.jpg';
+  a.href=type==='png'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.95);
+  a.click();
+}
+document.getElementById('dlJpg').onclick=()=>downloadAs('jpg');
+document.getElementById('dlPng').onclick=()=>downloadAs('png');
+syncSliders();markPreset('طبيعي');render();
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const answers=[['عزل|خلفية|ضباب','قرّب من اللي بتصوره، وبعّده عن الخلفية، وافتح العدسة على أوسع فتحة. بالموبايل جرّب وضع البورتريه.'],['تعريض|مثلث','مثلث التعريض: فتحة العدسة، سرعة الغالق، والأيزو. غيّر واحد، ووازن بالباقيين.'],['ماكرو|قريب','قرّب على قد ما الموبايل يسمح، ثبّت إيدك، ودوس على النقطة عشان الفوكس يظبط.'],['ليل|نجوم','ثبّت الموبايل، أيزو عالي بحساب، وغالق بطيء. النجوم نقط من 15 لـ20 ثانية.'],['بورتريه','نور شباك جانبي، خلفية بعيدة، وفوكس على العين الأقرب للكاميرا.']];
 function ask(){const q=document.getElementById('q'),v=q.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${esc(v)}</div>`;let a='سؤال حلو! جرّب تسأل عن عزل الخلفية، التعريض، الماكرو، الليل، أو البورتريه، وهتلاقي الدرس كامل في عدستي.';for(const[k,t]of answers)if(new RegExp(k).test(v))a=t;chat.innerHTML+=`<div class="msg bot">${a}</div>`;q.value='';chat.scrollTop=9999}
