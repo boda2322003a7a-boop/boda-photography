@@ -1,5 +1,5 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v35';
+var CACHE = 'adasti-v36';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
  './offline.html','./community.html','./studio.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js','./install.js'
@@ -18,16 +18,17 @@ function themed(res){
  });
 }
 self.addEventListener('install',function(event){
- event.waitUntil(caches.open(CACHE).then(function(cache){return cache.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
+ event.waitUntil(caches.open(CACHE).then(function(cache){return cache.addAll(SHELL.map(function(u){return new Request(u,{cache:'reload'});}));}).then(function(){return self.skipWaiting();}));
 });
 self.addEventListener('activate',function(event){
  event.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.map(function(key){if(key!==CACHE)return caches.delete(key);}));}).then(function(){return self.clients.claim();}));
 });
+self.addEventListener('message',function(event){if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('fetch',function(event){
  var req=event.request;if(req.method!=='GET')return;
  var url=new URL(req.url);if(url.origin!==self.location.origin)return;
  if(req.mode==='navigate'){
-  event.respondWith(fetch(req).then(function(res){
+  event.respondWith(fetch(req,{cache:'no-store'}).then(function(res){
    if(res&&res.ok){var copy=res.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
    return themed(res);
   }).catch(function(){
@@ -38,12 +39,20 @@ self.addEventListener('fetch',function(event){
   }));
   return;
  }
- event.respondWith(caches.match(req).then(function(hit){
-  if(hit)return hit;
-  return fetch(req).then(function(res){
+ var isCode=/\.(?:js|css|html|webmanifest|json)$/.test(url.pathname)||['script','style','worker','manifest'].indexOf(req.destination)!==-1;
+ if(isCode){
+  event.respondWith(fetch(req,{cache:'no-store'}).then(function(res){
    if(res&&res.status===200){var copy=res.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
    return res;
-  });
+  }).catch(function(){return caches.match(req,{ignoreSearch:true});}));
+  return;
+ }
+ event.respondWith(caches.match(req).then(function(hit){
+  var net=fetch(req).then(function(res){
+   if(res&&res.status===200){var copy=res.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
+   return res;
+  }).catch(function(){return hit;});
+  return hit||net;
  }));
 });
 

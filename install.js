@@ -4,6 +4,40 @@
   var deferred = null;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+  /* ===== تحديث تلقائي: التطبيق المثبّت يجيب أحدث نسخة لوحده =====
+     فحص تحديث عند الفتح وعند الرجوع للتطبيق، تفعيل فوري للنسخة
+     الجديدة، وإعادة تحميل مرة واحدة بس عشان تظهر (من غير لوب). */
+  if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var swRefreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (!hadController || swRefreshing) return;
+      try {
+        var last = +sessionStorage.getItem('adasti-sw-reloaded') || 0;
+        if (Date.now() - last < 15000) return;
+        sessionStorage.setItem('adasti-sw-reloaded', String(Date.now()));
+      } catch(e){}
+      swRefreshing = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(reg){
+      function checkUpdate(){ reg.update().catch(function(){}); }
+      checkUpdate();
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkUpdate(); });
+      window.addEventListener('focus', checkUpdate);
+      setInterval(checkUpdate, 30*60*1000);
+      reg.addEventListener('updatefound', function(){
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function(){
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            nw.postMessage({type:'SKIP_WAITING'});
+          }
+        });
+      });
+    }).catch(function(){});
+  }
+
   var style = document.createElement('style');
   style.textContent =
     '.adasti-install-card{margin:16px auto;max-width:560px;text-align:center;background:linear-gradient(160deg,rgba(232,201,138,.16),rgba(10,20,40,.55));border:1.5px solid rgba(232,201,138,.65);border-radius:18px;padding:18px 16px;box-shadow:0 8px 26px rgba(0,0,0,.35)}'+
