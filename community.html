@@ -34,8 +34,8 @@ dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080
 #selBox{position:absolute;display:none;border:2px dashed #e8c98a;background:rgba(232,201,138,.10);box-shadow:0 0 0 9999px rgba(0,0,0,.28);pointer-events:none}
 #selBox.circle{border-radius:50%}
 #beforeBadge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.72);color:#e8c98a;border:1px solid #e8c98a;border-radius:99px;padding:2px 16px;font-weight:900;z-index:3;line-height:1.7}
-.shape-row{display:flex;gap:8px;margin:0 0 10px}
-.shape-btn{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(232,201,138,.4);color:#fae8c3;border-radius:999px;padding:10px 6px;font-family:inherit;font-weight:700;cursor:pointer;font-size:15px}
+.shape-row{display:flex;gap:6px;margin:0 0 10px}
+.shape-btn{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(232,201,138,.4);color:#fae8c3;border-radius:999px;padding:10px 2px;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
 .shape-btn.on{background:#e8c98a;color:#08080a}
 .shape-hint{margin:8px 0 0;color:#afbed7;font-size:13px;line-height:1.7}
 #clearSel{margin-top:8px;width:100%}
@@ -120,9 +120,10 @@ html{scroll-behavior:auto}
 </dialog>
 <dialog id="ed" aria-labelledby="editTitle">
 <h3 id="editTitle">عدّل على الصورة 🎨</h3>
-<p class="sub">اختار تعدّل الصورة كلها ولا جزء منها بس: ارسم دايرة أو مربع على الحتة اللي عاوزها، والسلايدرز هتشتغل جوّه التحديد بس.</p>
+<p class="sub">اختار تعدّل الصورة كلها ولا جزء منها بس: دوس دوستين على أي كائن (شخص، طائر، نبات، وردة…) وهيتحدد لوحده، أو ارسم دايرة أو مربع، والسلايدرز هتشتغل جوّه التحديد بس.</p>
 <div class="shape-row" role="group" aria-label="شكل منطقة التعديل">
 <button class="shape-btn on" type="button" data-shape="all">✨ الكل</button>
+<button class="shape-btn" type="button" data-shape="auto">🎯 تلقائي</button>
 <button class="shape-btn" type="button" data-shape="circle">⭕ دايرة</button>
 <button class="shape-btn" type="button" data-shape="rect">⬜ مربع</button>
 </div>
@@ -595,6 +596,8 @@ const sliders={bright:$('#sBright'),contrast:$('#sContrast'),sat:$('#sSat'),warm
 const outputs={bright:$('#oBright'),contrast:$('#oContrast'),sat:$('#oSat'),warm:$('#oWarm'),feather:$('#oFeather')};
 const editStage=$('#editStage'),editCanvas=$('#editCanvas'),selBox=$('#selBox');
 let editImage=null,editShape='all',selection=null,dragStart=null,dragMode=null,moveOffset=null,showOriginal=false,renderQueued=false,holdTimer=null,holdStartPt=null,prevSelection=null;
+let autoMask=null,autoBusy=false,lastTap={t:0,x:0,y:0},samKit=null,samLoading=null;
+function hasSelection(){return editShape==='auto'?!!autoMask:!!selection}
 function filterValue(){return `brightness(${sliders.bright.value}%) contrast(${sliders.contrast.value}%) saturate(${sliders.sat.value}%) sepia(${sliders.warm.value}%)`}
 function shapePath(ctx,w,h){
   const x=selection.x*w,y=selection.y*h,sw=selection.w*w,sh=selection.h*h;
@@ -614,11 +617,12 @@ function compositeCanvas(maxSide){
   const filtered=document.createElement('canvas');filtered.width=w;filtered.height=h;
   const fctx=filtered.getContext('2d');fctx.filter=filterValue();fctx.drawImage(editImage,0,0,w,h);
   if(editShape==='all'){ctx.drawImage(filtered,0,0);return out}
-  if(!selection)return out;
+  if(!hasSelection())return out;
   const mask=document.createElement('canvas');mask.width=w;mask.height=h;
   const mctx=mask.getContext('2d');
   const featherPx=Math.round((Number(sliders.feather.value)/100)*Math.min(w,h)*0.12);if(featherPx>0)mctx.filter='blur('+featherPx+'px)';
-  mctx.fillStyle='#fff';shapePath(mctx,w,h);mctx.fill();
+  if(editShape==='auto'){mctx.imageSmoothingEnabled=true;mctx.drawImage(autoMask,0,0,w,h)}
+  else{mctx.fillStyle='#fff';shapePath(mctx,w,h);mctx.fill()}
   fctx.globalCompositeOperation='destination-in';fctx.drawImage(mask,0,0);
   ctx.drawImage(filtered,0,0);
   return out;
@@ -627,7 +631,13 @@ function drawPreview(){
   if(!editImage)return;
   const c=compositeCanvas(900);
   editCanvas.width=c.width;editCanvas.height=c.height;
-  editCanvas.getContext('2d').drawImage(c,0,0);
+  const pctx=editCanvas.getContext('2d');pctx.drawImage(c,0,0);
+  if(editShape==='auto'&&autoMask&&!showOriginal){
+    const tint=document.createElement('canvas');tint.width=c.width;tint.height=c.height;
+    const tctx=tint.getContext('2d');tctx.drawImage(autoMask,0,0,c.width,c.height);
+    tctx.globalCompositeOperation='source-in';tctx.fillStyle='rgba(232,201,138,.38)';tctx.fillRect(0,0,c.width,c.height);
+    pctx.drawImage(tint,0,0);
+  }
   document.querySelector('#beforeBadge').hidden=!showOriginal;
   updateSelBox();
 }
@@ -636,7 +646,7 @@ function queuePreview(){
   requestAnimationFrame(()=>{renderQueued=false;drawPreview()});
 }
 function updateSelBox(){
-  if(editShape==='all'||!selection){selBox.style.display='none';return}
+  if(editShape==='all'||!selection||(editShape==='auto'&&!autoMask)){selBox.style.display='none';return}
   selBox.style.display='block';
   selBox.className=editShape==='circle'?'circle':'';
   selBox.style.left=(selection.x*100)+'%';selBox.style.top=(selection.y*100)+'%';
@@ -650,12 +660,152 @@ function setShape(shape){
   editStage.classList.toggle('selecting',shape!=='all');
   $('#clearSel').hidden=shape==='all';$('#featherRow').hidden=shape==='all';
   $('#shapeHint').textContent=shape==='all'
-    ?'التعديل شغال على الصورة كلها. دوس مطولًا على الصورة تشوف «قبل» وشيل صباعك ترجع لتعديلك. أو اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.'
-    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه لفوق أو لتحت أو لأي مكان، واسحب من برّه عشان ترسم من جديد. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
+    ?'التعديل شغال على الصورة كلها. دوس دوستين على أي كائن (شخص، طائر، نبات…) وهيتحدد لوحده وتعدّل عليه بس. ودوس مطولًا تشوف «قبل». أو اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله.'
+    :shape==='auto'
+    ?'دوس دوستين على الكائن اللي عاوز تعدّله (شخص، طائر، نبات، وردة…) وهيتحدد حواليه لوحده بالدهبي، والسلايدرز هتشتغل جوّه التحديد بس. دوس على كائن تاني عشان تنقل التحديد، وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف. أول مرة ممكن ياخد وقت على ما يجهّز التحديد الذكي.'
+    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه، واسحب من برّه عشان ترسم من جديد. أو دوس دوستين على أي كائن وهيتحدد تلقائيًا. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
   queuePreview();
 }
 document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.shape)));
-$('#clearSel').addEventListener('click',()=>{selection=null;queuePreview();toast('اتمسح التحديد، ارسم واحد جديد أو اختار «الكل»')});
+$('#clearSel').addEventListener('click',()=>{selection=null;autoMask=null;queuePreview();toast(editShape==='auto'?'اتمسح التحديد، دوس دوستين على الكائن من جديد':'اتمسح التحديد، ارسم واحد جديد أو اختار «الكل»')});
+/* ===== التحديد التلقائي: دوستين على الكائن =====
+   الأساسي: نموذج SlimSAM بيشتغل في المتصفح نفسه (بيتحمّل أول مرة بس وبيتخزن).
+   لو النموذج فشل أو النت ضعيف: تحديد ذكي بالألوان والحواف كبديل فوري. */
+function maskBBox(maskCanvas){
+  const w=maskCanvas.width,h=maskCanvas.height;
+  const d=maskCanvas.getContext('2d').getImageData(0,0,w,h).data;
+  let x0=w,y0=h,x1=-1,y1=-1,count=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(d[(y*w+x)*4+3]>40){count++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;
+  return{box:{x:x0/w,y:y0/h,w:(x1-x0+1)/w,h:(y1-y0+1)/h},area:count/(w*h)};
+}
+function finishAutoMask(maskCanvas,how){
+  const info=maskBBox(maskCanvas);
+  if(!info||info.area<0.0015||info.area>0.92)return false;
+  autoMask=maskCanvas;selection=info.box;
+  if(editShape!=='auto')setShape('auto');else queuePreview();
+  toast('اتحدد الكائن لوحده 🎯 حرّك السلايدرز والتعديل هيبقى جوّه التحديد بس'+(how==='color'?' (تحديد بالألوان، لو مش دقيق جرّب الدايرة)':''));
+  return true;
+}
+async function loadSam(){
+  if(samKit)return samKit;
+  if(!samLoading){
+    samLoading=(async()=>{
+      const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+      T.env.allowLocalModels=false;
+      const progress=p=>{
+        if(p&&p.status==='progress'&&p.total>0){
+          $('#shapeHint').textContent='بيجهّز التحديد الذكي أول مرة… '+Math.round(p.loaded/p.total*100)+'% (بعد كده هيبقى أسرع)';
+        }
+      };
+      const model=await T.SamModel.from_pretrained('Xenova/slimsam-50-uniform',{dtype:'q8',progress_callback:progress});
+      const processor=await T.AutoProcessor.from_pretrained('Xenova/slimsam-50-uniform');
+      samKit={T,model,processor};return samKit;
+    })().catch(e=>{samLoading=null;throw e});
+  }
+  return samLoading;
+}
+async function samSelect(pt){
+  const{T,model,processor}=await loadSam();
+  const scale=Math.min(1,1024/Math.max(editImage.naturalWidth,editImage.naturalHeight));
+  const w=Math.round(editImage.naturalWidth*scale),h=Math.round(editImage.naturalHeight*scale);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(editImage,0,0,w,h);
+  const raw=await T.RawImage.read(c.toDataURL('image/jpeg',.92));
+  const inputs=await processor(raw,{input_points:[[[pt.x*w,pt.y*h]]]});
+  const outputs=await model(inputs);
+  const masks=await processor.post_process_masks(outputs.pred_masks,inputs.original_sizes,inputs.reshaped_input_sizes);
+  const m=masks[0],dims=m.dims; /* [3,H,W] */
+  const scores=Array.from(outputs.iou_scores.data);
+  const H=dims[dims.length-2],W=dims[dims.length-1];
+  const px=Math.min(W-1,Math.floor(pt.x*W)),py=Math.min(H-1,Math.floor(pt.y*H));
+  let best=-1,bestScore=-1;
+  for(let i=0;i<dims[dims.length-3];i++){
+    const off=i*W*H;let count=0;
+    for(let j=0;j<W*H;j++)if(m.data[off+j]>0)count++;
+    const area=count/(W*H),contains=m.data[off+py*W+px]>0;
+    if(!contains||area<0.0015||area>0.92)continue;
+    const score=(scores[i]||0)-Math.max(0,area-0.65);
+    if(score>bestScore){bestScore=score;best=i}
+  }
+  if(best<0)return false;
+  const mask=document.createElement('canvas');mask.width=W;mask.height=H;
+  const mctx=mask.getContext('2d'),img=mctx.createImageData(W,H),off=best*W*H;
+  for(let j=0;j<W*H;j++){if(m.data[off+j]>0){img.data[j*4]=255;img.data[j*4+1]=255;img.data[j*4+2]=255;img.data[j*4+3]=255}}
+  mctx.putImageData(img,0,0);
+  return finishAutoMask(mask,'sam');
+}
+/* بديل فوري: نمو منطقة بالألوان مع حاجز حواف، تنضيف وملء ثقوب */
+function colorSelect(pt){
+  const scale=Math.min(1,320/Math.max(editImage.naturalWidth,editImage.naturalHeight));
+  const w=Math.max(8,Math.round(editImage.naturalWidth*scale)),h=Math.max(8,Math.round(editImage.naturalHeight*scale));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d');ctx.filter='blur(1px)';ctx.drawImage(editImage,0,0,w,h);
+  const d=ctx.getImageData(0,0,w,h).data;
+  const sx=Math.min(w-1,Math.floor(pt.x*w)),sy=Math.min(h-1,Math.floor(pt.y*h));
+  let sr=0,sg=0,sb=0,sn=0;
+  for(let y=Math.max(0,sy-2);y<=Math.min(h-1,sy+2);y++)for(let x=Math.max(0,sx-2);x<=Math.min(w-1,sx+2);x++){const i=(y*w+x)*4;sr+=d[i];sg+=d[i+1];sb+=d[i+2];sn++}
+  sr/=sn;sg/=sn;sb/=sn;
+  const dist=(i,r,g,b)=>{const dr=d[i]-r,dg=d[i+1]-g,db=d[i+2]-b;return Math.sqrt(dr*dr*0.30+dg*dg*0.59+db*db*0.11)*1.9};
+  function grow(tol){
+    const seen=new Uint8Array(w*h),stack=[sy*w+sx];seen[sy*w+sx]=1;let count=0;
+    while(stack.length){
+      const p=stack.pop();count++;
+      const x=p%w,y=(p/w)|0,pi=p*4;
+      const nb=[[x+1,y],[x-1,y],[x,y+1],[x,y-1],[x+1,y+1],[x-1,y-1],[x+1,y-1],[x-1,y+1]];
+      for(const[nx,ny]of nb){
+        if(nx<0||ny<0||nx>=w||ny>=h)continue;
+        const np=ny*w+nx;if(seen[np])continue;
+        const ni=np*4;
+        if(dist(ni,sr,sg,sb)<tol&&dist(ni,d[pi],d[pi+1],d[pi+2])<34){seen[np]=1;stack.push(np)}
+      }
+    }
+    return{seen,count};
+  }
+  let r=grow(46);
+  if(r.count/(w*h)>0.55)r=grow(30);
+  if(r.count/(w*h)<0.003)r=grow(68);
+  if(r.count/(w*h)<0.0015||r.count/(w*h)>0.85)return false;
+  let seen=r.seen;
+  /* إغلاق صغير: توسيع ثم تضييق */
+  const morph=(src,dilate)=>{const out=new Uint8Array(w*h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=dilate?0:1;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy;
+        const s=(nx<0||ny<0||nx>=w||ny>=h)?0:src[ny*w+nx];
+        if(dilate&&s)v=1;if(!dilate&&!s)v=0}
+      out[y*w+x]=v}
+    return out};
+  seen=morph(morph(seen,true),false);
+  /* ملء الثقوب جوّه الكائن */
+  const bg=new Uint8Array(w*h),st=[];
+  for(let x=0;x<w;x++){st.push(x,(h-1)*w+x)}for(let y=0;y<h;y++){st.push(y*w,y*w+w-1)}
+  while(st.length){const p=st.pop();if(bg[p]||seen[p])continue;bg[p]=1;
+    const x=p%w,y=(p/w)|0;
+    if(x>0)st.push(p-1);if(x<w-1)st.push(p+1);if(y>0)st.push(p-w);if(y<h-1)st.push(p+w)}
+  const mask=document.createElement('canvas');mask.width=w;mask.height=h;
+  const mctx=mask.getContext('2d'),img=mctx.createImageData(w,h);
+  for(let j=0;j<w*h;j++){if(seen[j]||!bg[j]){img.data[j*4]=255;img.data[j*4+1]=255;img.data[j*4+2]=255;img.data[j*4+3]=255}}
+  mctx.putImageData(img,0,0);
+  return finishAutoMask(mask,'color');
+}
+async function autoSelect(pt){
+  if(autoBusy||!editImage||!editImage.naturalWidth)return;
+  autoBusy=true;showOriginal=false;clearTimeout(holdTimer);
+  $('#shapeHint').textContent='جاري تحديد الكائن اللي دوست عليه…';
+  try{
+    const ok=await Promise.race([
+      samSelect(pt),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error('sam-timeout')),120000))
+    ]);
+    if(!ok&&!colorSelect(pt))toast('معرفناش نحدد الكائن ده تلقائيًا، جرّب تدوس في نصّه أو ارسم دايرة حواليه');
+  }catch(e){
+    try{if(!colorSelect(pt))toast('التحديد الذكي مش متاح دلوقتي، جرّب الدايرة أو المربع')}
+    catch(e2){toast('التحديد الذكي مش متاح دلوقتي، جرّب الدايرة أو المربع')}
+  }finally{
+    autoBusy=false;
+    if(editShape==='auto')setShape('auto');
+  }
+}
 function stagePoint(e){
   const r=editCanvas.getBoundingClientRect();
   return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
@@ -669,14 +819,19 @@ function insideSelection(pt){
   }
   return pt.x>=selection.x&&pt.x<=selection.x+selection.w&&pt.y>=selection.y&&pt.y<=selection.y+selection.h;
 }
+let downStamp=0;
 editStage.addEventListener('pointerdown',e=>{
-  holdStartPt=stagePoint(e);prevSelection=selection?{...selection}:null;
+  holdStartPt=stagePoint(e);prevSelection=selection?{...selection}:null;downStamp=Date.now();
+  const now=Date.now(),pt0=holdStartPt;
+  const isDouble=now-lastTap.t<420&&Math.hypot(pt0.x-lastTap.x,pt0.y-lastTap.y)<0.09;
+  lastTap={t:now,x:pt0.x,y:pt0.y};
   clearTimeout(holdTimer);
+  if(isDouble){lastTap.t=0;e.preventDefault();autoSelect(pt0);return}
   holdTimer=setTimeout(()=>{
-    if(prevSelection!==undefined&&editShape!=='all'){selection=prevSelection}
+    if(prevSelection!==undefined&&editShape!=='all'&&editShape!=='auto'){selection=prevSelection}
     dragStart=null;dragMode=null;moveOffset=null;showOriginal=true;updateSelBox();queuePreview();
   },420);
-  if(editShape==='all'){return}
+  if(editShape==='all'||editShape==='auto'){return}
   e.preventDefault();try{editStage.setPointerCapture(e.pointerId)}catch(err){}
   const pt=stagePoint(e);
   if(insideSelection(pt)){
@@ -703,9 +858,12 @@ editStage.addEventListener('pointermove',e=>{
   }
   updateSelBox();queuePreview();
 });
-function endDrag(){
-  clearTimeout(holdTimer);holdTimer=null;holdStartPt=null;
-  if(dragMode==='draw'&&dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
+function endDrag(e){
+  clearTimeout(holdTimer);holdTimer=null;
+  const wasTap=holdStartPt&&e&&e.type==='pointerup'&&Date.now()-downStamp<320&&Math.hypot(stagePoint(e).x-holdStartPt.x,stagePoint(e).y-holdStartPt.y)<0.03;
+  const tapPt=holdStartPt;holdStartPt=null;
+  if(editShape==='auto'&&wasTap&&!showOriginal){autoSelect(tapPt)}
+  if(dragMode==='draw'&&dragStart&&selection&&(selection.w<0.02||selection.h<0.02)){selection=null;if(!wasTap)toast('التحديد صغير قوي، اسحب على جزء أكبر من الصورة')}
   dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;editStage.style.cursor='';queuePreview();
 }
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>editStage.addEventListener(ev,endDrag));
@@ -716,7 +874,7 @@ function openEditor(post){
   currentPost=post;
   sliders.bright.value=100;sliders.contrast.value=100;sliders.sat.value=100;sliders.warm.value=0;sliders.feather.value=30;
   $('#editCaption').value='';
-  selection=null;dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;setShape('all');applyLive();
+  selection=null;autoMask=null;dragStart=null;dragMode=null;moveOffset=null;showOriginal=false;setShape('all');applyLive();
   editImage=new Image();editImage.crossOrigin='anonymous';
   editImage.onload=()=>drawPreview();
   editImage.onerror=()=>toast('معرفناش نحمّل الصورة للتعديل، جرّب تاني');
@@ -732,7 +890,7 @@ async function renderEditedBlob(){
 }
 $('#publishEdit').addEventListener('click',async()=>{
   if(!currentPost||!me)return;
-  if(editShape!=='all'&&!selection){toast('ارسم '+(editShape==='circle'?'الدايرة':'المربع')+' على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
+  if(editShape!=='all'&&!hasSelection()){toast(editShape==='auto'?'دوس دوستين على الكائن اللي عاوز تعدّله الأول، أو اختار «الكل»':'ارسم '+(editShape==='circle'?'الدايرة':'المربع')+' على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
   const btn=$('#publishEdit');btn.disabled=true;btn.textContent='بننشر التعديل…';
   try{
     const path=await uploadImage(await renderEditedBlob());
@@ -749,7 +907,7 @@ $('#publishEdit').addEventListener('click',async()=>{
   finally{btn.disabled=false;btn.textContent='انشر التعديل كتعليق'}
 });
 $('#downloadEdit').addEventListener('click',async()=>{
-  if(editShape!=='all'&&!selection){toast('ارسم التحديد على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
+  if(editShape!=='all'&&!hasSelection()){toast(editShape==='auto'?'دوس دوستين على الكائن اللي عاوز تعدّله الأول، أو اختار «الكل»':'ارسم التحديد على الجزء اللي عاوز تعدّله الأول، أو اختار «الكل»');return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(await renderEditedBlob());a.download='adasti-edited.jpg';a.click();toast('نسختك المعدّلة نزلت')}
   catch(e){toast('معرفناش ننزّل الصورة، جرّب تاني')}
 });
