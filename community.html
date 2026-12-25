@@ -424,7 +424,7 @@ function commentNode(c,postId){
       form.append(input,send,cancel);body.append(form);input.focus();
     };
     actions.append(replyBtn);
-    if(me&&me.id===c.author_id){
+    if(me&&(me.id===c.author_id||isAdmin)){
     const editBtn=el('button',null,'✏️ عدّل');editBtn.type='button';editBtn.setAttribute('aria-label','عدّل تعليقك');
     const delBtn=el('button','del','🗑️ امسح');delBtn.type='button';delBtn.setAttribute('aria-label','امسح تعليقك');
     editBtn.onclick=()=>{
@@ -462,11 +462,12 @@ function commentNode(c,postId){
       if(!confirm('تمسح تعليقك ده؟ مش هتعرف ترجّعه بعد كده.'))return;
       delBtn.disabled=true;editBtn.disabled=true;
       const {data,error}=await sb.from('comments').delete()
-        .eq('id',c.id).eq('author_id',me.id).select('id');
+        .eq('id',c.id).select('id');
+      if(!error&&data&&data.length&&c.edited_image_path)await sb.storage.from('community').remove([c.edited_image_path]);
       if(error||!data||!data.length){delBtn.disabled=false;editBtn.disabled=false;toast('معرفناش نمسح التعليق دلوقتي، جرّب تاني');return}
       syncCommentCache(c,true);wrap.remove();toast(c.parent_id?'اتمسح ردك':'اتمسح تعليقك');
     };
-    actions.append(editBtn,delBtn);
+    if(me.id===c.author_id)actions.append(editBtn);actions.append(delBtn);
     }
     body.append(actions);
   }
@@ -487,9 +488,31 @@ function postNode(p){
     const fb=el('button','follow-btn'+(myFollows.has(p.author_id)?' on':''),myFollows.has(p.author_id)?'بتتابعه ✓':'تابع');
     fb.type='button';fb.dataset.follow=p.author_id;head.append(fb);
   }
-  if(me&&me.id===p.author_id){
-    const del=el('button','dots','🗑️');del.type='button';del.title='امسح منشورك';del.setAttribute('aria-label','امسح منشورك');
-    del.onclick=async()=>{if(!confirm('تمسح المنشور ده؟'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);if(error)toast('معرفناش نمسح، جرّب تاني');else{post.remove();toast('اتمسح المنشور')}};
+  if(me&&me.id!==p.author_id){
+    const rep=el('button','dots','🚩');rep.type='button';rep.title='إبلاغ عن المنشور';rep.setAttribute('aria-label','إبلاغ عن المنشور');
+    rep.onclick=async()=>{
+      const reason=prompt('سبب الإبلاغ؟ (اختياري)');if(reason===null)return;
+      rep.disabled=true;
+      const {error}=await sb.from('reports').insert({post_id:p.id,reporter_id:me.id,reason:(reason||'').slice(0,300)});
+      rep.disabled=false;
+      toast(error?'الإبلاغ لسه بيجهز، جرّب تاني بعد شوية':'وصل إبلاغك للإدارة 🚩 شكرًا');
+    };
+    head.append(rep);
+  }
+  if(me&&(me.id===p.author_id||isAdmin)){
+    const del=el('button','dots','🗑️');del.type='button';
+    del.title=me.id===p.author_id?'امسح منشورك':'امسح المنشور (أدمن)';
+    del.setAttribute('aria-label',del.title);
+    del.onclick=async()=>{
+      if(!confirm('تمسح المنشور ده؟ صورته هتتمسح من التخزين كمان.'))return;
+      del.disabled=true;
+      const paths=[p.image_path,...(p.comments||[]).map(c=>c.edited_image_path)].filter(Boolean);
+      const {data,error}=await sb.from('posts').delete().eq('id',p.id).select('id');
+      if(error||!data||!data.length){del.disabled=false;toast('معرفناش نمسح، جرّب تاني');return}
+      let imgMsg='';
+      if(paths.length){const {error:se}=await sb.storage.from('community').remove(paths);if(se)imgMsg=' (الصورة لسه في التخزين)';}
+      allPosts=allPosts.filter(x=>x.id!==p.id);post.remove();toast('اتمسح المنشور'+imgMsg);
+    };
     head.append(del);
   }
   const img=el('img','post-photo');img.src=publicUrl(p.image_path);img.alt=p.caption||'صورة منشورة في مجتمع عدستي';img.loading='lazy';

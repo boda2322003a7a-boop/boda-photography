@@ -10,7 +10,7 @@ create table if not exists public.notifications (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,   -- اللي هيوصله الإشعار
   actor_id uuid references public.profiles(id) on delete set null,          -- اللي عمل الحدث
-  type text not null check (type in ('new_user','new_post','comment','edit','like')),
+  type text not null check (type in ('new_user','new_post','comment','reply','edit','like','follow')),
   post_id uuid references public.posts(id) on delete cascade,
   comment_id uuid references public.comments(id) on delete cascade,
   title text not null default 'عدستي 📸',
@@ -136,14 +136,33 @@ create trigger on_post_created_notify
   after insert on public.posts
   for each row execute function public.notify_new_post();
 
--- 4) تعليق أو تعديل -> إشعار لصاحب المنشور
+-- 4) تعليق أو رد أو تعديل -> إشعار (نسخة الردود: إعادة تشغيل الملف ما تبوّظش الردود)
+alter table public.comments add column if not exists parent_id uuid references public.comments(id) on delete cascade;
 create or replace function public.notify_comment()
 returns trigger language plpgsql security definer set search_path = public as $$
-declare actor_name text; owner_id uuid;
+declare actor_name text; owner_id uuid; parent_author uuid;
 begin
   select author_id into owner_id from public.posts where id = new.post_id;
-  if owner_id is null or owner_id = new.author_id then return new; end if;
   select display_name into actor_name from public.profiles where id = new.author_id;
+  if new.parent_id is not null then
+    select author_id into parent_author from public.comments where id = new.parent_id;
+    if parent_author is not null and parent_author <> new.author_id then
+      insert into public.notifications (user_id, actor_id, type, post_id, comment_id, title, body)
+      values (parent_author, new.author_id, 'reply', new.post_id, new.id,
+        'رد جديد على تعليقك ↩️',
+        coalesce(actor_name,'مصور') || ' رد على تعليقك'
+        || case when coalesce(trim(new.body),'') <> '' then ': ' || left(trim(new.body), 80) else '' end);
+    end if;
+    if owner_id is not null and owner_id <> new.author_id and owner_id is distinct from parent_author then
+      insert into public.notifications (user_id, actor_id, type, post_id, comment_id, title, body)
+      values (owner_id, new.author_id, 'comment', new.post_id, new.id,
+        'تعليق جديد على صورتك 💬',
+        coalesce(actor_name,'مصور') || ' علّق على صورتك'
+        || case when coalesce(trim(new.body),'') <> '' then ': ' || left(trim(new.body), 80) else '' end);
+    end if;
+    return new;
+  end if;
+  if owner_id is null or owner_id = new.author_id then return new; end if;
   insert into public.notifications (user_id, actor_id, type, post_id, comment_id, title, body)
   values (
     owner_id, new.author_id,
@@ -215,7 +234,7 @@ grant insert, delete on public.follows to authenticated;
 -- نوع إشعار المتابعة
 alter table public.notifications drop constraint if exists notifications_type_check;
 alter table public.notifications add constraint notifications_type_check
-  check (type in ('new_user','new_post','comment','edit','like','follow'));
+  check (type in ('new_user','new_post','comment','reply','edit','like','follow'));
 
 create or replace function public.notify_follow()
 returns trigger language plpgsql security definer set search_path = public as $$
