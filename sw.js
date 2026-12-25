@@ -1,5 +1,5 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v40';
+var CACHE = 'adasti-v41';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
  './offline.html','./community.html','./studio.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js','./install.js'
