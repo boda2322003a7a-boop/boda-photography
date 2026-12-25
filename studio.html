@@ -51,7 +51,7 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 <section class="card" id="studio"><h2>🎨 عدّل صورتك هنا</h2>
 <p class="small">ارفع صورة وعدّلها على جهازك بجودة عالية، من غير ما تترفع لأي سيرفر.</p>
 <label class="btn" for="file" style="display:inline-block">📷 اختار صورة للتعديل</label>
-<input type="file" id="file" accept="image/*" style="display:block;margin:12px 0">
+<input type="file" id="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" aria-label="اختار صورة للتعديل">
 <p class="preview-status" id="previewStatus">معاينة الصورة هتظهر هنا 👇 ارفع صورتك وعدّل عليها</p>
 <div class="stage" id="stage">
 <canvas id="cv" width="640" height="400" aria-label="معاينة الصورة أثناء التعديل. دوس مطولًا عشان تشوف الصورة قبل التعديل"></canvas>
