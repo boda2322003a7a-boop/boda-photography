@@ -282,7 +282,7 @@ function renderAuth(){
   }else{
     const input=el('input');input.id='authEmail';input.type='email';input.placeholder='إيميلك عشان تسجل دخول';input.autocomplete='email';
     const btn=el('button','gold-btn','ابعتلي كود الدخول');btn.type='button';
-    const code=el('input');code.id='authCode';code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=6;code.placeholder='اكتب الكود اللي وصلك في الإيميل (6 أرقام)';code.style.display='none';
+    const code=el('input');code.id='authCode';code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=8;code.placeholder='اكتب الكود اللي وصلك في الإيميل (8 أرقام)';code.style.display='none';
     const verify=el('button','gold-btn','سجّل دخول بالكود');verify.type='button';verify.style.display='none';
     let sentEmail='';
     const PKEY='adasti-pending-otp';
@@ -305,7 +305,7 @@ function renderAuth(){
       toast('افتح إيميلك وانسخ الكود، وارجع هنا هتلاقي خانة الكود مستنياك');
     };
     verify.onclick=async()=>{
-      const token=code.value.trim();if(!/^\d{6}$/.test(token)){toast('اكتب الكود الـ6 أرقام زي ما وصلك');code.focus();return}
+      const token=code.value.trim();if(!/^\d{6,8}$/.test(token)){toast('اكتب الكود كامل زي ما وصلك في الإيميل');code.focus();return}
       verify.disabled=true;verify.textContent='بنأكد…';
       const {error}=await sb.auth.verifyOtp({email:sentEmail||input.value.trim(),token,type:'email'});
       verify.disabled=false;verify.textContent='سجّل دخول بالكود';
