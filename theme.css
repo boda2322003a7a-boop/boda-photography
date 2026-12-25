@@ -294,3 +294,11 @@ body{overscroll-behavior-y:contain}
 #types,#more,#editing,#cheatsheet,#mistakes,#plan,#quiz,#quiz2,#faq,#gallery,#service{
  content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Unified bottom nav 2026-12-25: community-page style on every tab ===== */
+body{padding-bottom:82px!important}
+.bottom-nav{position:fixed!important;bottom:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(480px,100%)!important;margin:0!important;display:flex!important;justify-content:space-around!important;gap:0!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(5,5,8,.92)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;border:0!important;border-top:1px solid rgba(232,201,138,.4)!important;border-radius:0!important;box-shadow:none!important;z-index:90!important;box-sizing:border-box!important}
+.bottom-nav>a,.bottom-nav>button{flex:1 1 0!important;min-width:0!important;display:block!important;text-align:center!important;text-decoration:none!important;color:#c4d0da!important;font-family:'El Messiri',sans-serif!important;font-size:20px!important;font-weight:400!important;line-height:1.35!important;letter-spacing:0!important;padding:2px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:14px!important;min-height:0!important;cursor:pointer;box-sizing:border-box!important;white-space:nowrap!important}
+.bottom-nav>a small,.bottom-nav>button small{display:block!important;font-size:11px!important;line-height:1.35!important;text-align:center!important;color:inherit!important;font-weight:400!important}
+.bottom-nav .studio-cta{color:#c4d0da!important;background:none!important;box-shadow:none!important}
+.bottom-nav>a.active,.bottom-nav>button.active,.bottom-nav>a.on,.bottom-nav>button.on{color:#e8c98a!important;background:rgba(232,201,138,.14)!important;border-radius:14px!important;box-shadow:none!important}

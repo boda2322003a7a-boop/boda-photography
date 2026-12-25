@@ -1,5 +1,5 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v42';
+var CACHE = 'adasti-v43';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
  './offline.html','./community.html','./studio.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js','./install.js'
@@ -10,7 +10,7 @@ function themed(res){
  if(type.indexOf('text/html')===-1) return res;
  return res.clone().text().then(function(html){
   if(html.indexOf('theme.css')===-1){
-   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=7"></head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=8"></head>');
   }
   var headers=new Headers(res.headers);
   headers.delete('content-length');headers.delete('content-encoding');

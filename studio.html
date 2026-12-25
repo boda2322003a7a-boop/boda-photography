@@ -42,7 +42,7 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:14px;bo
 .slider-scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:12px;margin-top:-4px}
 .slider-scale b{color:var(--gold2)}
 .slider-row input{height:34px;margin:0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./theme.css?v=7"><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=3"></script></head><body><div class="wrap">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./theme.css?v=8"><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=3"></script></head><body><div class="wrap">
 <a class="badge" href="index.html" style="text-decoration:none">← رجوع لعدستي</a>
 <h1>🎨 استوديو <em>التعديل</em></h1>
 <p>عدّل صورتك بنفسك مجانًا على جهازك · ولو عاوز بودا يعدّلها لك، دي <a href="index.html#service" style="color:#ffd94d;font-weight:900">خدمة التعديل المدفوعة</a></p>
@@ -338,13 +338,6 @@ syncSliders();markPreset('طبيعي');render();
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const answers=[['عزل|خلفية|ضباب','قرّب من اللي بتصوره، وبعّده عن الخلفية، وافتح العدسة على أوسع فتحة. بالموبايل جرّب وضع البورتريه.'],['تعريض|مثلث','مثلث التعريض: فتحة العدسة، سرعة الغالق، والأيزو. غيّر واحد، ووازن بالباقيين.'],['ماكرو|قريب','قرّب على قد ما الموبايل يسمح، ثبّت إيدك، ودوس على النقطة عشان الفوكس يظبط.'],['ليل|نجوم','ثبّت الموبايل، أيزو عالي بحساب، وغالق بطيء. النجوم نقط من 15 لـ20 ثانية.'],['بورتريه','نور شباك جانبي، خلفية بعيدة، وفوكس على العين الأقرب للكاميرا.']];
 function ask(){const q=document.getElementById('q'),v=q.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${esc(v)}</div>`;let a='سؤال حلو! جرّب تسأل عن عزل الخلفية، التعريض، الماكرو، الليل، أو البورتريه، وهتلاقي الدرس كامل في عدستي.';for(const[k,t]of answers)if(new RegExp(k).test(v))a=t;chat.innerHTML+=`<div class="msg bot">${a}</div>`;q.value='';chat.scrollTop=9999}
-</script><script defer src="/_vercel/insights/script.js"></script><nav class="bottom-nav" aria-label="التنقل الرئيسي">
-  <a href="index.html#home"><span class="ic">🏠</span>الرئيسية</a>
-  <a href="index.html#lessons"><span class="ic">🎓</span>الدروس</a>
-  <a href="studio.html" class="active studio-cta" aria-current="page"><span class="ic">🎨</span>الاستوديو</a>
-  <a href="community.html"><span class="ic">👥</span>المجتمع</a>
-  <a href="index.html#quiz"><span class="ic">📝</span>الاختبارات</a>
-  <a href="index.html#more"><span class="ic">☰</span>المزيد</a>
-</nav>
+</script><script defer src="/_vercel/insights/script.js"></script><nav class="bottom-nav" aria-label="التنقل الرئيسي"><a href="index.html#home">🏠<small>الرئيسية</small></a><a href="index.html#lessons">🎓<small>الدروس</small></a><a href="studio.html" class="active" aria-current="page">🎨<small>الاستوديو</small></a><a href="community.html">👥<small>المجتمع</small></a><a href="index.html#quiz">📝<small>الاختبارات</small></a><a href="index.html#more">☰<small>المزيد</small></a></nav>
 <script src="./install.js?v=3"></script>
 </body></html>
