@@ -1,16 +1,16 @@
 /* عدستي Adasti — BODA theme-aware service worker */
-var CACHE = 'adasti-v46';
+var CACHE = 'adasti-v47';
 var SHELL = [
  './','./index.html','./about.html','./privacy.html','./contact.html',
  './offline.html','./community.html','./studio.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./theme.css','./transitions.js','./install.js'
 ];
 function themed(res){
- if(!res || !res.ok) return res;
+ if(!res ||!res.ok) return res;
  var type=res.headers.get('content-type')||'';
  if(type.indexOf('text/html')===-1) return res;
  return res.clone().text().then(function(html){
   if(html.indexOf('theme.css')===-1){
-   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=8"></head>');
+   html=html.replace('</head>','<link rel="stylesheet" href="./theme.css?v=9"></head>');
   }
   var headers=new Headers(res.headers);
   headers.delete('content-length');headers.delete('content-encoding');
@@ -60,7 +60,7 @@ self.addEventListener('fetch',function(event){
 self.addEventListener('push',function(event){
  var data={};
  try{data=event.data?event.data.json():{};}catch(e){data={body:event.data?event.data.text():''};}
- var title=data.title||'عدستي 📸';
+ var title=data.title||'عدستي ';
  var options={
   body:data.body||'فيه جديد في مجتمع عدستي',
   icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',
