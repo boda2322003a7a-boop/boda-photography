@@ -6,7 +6,7 @@
 <meta property="og:title" content="مجتمع عدستي"><meta property="og:description" content="انشر صورتك وتفاعل وعدّل على صور المصورين.">
 <meta property="og:url" content="https://bodaya23.vercel.app/community.html">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050508">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'El Messiri',sans-serif;background:linear-gradient(180deg,#050508,#0a1630 55%,#050508);color:#fff;max-width:480px;margin:auto;padding-bottom:78px}
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(5,5,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,201,138,.35)}
@@ -18,16 +18,16 @@ header b{font-size:24px;color:#e8c98a}.icon{font-size:22px}
 .post{margin:14px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.35);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);border-radius:22px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 640px}
 .phead{display:flex;gap:10px;align-items:center;padding:12px 14px}.phead small{display:block;color:#afbed7}.dots{margin-inline-start:auto}
 .post-photo{display:block;width:100%;height:340px;object-fit:cover;background:#080a12}
-.actions{display:flex;align-items:center;gap:18px;padding:10px 14px 2px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center;font-family:inherit}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions.like svg{fill:#e8c98a}.actions.like.off svg{fill:none}.actions.edit{margin-inline-start:auto;background:#e8c98a;color:#08080a;font-size:15px;font-weight:700;border-radius:999px;padding:8px 15px;display:block}
+.actions{display:flex;align-items:center;gap:18px;padding:10px 14px 2px}.actions button{background:none;border:0;color:#e8c98a;cursor:pointer;padding:6px;display:grid;place-items:center;font-family:inherit}.actions button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.18s}.actions button:active svg{transform:scale(1.18)}.actions .like svg{fill:#e8c98a}.actions .like.off svg{fill:none}.actions .edit{margin-inline-start:auto;background:#e8c98a;color:#08080a;font-size:15px;font-weight:700;border-radius:999px;padding:8px 15px;display:block}
 .likes,.caption{padding:3px 14px}.caption span{color:#dee6f8}
-.comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment.avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
-.comment-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}.comment-actions button.liked{background:#e8c98a;color:#08080a}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions.del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
-.comment-edit{margin-top:9px;display:grid;gap:8px}.comment-edit textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:10px 12px;color:#fff;font-family:inherit;resize:vertical}.comment-edit.row{display:flex;gap:8px}.comment-edit.gold-btn,.comment-edit.ghost-btn{padding:8px 18px;font-size:14px}
-.replies{display:grid;gap:10px;margin-top:10px;margin-inline-start:43px;padding-inline-start:12px;border-inline-start:2px solid rgba(232,201,138,.35)}.replies:empty{display:none}.replies.comment.avatar{width:28px;height:28px;font-size:12px}.reply-form{display:flex;gap:8px;align-items:center;margin-top:9px}.reply-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:999px;padding:9px 13px;color:#fff;font-family:inherit}.reply-form.gold-btn,.reply-form.ghost-btn{padding:8px 14px;font-size:14px}
+.comments{padding:8px 14px 14px}.comment-list{display:grid;gap:12px;margin-bottom:10px}.comment{display:flex;gap:9px;align-items:flex-start}.comment .avatar{width:34px;height:34px;font-size:14px}.comment-body{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.18);border-radius:16px;padding:9px 12px}.comment-body b{color:#fae8c3}.comment-body small{display:block;color:#afbed7}.comment-body p{margin:3px 0 0;color:#eef2fb;overflow-wrap:anywhere}.comment-body img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(232,201,138,.35)}.edit-badge{display:inline-block;background:rgba(232,201,138,.16);color:#e8c98a;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
+.comment-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}.comment-actions button.liked{background:#e8c98a;color:#08080a}.comment-actions button{background:transparent;border:1px solid rgba(232,201,138,.5);color:#e8c98a;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}.comment-actions button:active{transform:scale(.96)}.comment-actions .del{color:#ff9a9e;border-color:rgba(229,72,77,.55)}
+.comment-edit{margin-top:9px;display:grid;gap:8px}.comment-edit textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:14px;padding:10px 12px;color:#fff;font-family:inherit;resize:vertical}.comment-edit .row{display:flex;gap:8px}.comment-edit .gold-btn,.comment-edit .ghost-btn{padding:8px 18px;font-size:14px}
+.replies{display:grid;gap:10px;margin-top:10px;margin-inline-start:43px;padding-inline-start:12px;border-inline-start:2px solid rgba(232,201,138,.35)}.replies:empty{display:none}.replies .comment .avatar{width:28px;height:28px;font-size:12px}.reply-form{display:flex;gap:8px;align-items:center;margin-top:9px}.reply-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.35);border-radius:999px;padding:9px 13px;color:#fff;font-family:inherit}.reply-form .gold-btn,.reply-form .ghost-btn{padding:8px 14px;font-size:14px}
 .comment-form{display:flex;gap:8px;align-items:center}.comment-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 13px;color:#fff;font-family:inherit}.comment-form button,.gold-btn{background:#e8c98a;color:#08080a;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}.ghost-btn{background:transparent;color:#e8c98a;border:1px solid rgba(232,201,138,.55);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
 .note{margin:14px;padding:12px;border-radius:16px;background:rgba(232,201,138,.10);border:1px solid rgba(232,201,138,.4);color:#fae8c3;font-size:14px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav.on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
-dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080a12;color:#fff;width:min(94vw,430px);max-height:92dvh;overflow:auto;padding:16px;font-family:inherit}dialog::backdrop{background:rgba(0,0,0,.78)}dialog h3{margin:0 0 4px;color:#e8c98a}dialog.sub{margin:0 0 12px;color:#afbed7;font-size:14px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(232,201,138,.4);z-index:6}nav a{flex:1;color:#c4d0da;text-decoration:none;text-align:center;font-size:20px}nav small{display:block;font-size:11px;text-align:center}nav .on{color:#e8c98a;background:rgba(232,201,138,.14);border-radius:14px}
+dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080a12;color:#fff;width:min(94vw,430px);max-height:92dvh;overflow:auto;padding:16px;font-family:inherit}dialog::backdrop{background:rgba(0,0,0,.78)}dialog h3{margin:0 0 4px;color:#e8c98a}dialog .sub{margin:0 0 12px;color:#afbed7;font-size:14px}
 #editStage{position:sticky;top:0;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.65);width:fit-content;max-width:100%;margin:auto;background:#000;border-radius:16px;border:1px solid rgba(232,201,138,.35);overflow:hidden;line-height:0}
 #editCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(36dvh,320px)}
 #editStage.selecting{touch-action:none;cursor:crosshair}
@@ -41,19 +41,19 @@ dialog{border:1px solid rgba(232,201,138,.45);border-radius:22px;background:#080
 #clearSel{margin-top:8px;width:100%}
 dialog label{display:block;margin:13px 0 0}dialog label span{display:flex;justify-content:space-between;color:#fae8c3}dialog input[type=range]{width:100%;accent-color:#e8c98a;height:34px;direction:ltr}dialog output{direction:ltr;unicode-bidi:isolate;color:#e8c98a;font-weight:800}
 #editCaption{width:100%;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.3);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit;resize:vertical}
-.dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.dialog-actions.gold-btn{flex:1}
+.dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.dialog-actions .gold-btn{flex:1}
 #toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:20;background:#e8c98a;color:#08080a;font-weight:700;border-radius:999px;padding:11px 18px;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
 
 .authbar{margin:12px 14px 0;padding:12px;border-radius:18px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.35);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .authbar input[type=email]{flex:1;min-width:150px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 14px;color:#fff;font-family:inherit}
-.authbar.who{color:#fae8c3;font-weight:700}
+.authbar .who{color:#fae8c3;font-weight:700}
 .preview{margin:10px 14px;padding:12px;border-radius:18px;background:rgba(8,10,18,.96);border:1px solid rgba(232,201,138,.55);display:none}
 .preview.show{display:block}.preview img{display:block;width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:14px;border:1px solid rgba(232,201,138,.35)}
 .preview textarea{width:100%;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.3);border-radius:14px;padding:11px 13px;color:#fff;font-family:inherit;resize:vertical}
-.preview.row{display:flex;gap:9px;margin-top:12px}.preview.row.gold-btn{flex:1}
+.preview .row{display:flex;gap:9px;margin-top:12px}.preview .row .gold-btn{flex:1}
 .pick{flex:1;text-align:center;background:rgba(255,255,255,.08);border:1px dashed rgba(232,201,138,.55);border-radius:999px;padding:11px 14px;color:#fae8c3;cursor:pointer;font-weight:700}
 .authbar input[type=text]{flex:1;min-width:150px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,138,.25);border-radius:999px;padding:10px 14px;color:#fff;font-family:inherit}
-.authbar.hint{flex-basis:100%;color:#afbed7;font-size:13px}
+.authbar .hint{flex-basis:100%;color:#afbed7;font-size:13px}
 .allow{display:flex;gap:7px;align-items:center;margin:8px 14px 0;color:#dee6f8;font-size:14px}.allow input{accent-color:#e8c98a;width:18px;height:18px}
 .empty{margin:14px;padding:26px 16px;text-align:center;border-radius:22px;background:rgba(8,10,18,.96);border:1px dashed rgba(232,201,138,.45);color:#dee6f8}
 .dots{background:none;border:0;color:#e8c98a;font-size:18px;cursor:pointer}
@@ -72,8 +72,8 @@ html{scroll-behavior:auto}
 .notif{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,138,.22);border-radius:16px;padding:11px 13px;color:#fff;font-family:inherit;cursor:pointer}
 .notif.unread{border-color:#e8c98a;background:rgba(232,201,138,.14)}
 .notif b{color:#fae8c3}.notif small{display:block;color:#afbed7;margin-top:2px}
-.notif.dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 auto;margin-top:7px;visibility:hidden}
-.notif.unread.dot{visibility:visible}
+.notif .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 auto;margin-top:7px;visibility:hidden}
+.notif.unread .dot{visibility:visible}
 .memberbar{margin:12px 14px 0;padding:11px 14px;border-radius:999px;background:rgba(232,201,138,.13);border:1px solid rgba(232,201,138,.5);color:#fae8c3;font-weight:800;text-align:center;font-size:16px}
 .memberbar small{display:block;color:#afbed7;font-weight:400;font-size:12px;margin-top:2px}
 .statsrow{display:flex;gap:8px;margin:10px 14px 0}
@@ -89,182 +89,18 @@ body{padding-bottom:82px!important}
 .bottom-nav{position:fixed!important;bottom:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(480px,100%)!important;margin:0!important;display:flex!important;justify-content:space-around!important;gap:0!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(5,5,8,.92)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;border:0!important;border-top:1px solid rgba(232,201,138,.4)!important;border-radius:0!important;box-shadow:none!important;z-index:90!important;box-sizing:border-box!important}
 .bottom-nav>a,.bottom-nav>button{flex:1 1 0!important;min-width:0!important;display:block!important;text-align:center!important;text-decoration:none!important;color:#c4d0da!important;font-family:'El Messiri',sans-serif!important;font-size:20px!important;font-weight:400!important;line-height:1.35!important;letter-spacing:0!important;padding:2px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:14px!important;min-height:0!important;cursor:pointer;box-sizing:border-box!important;white-space:nowrap!important}
 .bottom-nav>a small,.bottom-nav>button small{display:block!important;font-size:11px!important;line-height:1.35!important;text-align:center!important;color:inherit!important;font-weight:400!important}
-.bottom-nav.studio-cta{color:#c4d0da!important;background:none!important;box-shadow:none!important}
-.bottom-nav>a.active,.bottom-nav>button.active,.bottom-nav>a.on,.bottom-nav>button.on{color:#e8c98a!important;background:rgba(232,201,138,.14)!important;border-radius:14px!important;box-shadow:none!important}
-</style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=3"></script><style id="adasti-dark-20261229">
-/* Dark revert 2026-12-29 night: old dark colours back, tonight's fonts/spacing/no-emojis kept */
-html{background:#050508!important;overflow-x:clip}
-body{
- margin:0 auto!important;background:linear-gradient(180deg,#050508,#0a1630 55%,#050508)!important;color:#fff!important;
- font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;
- font-size:16px!important;line-height:1.8!important;padding-bottom:96px!important;overflow-x:clip;
-}
-h1,h2,h3,header b,dialog h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif!important}
-button,input,select,textarea{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
-header{
- background:rgba(5,5,8,.92)!important;border-bottom:1px solid rgba(217,184,119,.42)!important;
- padding:16px 18px!important;backdrop-filter:none!important;
-}
-header b{color:#ecd9a8!important;font-size:23px!important}
-.icon,.bell{color:#e8c98a!important}
-.stories{gap:18px!important;padding:20px 18px 8px!important}
-.story{color:#d7e4fb!important;font-size:13px!important}
-.ring{background:conic-gradient(#e8c98a,#050508,#e8c98a)!important}
-.ring div{background:linear-gradient(135deg,#0a1630,#b0843e)!important;color:#fff!important;border:3px solid #050508!important;font-size:20px!important;font-weight:800!important}
-.authbar,.memberbar,.statsrow{margin:18px 16px!important}
-.authbar input[type=email],.authbar input[type=text]{
- background:rgba(255,255,255,.08)!important;color:#fff!important;border:1.5px solid rgba(188,210,242,.35)!important;
- border-radius:14px!important;padding:13px 16px!important;font-size:16px!important;
-}
-.authbar .hint,.memberbar small,.hint,.note,.shape-hint{color:#c4d0da!important}
-.authbar .who{color:#f7f1e2!important}
-.composer{
- margin:20px 16px!important;padding:16px!important;border-radius:20px!important;
- background:rgba(8,10,18,.96)!important;border:1px solid rgba(217,184,119,.42)!important;
- box-shadow:0 6px 22px rgba(0,0,0,.45)!important;gap:12px!important;
-}
-.composer input{
- background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(188,210,242,.35)!important;color:#f7f1e2!important;
- padding:13px 18px!important;font-size:16px!important;
-}
-.avatar{background:linear-gradient(135deg,#f3d98b,#d9b877)!important;color:#241a02!important;font-weight:800!important}
-.cats{gap:12px!important;padding:6px 16px 14px!important}
-.cat{
- background:rgba(255,255,255,.07)!important;color:#fae8c3!important;border:1.5px solid rgba(188,210,242,.35)!important;
- border-radius:999px!important;padding:10px 20px!important;font-weight:700!important;
-}
-.cat.on{background:#e8c98a!important;color:#08080a!important;border-color:#e8c98a!important}
-.cat-badge{background:rgba(232,201,138,.14)!important;color:#ecd9a8!important;border:1px solid rgba(217,184,119,.65)!important}
-.post{
- margin:22px 16px!important;background:rgba(8,10,18,.96)!important;border:1px solid rgba(217,184,119,.42)!important;
- box-shadow:0 6px 22px rgba(0,0,0,.45)!important;border-radius:22px!important;color:#f7f1e2!important;
-}
-.phead{padding:16px 18px!important}
-.phead small{color:#c4d0da!important}
-.dots{color:#c4d0da!important}
-.post-photo{background:rgba(22,64,127,.55)!important}
-.actions{gap:20px!important;padding:14px 18px 4px!important}
-.actions button{color:#e8c98a!important}
-.actions .like svg{fill:#c9a45c!important}
-.actions .edit{background:#e8c98a!important;color:#08080a!important;border:1px solid rgba(217,184,119,.65)!important}
-.likes,.caption{padding:4px 18px!important;color:#f7f1e2!important}
-.caption span{color:#d7e4fb!important}
-.comments{padding:12px 18px 18px!important}
-.comment-list{gap:16px!important;margin-bottom:14px!important}
-.comment-body{
- background:rgba(255,255,255,.06)!important;border:1px solid rgba(217,184,119,.42)!important;border-radius:16px!important;padding:12px 14px!important;
-}
-.comment-body b{color:#e8c98a!important}
-.comment-body small{color:#c4d0da!important}
-.comment-body p{color:#f7f1e2!important}
-.comment-body img{border:1px solid rgba(217,184,119,.42)!important}
-.edit-badge{background:rgba(232,201,138,.14)!important;color:#ecd9a8!important;border:1px solid rgba(217,184,119,.65)!important}
-.comment-actions{gap:12px!important}
-.comment-actions button{color:#e8c98a!important}
-.comment-actions button.liked{color:#08080a!important;font-weight:800!important}
-.comment-actions .del{color:#ff9a9e!important}
-.replies{border-inline-start:2px solid rgba(217,184,119,.42)!important}
-.comment-form input,.reply-form input{
- background:rgba(255,255,255,.08)!important;border:1.5px solid rgba(188,210,242,.35)!important;color:#fff!important;
- padding:12px 16px!important;font-size:15.5px!important;
-}
-.comment-edit textarea{
- background:rgba(255,255,255,.08)!important;border:1.5px solid rgba(188,210,242,.35)!important;color:#fff!important;
- border-radius:14px!important;padding:12px 14px!important;
-}
-.gold-btn,.comment-form button{
- background:linear-gradient(145deg,#f3d98b,#d9b877 55%,#c9a45c)!important;color:#241a02!important;
- border:1px solid #e8cf8a!important;border-radius:14px!important;padding:12px 24px!important;
- font-weight:800!important;box-shadow:none!important;
-}
-.ghost-btn{
- background:transparent!important;color:#ecd9a8!important;border:1.5px solid rgba(188,210,242,.5)!important;
- border-radius:14px!important;padding:11px 20px!important;font-weight:700!important;
-}
-.follow-btn{background:transparent!important;color:#ecd9a8!important;border:1.5px solid rgba(188,210,242,.5)!important;border-radius:999px!important}
-.follow-btn.on{background:#e8c98a!important;color:#08080a!important;border-color:#e8c98a!important}
-.empty{color:#c4d0da!important;padding:40px 24px!important;text-align:center!important;line-height:1.9!important}
-.stat{background:rgba(8,10,18,.96)!important;border:1px solid rgba(217,184,119,.42)!important;border-radius:16px!important;color:#f7f1e2!important}
-.stat b{color:#e8c98a!important}
-.stat small,.stat span{color:#c4d0da!important}
-dialog{
- background:#080a12!important;color:#fff!important;border:1px solid rgba(217,184,119,.42)!important;
- border-radius:22px!important;padding:26px!important;box-shadow:0 18px 48px rgba(0,0,0,.6)!important;
- max-width:min(440px,92vw)!important;
-}
-dialog::backdrop{background:rgba(0,0,0,.78)!important}
-dialog h3{color:#ecd9a8!important;font-size:21px!important;margin-bottom:14px!important}
-dialog .sub,dialog label{color:#d7e4fb!important}
-dialog label span{color:#d9b877!important}
-dialog input[type=range]{accent-color:#c9a45c!important}
-dialog output{color:#d9b877!important;font-weight:800!important}
-.dialog-actions{gap:14px!important;margin-top:22px!important}
-.preview{background:rgba(8,10,18,.96)!important;border:1px solid rgba(217,184,119,.42)!important;border-radius:20px!important;color:#f7f1e2!important;margin:18px 16px!important;padding:18px!important}
-.preview textarea,.preview select{
- background:rgba(255,255,255,.06)!important;color:#f7f1e2!important;border:1.5px solid rgba(188,210,242,.35)!important;
- border-radius:14px!important;padding:13px 16px!important;font-size:16px!important;
-}
-.pick{color:#e8c98a!important}
-.allow{color:#d7e4fb!important}
-.shape-row{gap:12px!important}
-.shape-btn{
- background:rgba(255,255,255,.07)!important;color:#fae8c3!important;border:1.5px solid rgba(188,210,242,.35)!important;
- border-radius:999px!important;padding:11px 6px!important;font-weight:700!important;
-}
-.shape-btn.on{background:#e8c98a!important;color:#08080a!important;border-color:#e8c98a!important}
-#editStage{background:rgba(22,64,127,.55)!important;border:1px solid rgba(217,184,119,.42)!important;border-radius:18px!important}
-#beforeBadge{background:rgba(16,24,34,.78)!important;color:#ffffff!important}
-.notif-list{gap:14px!important}
-.notif{background:rgba(255,255,255,.06)!important;border:1px solid rgba(217,184,119,.42)!important;border-radius:16px!important;color:#f7f1e2!important;padding:14px 16px!important}
-.notif.unread{background:rgba(232,201,138,.14)!important;border-color:rgba(217,184,119,.65)!important}
-.notif b{color:#e8c98a!important}
-.notif small{color:#c4d0da!important}
-.notif .dot{background:#e5484d!important}
-.badge{background:#e5484d!important;color:#ffffff!important}
-#toast{
- background:#e8c98a!important;color:#08080a!important;border-radius:14px!important;
- padding:14px 20px!important;box-shadow:0 12px 32px rgba(16,24,34,.3)!important;
-}
-.bottom-nav{
- position:fixed!important;bottom:0!important;left:50%!important;right:auto!important;
- transform:translateX(-50%)!important;width:min(480px,100%)!important;margin:0!important;
- display:flex!important;justify-content:space-around!important;gap:6px!important;
- padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;
- background:rgba(5,5,8,.92)!important;backdrop-filter:none!important;
- border:0!important;border-top:1px solid rgba(217,184,119,.42)!important;border-radius:0!important;
- box-shadow:0 -6px 24px rgba(0,0,0,.45)!important;z-index:90!important;box-sizing:border-box!important;
-}
-.bottom-nav>a,.bottom-nav>button{
- flex:1 1 0!important;min-width:0!important;display:block!important;text-align:center!important;
- text-decoration:none!important;color:#c4d0da!important;background:none!important;border:0!important;
- border-radius:14px!important;padding:12px 2px!important;margin:0!important;min-height:52px!important;
- font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif!important;font-size:13.5px!important;
- font-weight:700!important;line-height:1.5!important;white-space:nowrap!important;cursor:pointer;
- box-sizing:border-box!important;box-shadow:none!important;
-}
-.bottom-nav>a small,.bottom-nav>button small{
- display:block!important;font-size:13.5px!important;line-height:1.5!important;
- text-align:center!important;color:inherit!important;font-weight:700!important;
-}
 .bottom-nav .studio-cta{color:#c4d0da!important;background:none!important;box-shadow:none!important}
-.bottom-nav>a.active,.bottom-nav>button.active,.bottom-nav>a.on,.bottom-nav>button.on{
- color:#e8c98a!important;background:rgba(232,201,138,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(217,184,119,.65)!important;
-}
-html.smooth-adasti .bottom-nav{background:rgba(5,5,8,.92)!important}
-html.smooth-adasti .smooth-nav-ind{display:none!important}
-html.smooth-adasti .smooth-nav-ready>a.active,html.smooth-adasti .smooth-nav-ready>button.active,html.smooth-adasti .smooth-nav-ready>a.on{background:rgba(232,201,138,.14)!important;color:#e8c98a!important;box-shadow:inset 0 0 0 1.5px rgba(217,184,119,.65)!important}
-html.smooth-adasti .smooth-nav-ready>a.active small,html.smooth-adasti .smooth-nav-ready>button.active small,html.smooth-adasti .smooth-nav-ready>a.on small{color:#e8c98a!important}
-</style>
-</head><body>
-<header><b>مجتمع عدستي </b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات"><span class="badge" id="bellBadge">0</span></button></header>
+.bottom-nav>a.active,.bottom-nav>button.active,.bottom-nav>a.on,.bottom-nav>button.on{color:#e8c98a!important;background:rgba(232,201,138,.14)!important;border-radius:14px!important;box-shadow:none!important}
+</style><meta name="view-transition" content="same-origin"><script src="./transitions.js?v=3"></script></head><body>
+<header><b>مجتمع عدستي 📸</b><button class="bell" id="bellBtn" type="button" aria-label="الإشعارات">🔔<span class="badge" id="bellBadge">0</span></button></header>
 <div class="statsrow" id="statsRow" hidden aria-label="إحصائيات مجتمع عدستي — للأدمن بس">
-<button type="button" class="stat" id="membersBtn" style="font-family:inherit;cursor:pointer" aria-label="شوف أسماء أعضاء المجتمع"><b id="memberCount">…</b><span> أعضاء المجتمع</span><small id="memberHint">دوس تشوف الأسماء</small></button>
-<div class="stat"><b id="installCount">…</b><span> تثبيت التطبيق</span><small>العدّ بدأ 22 ديسمبر</small></div>
-<div class="stat"><b id="todayCount">…</b><span> زيارات النهاردة</span><small>جلسات مش أشخاص</small></div>
+<button type="button" class="stat" id="membersBtn" style="font-family:inherit;cursor:pointer" aria-label="شوف أسماء أعضاء المجتمع"><b id="memberCount">…</b><span>👥 أعضاء المجتمع</span><small id="memberHint">دوس تشوف الأسماء</small></button>
+<div class="stat"><b id="installCount">…</b><span>📲 تثبيت التطبيق</span><small>العدّ بدأ 22 ديسمبر</small></div>
+<div class="stat"><b id="todayCount">…</b><span>👀 زيارات النهاردة</span><small>جلسات مش أشخاص</small></div>
 </div>
 <div class="cats" id="cats" role="tablist" aria-label="تصنيفات الصور"></div>
-<div class="authbar" id="authbar"><span class="hint">بنفتح حسابك… </span></div>
-<div class="composer"><div class="avatar" id="myAvatar">؟</div><label class="pick" aria-label="اختر صورة للنشر"> اختر صورة من المعرض<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+<div class="authbar" id="authbar"><span class="hint">بنفتح حسابك… ⏳</span></div>
+<div class="composer"><div class="avatar" id="myAvatar">؟</div><label class="pick" aria-label="اختر صورة للنشر">📷 اختر صورة من المعرض<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
 <section class="preview" id="preview" aria-label="معاينة الصورة قبل النشر">
 <img id="previewImg" alt="معاينة مصغرة لصورتك قبل النشر">
 <textarea id="cap" maxlength="500" rows="2" placeholder="اكتب الكابشن بتاع الصورة…"></textarea>
@@ -274,34 +110,34 @@ html.smooth-adasti .smooth-nav-ready>a.active small,html.smooth-adasti .smooth-n
 </section>
 <main id="feed"></main>
 <div class="note">احترم صور غيرك: التعديل مسموح بس لما صاحب الصورة يسمح، والمحتوى المخالف بيتمسح.</div>
-<nav class="bottom-nav" aria-label="التنقل الرئيسي"><a href="index.html#home"><small>الرئيسية</small></a><a href="index.html#lessons"><small>الدروس</small></a><a href="studio.html"><small>الاستوديو</small></a><a href="community.html" class="active" aria-current="page"><small>المجتمع</small></a><a href="index.html#quiz"><small>الاختبارات</small></a><a href="index.html#more">☰<small>المزيد</small></a></nav>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي"><a href="index.html#home">🏠<small>الرئيسية</small></a><a href="index.html#lessons">🎓<small>الدروس</small></a><a href="studio.html">🎨<small>الاستوديو</small></a><a href="community.html" class="active" aria-current="page">👥<small>المجتمع</small></a><a href="index.html#quiz">📝<small>الاختبارات</small></a><a href="index.html#more">☰<small>المزيد</small></a></nav>
 
 
 <dialog id="notifDialog" aria-labelledby="notifTitle">
-<h3 id="notifTitle">الإشعارات </h3>
+<h3 id="notifTitle">الإشعارات 🔔</h3>
 <p class="sub">منشورات جديدة وتعليقات وتعديلات على صورك هتظهر هنا على طول.</p>
 <button class="gold-btn" id="enablePush" type="button" style="width:100%">فعّل إشعارات الموبايل حتى والموقع مقفول</button>
 <div class="notif-list" id="notifList"></div>
 <div class="dialog-actions"><button class="ghost-btn" id="closeNotif" type="button">اقفل</button></div>
 </dialog>
 <dialog id="membersDialog" aria-labelledby="membersTitle">
-<h3 id="membersTitle"> أعضاء المجتمع</h3>
+<h3 id="membersTitle">👥 أعضاء المجتمع</h3>
 <p class="sub" id="membersSub">الأسماء دي ظاهرة ليك انت بس يا أدمن، من غير إيميلات.</p>
 <div class="notif-list" id="membersList"></div>
 <div class="dialog-actions"><button class="ghost-btn" id="closeMembers" type="button">اقفل</button></div>
 </dialog>
 <dialog id="ed" aria-labelledby="editTitle">
-<h3 id="editTitle">عدّل على الصورة </h3>
+<h3 id="editTitle">عدّل على الصورة 🎨</h3>
 <p class="sub">اختار تعدّل الصورة كلها ولا جزء منها بس: دوس دوستين على أي كائن (شخص، طائر، نبات، وردة…) وهيتحدد لوحده، أو ارسم دايرة أو مربع، والسلايدرز هتشتغل جوّه التحديد بس.</p>
 <div class="shape-row" role="group" aria-label="شكل منطقة التعديل">
-<button class="shape-btn on" type="button" data-shape="all"> الكل</button>
-<button class="shape-btn" type="button" data-shape="auto"> تلقائي</button>
-<button class="shape-btn" type="button" data-shape="circle"> دايرة</button>
-<button class="shape-btn" type="button" data-shape="rect"> مربع</button>
+<button class="shape-btn on" type="button" data-shape="all">✨ الكل</button>
+<button class="shape-btn" type="button" data-shape="auto">🎯 تلقائي</button>
+<button class="shape-btn" type="button" data-shape="circle">⭕ دايرة</button>
+<button class="shape-btn" type="button" data-shape="rect">⬜ مربع</button>
 </div>
 <div id="editStage"><canvas id="editCanvas" aria-label="معاينة الصورة وانت بتعدّل عليها. دوس مطولًا عشان تشوف قبل التعديل"></canvas><div id="selBox"></div><span id="beforeBadge" hidden>قبل</span></div>
 <p class="shape-hint" id="shapeHint">التعديل شغال على الصورة كلها. اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله بس.</p>
-<button class="ghost-btn" id="clearSel" type="button" hidden> امسح التحديد</button>
+<button class="ghost-btn" id="clearSel" type="button" hidden>🧹 امسح التحديد</button>
 <label id="featherRow" hidden><span>نعومة الحواف <output id="oFeather">30</output></span><input id="sFeather" type="range" dir="ltr" min="0" max="100" value="30" aria-label="نعومة حواف التحديد"></label>
 <label><span>السطوع <output id="oBright">100</output></span><input id="sBright" type="range" dir="ltr" min="50" max="150" value="100"></label>
 <label><span>التباين <output id="oContrast">100</output></span><input id="sContrast" type="range" dir="ltr" min="50" max="150" value="100"></label>
@@ -331,12 +167,12 @@ try{
     storageKey:'sb-tkvtnljpibhrqorcfawj-auth-token'
   }});
 }catch(e){
-  if(feed)feed.innerHTML='<div style="text-align:center;padding:36px 18px;line-height:1.9"><div style="font-size:40px"></div><strong>المجتمع مش قادر يتصل دلوقتي</strong><p>ممكن النت ضعيف أو الخدمة مش متاحة لحظيًا. جرّب تحدّث الصفحة، ولو استمرت المشكلة ارجع بعد شوية.</p><button type="button" onclick="location.reload()" style="padding:12px 26px;border-radius:14px;border:0;font-weight:800;cursor:pointer">حدّث الصفحة </button></div>';
+  if(feed)feed.innerHTML='<div style="text-align:center;padding:36px 18px;line-height:1.9"><div style="font-size:40px">📡</div><strong>المجتمع مش قادر يتصل دلوقتي</strong><p>ممكن النت ضعيف أو الخدمة مش متاحة لحظيًا. جرّب تحدّث الصفحة، ولو استمرت المشكلة ارجع بعد شوية.</p><button type="button" onclick="location.reload()" style="padding:12px 26px;border-radius:14px;border:0;font-weight:800;cursor:pointer">حدّث الصفحة 🔄</button></div>';
   throw e;
 }
 let toastTimer,currentPost=null,me=null,myName='',usernameChosen=false,isAdmin=false,pendingFile=null,pendingUrl=null,editingName=false;
 const VAPID_PUBLIC_KEY='BHD-fb5fF_l9zFBBwPB2-KNgWneHMHR7isLU_vCnE-33ctpb9qAQWJpQZ8kD9AjwoGVb4XtTU9PodeRUSCq9Hkk';
-const CATEGORIES=[['الكل',''],['عام',''],['طبيعة',''],['حيوانات',''],['مباني',''],['بورتريه',''],['غروب',''],['أكل',''],['شارع','']];
+const CATEGORIES=[['الكل','✨'],['عام','📸'],['طبيعة','🌿'],['حيوانات','🐱'],['مباني','🏙️'],['بورتريه','👤'],['غروب','🌅'],['أكل','🍽️'],['شارع','🚶']];
 let activeCat='الكل',followingOnly=false,myFollows=new Set(),notifications=[],notifChannel=null,allPosts=[];
 const ICONS={
 like:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>',
@@ -398,7 +234,7 @@ function renderCats(){
     box.append(b);
   });
   if(me){
-    const b=el('button','cat'+(followingOnly?' on':''),' اللي بتابعهم');
+    const b=el('button','cat'+(followingOnly?' on':''),'👥 اللي بتابعهم');
     b.type='button';
     b.onclick=()=>{followingOnly=true;renderCats();renderFeed()};
     box.append(b);
@@ -444,7 +280,7 @@ function renderAuth(){
     if(editingName){const c=el('button','ghost-btn','إلغاء');c.type='button';c.onclick=()=>{editingName=false;renderAuth()};bar.append(c)}
     $('#myAvatar').textContent=(myName.trim()[0]||'؟');
   }else if(me){
-    bar.append(el('span','who','أهلًا '+myName+' '));
+    bar.append(el('span','who','أهلًا '+myName+' 📸'));
     const edit=el('button','ghost-btn','غيّر اسم المستخدم');edit.type='button';
     edit.onclick=()=>{editingName=true;renderAuth();const i=$('#usernameInput');if(i)i.focus()};
     const out=el('button','ghost-btn','خروج');out.type='button';
@@ -488,8 +324,8 @@ function renderAuth(){
     };
     const standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches;
     bar.append(el('span','hint',standalone
-      ?'انت فاتح من التطبيق المثبّت سجّل من هنا وهتفضل مسجل على طول في التطبيق. الدخول من المتصفح لوحده ومش بيتنقل للتطبيق.'
-     :'سجّل بالكود اللي هيوصلك في الإيميل وهتفضل مسجل هنا. الرابط اللي في الإيميل بيفتح المتصفح، الكود هو اللي بيسجّلك في المكان اللي انت فاتح منه.'),input,btn,code,verify);
+      ?'انت فاتح من التطبيق المثبّت 📲 سجّل من هنا وهتفضل مسجل على طول في التطبيق. الدخول من المتصفح لوحده ومش بيتنقل للتطبيق.'
+      :'سجّل بالكود اللي هيوصلك في الإيميل وهتفضل مسجل هنا. الرابط اللي في الإيميل بيفتح المتصفح، الكود هو اللي بيسجّلك في المكان اللي انت فاتح منه.'),input,btn,code,verify);
     $('#myAvatar').textContent='؟';
   }
 }
@@ -530,7 +366,7 @@ function commentNode(c,postId){
   item.append(el('div','avatar',name.trim()[0]||'م'));
   const body=el('div','comment-body');
   const title=el('div');title.append(el('b',null,name));
-  if(c.is_edit)title.append(el('span','edit-badge',' عدّل على الصورة'));
+  if(c.is_edit)title.append(el('span','edit-badge','🎨 عدّل على الصورة'));
   body.append(title,el('small',null,timeAgo(c.created_at)));
   let textEl=null;
   if(c.body){textEl=el('p',null,c.body);body.append(textEl)}
@@ -539,21 +375,21 @@ function commentNode(c,postId){
   {
     const actions=el('div','comment-actions');
     const clikes=c.comment_likes||[];let cliked=!!(me&&clikes.some(l=>l.user_id===me.id));let ccount=clikes.length;
-    const likeBtn=el('button',cliked?'liked':'','إعجاب '+(ccount||''));likeBtn.type='button';likeBtn.setAttribute('aria-label','إعجاب بالتعليق');likeBtn.setAttribute('aria-pressed',String(cliked));
+    const likeBtn=el('button',cliked?'liked':'','❤️ '+(ccount||''));likeBtn.type='button';likeBtn.setAttribute('aria-label','إعجاب بالتعليق');likeBtn.setAttribute('aria-pressed',String(cliked));
     likeBtn.onclick=async()=>{
       if(!me){needLogin();return}
       if(!usernameChosen){needUsername();return}
       likeBtn.disabled=true;
       const {error}=cliked?await sb.from('comment_likes').delete().eq('comment_id',c.id).eq('user_id',me.id)
-       :await sb.from('comment_likes').insert({comment_id:c.id,user_id:me.id});
+        :await sb.from('comment_likes').insert({comment_id:c.id,user_id:me.id});
       likeBtn.disabled=false;
       if(error){toast('إعجاب التعليقات بيجهز، جرّب تاني بعد شوية');return}
       cliked=!cliked;ccount+=cliked?1:-1;
-      likeBtn.className=cliked?'liked':'';likeBtn.textContent='إعجاب '+(ccount||'');likeBtn.setAttribute('aria-pressed',String(cliked));
+      likeBtn.className=cliked?'liked':'';likeBtn.textContent='❤️ '+(ccount||'');likeBtn.setAttribute('aria-pressed',String(cliked));
       c.comment_likes=cliked?[...clikes,{user_id:me.id}]:clikes.filter(l=>l.user_id!==me.id);
     };
     actions.append(likeBtn);
-    const replyBtn=el('button',null,'↩ رد');replyBtn.type='button';replyBtn.setAttribute('aria-label','رد على التعليق');
+    const replyBtn=el('button',null,'↩️ رد');replyBtn.type='button';replyBtn.setAttribute('aria-label','رد على التعليق');
     replyBtn.onclick=()=>{
       if(!me){needLogin();return}
       if(!usernameChosen){needUsername();return}
@@ -574,23 +410,23 @@ function commentNode(c,postId){
         send.disabled=true;send.textContent='بننشر…';
         const topId=c.parent_id||c.id;
         const {data,error}=await sb.from('comments')
-         .insert({post_id:pid,author_id:me.id,body:text,parent_id:topId})
-         .select('id,body,edited_image_path,is_edit,created_at,author_id,parent_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
+          .insert({post_id:pid,author_id:me.id,body:text,parent_id:topId})
+          .select('id,body,edited_image_path,is_edit,created_at,author_id,parent_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
         if(error||!data){send.disabled=false;send.textContent='انشر الرد';toast('الردود لسه بتتجهز، جرّب تاني بعد شوية');return}
         form.remove();
         const postEl=wrap.closest('.post');
         const topWrap=postEl?postEl.querySelector('.comment-wrap[data-comment-id="'+topId+'"]'):null;
-        const box=topWrap?topWrap.querySelector(':scope >.replies'):null;
+        const box=topWrap?topWrap.querySelector(':scope > .replies'):null;
         const node=commentNode(data,pid);
         if(box){box.append(node);node.scrollIntoView({behavior:'smooth',block:'center'})}
-        toast('اتنشر ردك ↩');
+        toast('اتنشر ردك ↩️');
       };
       form.append(input,send,cancel);body.append(form);input.focus();
     };
     actions.append(replyBtn);
     if(me&&(me.id===c.author_id||isAdmin)){
-    const editBtn=el('button',null,' عدّل');editBtn.type='button';editBtn.setAttribute('aria-label','عدّل تعليقك');
-    const delBtn=el('button','del',' امسح');delBtn.type='button';delBtn.setAttribute('aria-label','امسح تعليقك');
+    const editBtn=el('button',null,'✏️ عدّل');editBtn.type='button';editBtn.setAttribute('aria-label','عدّل تعليقك');
+    const delBtn=el('button','del','🗑️ امسح');delBtn.type='button';delBtn.setAttribute('aria-label','امسح تعليقك');
     editBtn.onclick=()=>{
       if(body.querySelector('.comment-edit'))return;
       actions.hidden=true;if(textEl)textEl.hidden=true;
@@ -609,14 +445,14 @@ function commentNode(c,postId){
         if(!val&&!c.edited_image_path){toast('التعليق ما ينفعش يبقى فاضي');ta.focus();return}
         save.disabled=true;save.textContent='بنحفظ…';
         const {data,error}=await sb.from('comments').update({body:val})
-         .eq('id',c.id).eq('author_id',me.id).select('id,body').single();
+          .eq('id',c.id).eq('author_id',me.id).select('id,body').single();
         if(error||!data){save.disabled=false;save.textContent='احفظ';toast('معرفناش نعدّل التعليق دلوقتي، جرّب تاني');return}
         c.body=data.body;syncCommentCache(c,false);
         if(c.body){
           if(!textEl){textEl=el('p');body.insertBefore(textEl,imgEl||actions)}
           textEl.textContent=c.body;
         }else if(textEl){textEl.remove();textEl=null}
-        close();toast('اتعدّل تعليقك ');
+        close();toast('اتعدّل تعليقك ✅');
       };
       row.append(save,cancel);form.append(ta,row);
       body.insertBefore(form,imgEl||null);
@@ -626,7 +462,7 @@ function commentNode(c,postId){
       if(!confirm('تمسح تعليقك ده؟ مش هتعرف ترجّعه بعد كده.'))return;
       delBtn.disabled=true;editBtn.disabled=true;
       const {data,error}=await sb.from('comments').delete()
-       .eq('id',c.id).select('id');
+        .eq('id',c.id).select('id');
       if(!error&&data&&data.length&&c.edited_image_path)await sb.storage.from('community').remove([c.edited_image_path]);
       if(error||!data||!data.length){delBtn.disabled=false;editBtn.disabled=false;toast('معرفناش نمسح التعليق دلوقتي، جرّب تاني');return}
       syncCommentCache(c,true);wrap.remove();toast(c.parent_id?'اتمسح ردك':'اتمسح تعليقك');
@@ -653,18 +489,18 @@ function postNode(p){
     fb.type='button';fb.dataset.follow=p.author_id;head.append(fb);
   }
   if(me&&me.id!==p.author_id){
-    const rep=el('button','dots','');rep.type='button';rep.title='إبلاغ عن المنشور';rep.setAttribute('aria-label','إبلاغ عن المنشور');
+    const rep=el('button','dots','🚩');rep.type='button';rep.title='إبلاغ عن المنشور';rep.setAttribute('aria-label','إبلاغ عن المنشور');
     rep.onclick=async()=>{
       const reason=prompt('سبب الإبلاغ؟ (اختياري)');if(reason===null)return;
       rep.disabled=true;
       const {error}=await sb.from('reports').insert({post_id:p.id,reporter_id:me.id,reason:(reason||'').slice(0,300)});
       rep.disabled=false;
-      toast(error?'الإبلاغ لسه بيجهز، جرّب تاني بعد شوية':'وصل إبلاغك للإدارة شكرًا');
+      toast(error?'الإبلاغ لسه بيجهز، جرّب تاني بعد شوية':'وصل إبلاغك للإدارة 🚩 شكرًا');
     };
     head.append(rep);
   }
   if(me&&(me.id===p.author_id||isAdmin)){
-    const del=el('button','dots','');del.type='button';
+    const del=el('button','dots','🗑️');del.type='button';
     del.title=me.id===p.author_id?'امسح منشورك':'امسح المنشور (أدمن)';
     del.setAttribute('aria-label',del.title);
     del.onclick=async()=>{
@@ -687,7 +523,7 @@ function postNode(p){
   const share=el('button');share.type='button';share.dataset.action='share';share.setAttribute('aria-label','مشاركة');share.innerHTML=ICONS.share;
   actions.append(like,comment,share);
   if(p.allow_edits||(me&&me.id===p.author_id)){
-    const edit=el('button','edit',' عدّل عليها');edit.type='button';edit.dataset.action='edit';actions.append(edit);
+    const edit=el('button','edit','🎨 عدّل عليها');edit.type='button';edit.dataset.action='edit';actions.append(edit);
   }
   const likeLine=el('div','likes');likeLine.append(el('b',null,likes.length?likes.length+' إعجاب':'كن أول واحد يعجب بالصورة'));
   likeLine.dataset.count=likes.length;
@@ -697,7 +533,7 @@ function postNode(p){
   const sorted=(p.comments||[]).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   const ids=new Set(sorted.map(c=>c.id)),boxes={};
   sorted.filter(c=>!c.parent_id||!ids.has(c.parent_id)).forEach(c=>{
-    const node=commentNode(c,p.id);list.append(node);boxes[c.id]=node.querySelector(':scope >.replies');
+    const node=commentNode(c,p.id);list.append(node);boxes[c.id]=node.querySelector(':scope > .replies');
   });
   sorted.filter(c=>c.parent_id&&ids.has(c.parent_id)).forEach(c=>{
     const box=boxes[c.parent_id];if(box)box.append(commentNode(c,p.id));
@@ -715,9 +551,9 @@ function renderFeed(){
   if(followingOnly)list=list.filter(p=>myFollows.has(p.author_id));
   else if(activeCat!=='الكل')list=list.filter(p=>(p.category||'عام')===activeCat);
   if(!list.length){
-    feed.append(el('div','empty',followingOnly?'لسه ما بتتابعش حد أو اللي بتتابعهم ما نشروش دوس «تابع» على أي مصور يعجبك':
-      activeCat==='الكل'?'لسه مفيش صور منشورة كن أول واحد ينشر صورته في مجتمع عدستي!':
-      'لسه مفيش صور في تصنيف «'+activeCat+'» كن أول واحد ينشر فيه!'));
+    feed.append(el('div','empty',followingOnly?'لسه ما بتتابعش حد أو اللي بتتابعهم ما نشروش 📸 دوس «تابع» على أي مصور يعجبك':
+      activeCat==='الكل'?'لسه مفيش صور منشورة 📸 كن أول واحد ينشر صورته في مجتمع عدستي!':
+      'لسه مفيش صور في تصنيف «'+activeCat+'» 📸 كن أول واحد ينشر فيه!'));
     return;
   }
   list.forEach(p=>feed.append(postNode(p)));
@@ -791,7 +627,7 @@ $('#publishPost').addEventListener('click',async()=>{
     let ins=await sb.from('posts').insert({author_id:me.id,caption:$('#cap').value.trim(),image_path:path,allow_edits:$('#allowEdits').checked,category:$('#postCategory').value});
     if(ins.error)ins=await sb.from('posts').insert({author_id:me.id,caption:$('#cap').value.trim(),image_path:path,allow_edits:$('#allowEdits').checked});
     if(ins.error)throw ins.error;
-    clearPending();toast('اتنشرت صورتك في المجتمع ');await loadFeed();
+    clearPending();toast('اتنشرت صورتك في المجتمع 🎉');await loadFeed();
     feed.firstElementChild&&feed.firstElementChild.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){toast('معرفناش ننشر الصورة، جرّب JPG أو PNG أصغر')}
   finally{btn.disabled=false;btn.textContent='انشر الصورة'}
@@ -867,9 +703,9 @@ function setShape(shape){
   $('#clearSel').hidden=shape==='all';$('#featherRow').hidden=shape==='all';
   $('#shapeHint').textContent=shape==='all'
     ?'التعديل شغال على الصورة كلها. دوس دوستين على أي كائن (شخص، طائر، نبات…) وهيتحدد لوحده وتعدّل عليه بس. ودوس مطولًا تشوف «قبل». أو اختار «دايرة» أو «مربع» واسحب صباعك على الجزء اللي عاوز تعدّله.'
-   :shape==='auto'
+    :shape==='auto'
     ?'دوس دوستين على الكائن اللي عاوز تعدّله (شخص، طائر، نبات، وردة…) وهيتحدد حواليه لوحده بالدهبي، والسلايدرز هتشتغل جوّه التحديد بس. دوس على كائن تاني عشان تنقل التحديد، وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف. أول مرة ممكن ياخد وقت على ما يجهّز التحديد الذكي.'
-   :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه، واسحب من برّه عشان ترسم من جديد. أو دوس دوستين على أي كائن وهيتحدد تلقائيًا. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
+    :'اسحب صباعك على الصورة وارسم '+(shape==='circle'?'دايرة':'مربع')+' على الجزء اللي عاوز تعدّله. بعد ما ترسم، اسحب من جوّه التحديد عشان تحرّكه، واسحب من برّه عشان ترسم من جديد. أو دوس دوستين على أي كائن وهيتحدد تلقائيًا. وسلايدر «نعومة الحواف» بيخلي التعديل يتلاشى بالتدريج عند الحواف بدل ما يقطع فجأة.';
   queuePreview();
 }
 document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.shape)));
@@ -890,7 +726,7 @@ function finishAutoMask(maskCanvas,how){
   if(!info||info.area<0.0015||info.area>0.92)return false;
   autoMask=maskCanvas;selection=info.box;
   if(editShape!=='auto')setShape('auto');else queuePreview();
-  toast('اتحدد الكائن لوحده حرّك السلايدرز والتعديل هيبقى جوّه التحديد بس'+(how==='color'?' (تحديد بالألوان، لو مش دقيق جرّب الدايرة)':''));
+  toast('اتحدد الكائن لوحده 🎯 حرّك السلايدرز والتعديل هيبقى جوّه التحديد بس'+(how==='color'?' (تحديد بالألوان، لو مش دقيق جرّب الدايرة)':''));
   return true;
 }
 async function loadSam(){
@@ -1102,13 +938,13 @@ $('#publishEdit').addEventListener('click',async()=>{
     const path=await uploadImage(await renderEditedBlob());
     const text=$('#editCaption').value.trim()||'عملت تعديل على صورتك، ايه رأيك؟';
     const {data,error}=await sb.from('comments')
-     .insert({post_id:currentPost.dataset.postId,author_id:me.id,body:text,edited_image_path:path,is_edit:true})
-     .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
+      .insert({post_id:currentPost.dataset.postId,author_id:me.id,body:text,edited_image_path:path,is_edit:true})
+      .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
     if(error)throw error;
     data.parent_id=null;const node=commentNode(data,currentPost.dataset.postId);
     currentPost.querySelector('.comment-list').append(node);
     closeEditor();node.scrollIntoView({behavior:'smooth',block:'center'});
-    toast('اتنشر تعديلك كتعليق، وصاحب الصورة هيشوفه ');
+    toast('اتنشر تعديلك كتعليق، وصاحب الصورة هيشوفه 🎨');
   }catch(err){toast('معرفناش ننشر التعديل، جرّب تاني')}
   finally{btn.disabled=false;btn.textContent='انشر التعديل كتعليق'}
 });
@@ -1122,7 +958,7 @@ $('#cancelEdit').addEventListener('click',closeEditor);
 /* ===== لايك / تعليق / مشاركة ===== */
 async function sharePost(post){
   const url='https://bodaya23.vercel.app/community.html#post-'+post.dataset.postId;
-  const data={title:'مجتمع عدستي ',text:'شوف الصورة دي في مجتمع عدستي: '+(post.dataset.caption||''),url};
+  const data={title:'مجتمع عدستي 📸',text:'شوف الصورة دي في مجتمع عدستي: '+(post.dataset.caption||''),url};
   if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('اتنسخ لينك المنشور، الصقه في أي مكان')}
   catch(e){toast('انسخ اللينك ده: '+url)}
@@ -1135,12 +971,12 @@ feed.addEventListener('click',async e=>{
     const target=fbtn.dataset.follow,was=myFollows.has(target);
     fbtn.disabled=true;
     const q=was?sb.from('follows').delete().eq('follower_id',me.id).eq('following_id',target)
-              :sb.from('follows').insert({follower_id:me.id,following_id:target});
+               :sb.from('follows').insert({follower_id:me.id,following_id:target});
     const {error}=await q;fbtn.disabled=false;
     if(error){toast('المتابعة لسه بتجهز، جرّب بعد شوية');return}
     if(was)myFollows.delete(target);else myFollows.add(target);
     document.querySelectorAll('button[data-follow="'+target+'"]').forEach(b=>{b.classList.toggle('on',!was);b.textContent=!was?'بتتابعه ✓':'تابع'});
-    toast(was?'لغيت المتابعة':'بقيت بتتابعه، منشوراته هتظهرلك في «اللي بتابعهم» ');
+    toast(was?'لغيت المتابعة':'بقيت بتتابعه، منشوراته هتظهرلك في «اللي بتابعهم» 👥');
     return;
   }
   const btn=e.target.closest('button[data-action]');if(!btn)return;
@@ -1158,7 +994,7 @@ feed.addEventListener('click',async e=>{
     count+=wasOff?1:-1;line.dataset.count=count;
     line.replaceChildren(el('b',null,count?count+' إعجاب':'كن أول واحد يعجب بالصورة'));
     const q=wasOff?sb.from('likes').insert({post_id:postId,user_id:me.id})
-                  :sb.from('likes').delete().eq('post_id',postId).eq('user_id',me.id);
+                   :sb.from('likes').delete().eq('post_id',postId).eq('user_id',me.id);
     const {error}=await q;
     if(error){toast('معرفناش نسجل اللايك، جرّب تاني');loadFeed()}
   }
@@ -1172,8 +1008,8 @@ feed.addEventListener('submit',async e=>{
   if(!text){input.focus();return}
   const send=form.querySelector('button');send.disabled=true;
   const {data,error}=await sb.from('comments')
-   .insert({post_id:post.dataset.postId,author_id:me.id,body:text})
-   .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
+    .insert({post_id:post.dataset.postId,author_id:me.id,body:text})
+    .select('id,body,edited_image_path,is_edit,created_at,author_id,profiles:profiles!comments_author_id_fkey(display_name)').single();
   send.disabled=false;
   if(error){toast('معرفناش ننشر التعليق، جرّب تاني');return}
   data.parent_id=null;const node=commentNode(data,post.dataset.postId);post.querySelector('.comment-list').append(node);
@@ -1187,11 +1023,11 @@ function renderBadge(){
   const b=$('#bellBadge'),n=unreadCount();
   b.textContent=n>99?'99+':n;b.classList.toggle('show',n>0);
 }
-function notifIcon(t){return ''}
+function notifIcon(t){return {new_user:'🎉',new_post:'📸',comment:'💬',reply:'↩️',edit:'🎨',like:'❤️',follow:'👥',comment_like:'❤️'}[t]||'🔔'}
 function renderNotifs(){
   const list=$('#notifList');list.replaceChildren();
   if(!me){list.append(el('div','empty','سجّل دخولك بالإيميل عشان توصلك إشعارات المنشورات والتعليقات.'));return}
-  if(!notifications.length){list.append(el('div','empty','لسه مفيش إشعارات أول ما حد ينشر أو يعلّق على صورتك هتلاقيه هنا.'));return}
+  if(!notifications.length){list.append(el('div','empty','لسه مفيش إشعارات 🔔 أول ما حد ينشر أو يعلّق على صورتك هتلاقيه هنا.'));return}
   notifications.forEach(n=>{
     const item=el('button','notif'+(n.is_read?'':' unread'));item.type='button';
     item.append(el('span','dot'));
@@ -1215,8 +1051,8 @@ function renderNotifs(){
 async function loadNotifications(){
   if(!me){notifications=[];renderBadge();return}
   const {data,error}=await sb.from('notifications')
-   .select('id,type,post_id,title,body,is_read,created_at')
-   .eq('user_id',me.id).order('created_at',{ascending:false}).limit(50);
+    .select('id,type,post_id,title,body,is_read,created_at')
+    .eq('user_id',me.id).order('created_at',{ascending:false}).limit(50);
   if(error){notifications=[];renderBadge();return}
   notifications=data||[];renderBadge();
 }
@@ -1224,17 +1060,17 @@ function subscribeNotifications(){
   if(notifChannel){sb.removeChannel(notifChannel);notifChannel=null}
   if(!me)return;
   notifChannel=sb.channel('notifs-'+me.id)
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+me.id},payload=>{
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+me.id},payload=>{
       const n=payload.new;
       if(notifications.some(x=>x.id===n.id))return;
       notifications.unshift(n);renderBadge();
       toast(notifIcon(n.type)+' '+(n.body||n.title||'إشعار جديد'));
       if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker){
-        navigator.serviceWorker.ready.then(reg=>reg.showNotification(n.title||'عدستي ',{body:n.body||'',icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',data:{url:n.post_id?'community.html#post-'+n.post_id:'community.html'}})).catch(()=>{});
+        navigator.serviceWorker.ready.then(reg=>reg.showNotification(n.title||'عدستي 📸',{body:n.body||'',icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',data:{url:n.post_id?'community.html#post-'+n.post_id:'community.html'}})).catch(()=>{});
       }
       if(n.type==='new_post')loadFeed();
     })
-   .subscribe();
+    .subscribe();
 }
 $('#membersBtn').addEventListener('click',async()=>{
   if(!isAdmin)return;
@@ -1244,11 +1080,11 @@ $('#membersBtn').addEventListener('click',async()=>{
   const {data,error}=await sb.from('profiles').select('display_name,is_admin').order('display_name');
   list.replaceChildren();
   if(error||!data){list.append(el('div','empty','معرفناش نحمّل الأعضاء دلوقتي، جرّب تاني'));return}
-  $('#membersTitle').textContent=' أعضاء المجتمع ('+data.length.toLocaleString('ar-EG')+')';
+  $('#membersTitle').textContent='👥 أعضاء المجتمع ('+data.length.toLocaleString('ar-EG')+')';
   data.forEach(m=>{
     const item=el('div','notif');item.style.cursor='default';
     const body=el('span');
-    body.append(el('b',null,(m.display_name||'مصور')+(m.is_admin?' أدمن':'')));
+    body.append(el('b',null,(m.display_name||'مصور')+(m.is_admin?' 👑 أدمن':'')));
     item.append(el('div','avatar',(m.display_name||'م').trim()[0]||'م'),body);
     list.append(item);
   });
@@ -1294,7 +1130,7 @@ $('#enablePush').addEventListener('click',async()=>{
       {user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_agent:navigator.userAgent},
       {onConflict:'endpoint'});
     if(error)throw error;
-    toast('اتفعّلت إشعارات الموبايل هتوصلك حتى والموقع مقفول');
+    toast('اتفعّلت إشعارات الموبايل 🔔 هتوصلك حتى والموقع مقفول');
   }catch(e){toast('معرفناش نفعّل الإشعارات دلوقتي، جرّب تاني بعد شوية')}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1318,5 +1154,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll
 window.addEventListener('online',()=>refreshAll());
 // اطلب من المتصفح ما يمسحش بيانات الموقع (ومنها جلسة الدخول) عند ضغط المساحة
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-</script><script defer src="/_vercel/insights/script.js"></script><script src="./install.js?v=3"></script>
+</script><script defer src="/_vercel/insights/script.js"></script><script src="./install.js?v=4"></script>
 </body></html>

@@ -8,7 +8,7 @@
      فحص تحديث عند الفتح وعند الرجوع للتطبيق، تفعيل فوري للنسخة
      الجديدة، وإعادة تحميل مرة واحدة بس عشان تظهر (من غير لوب). */
   if ('serviceWorker' in navigator) {
-    var hadController =!!navigator.serviceWorker.controller;
+    var hadController = !!navigator.serviceWorker.controller;
     var swRefreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', function(){
       if (!hadController || swRefreshing) return;
@@ -55,9 +55,9 @@
   function makeCard(){
     var card = document.createElement('div');
     card.className = 'adasti-install-card';
-    card.innerHTML = '<h3> ثبّت تطبيق عدستي على موبايلك</h3>'+
+    card.innerHTML = '<h3>📲 ثبّت تطبيق عدستي على موبايلك</h3>'+
       '<p>نزّله على الشاشة الرئيسية وافتحه زي أي تطبيق، من غير ما تدور على اللينك كل مرة.</p>'+
-      '<button type="button" class="adasti-install-btn">'+(standalone?' التطبيق مثبّت على جهازك':' ثبّت تطبيق عدستي')+'</button>';
+      '<button type="button" class="adasti-install-btn">'+(standalone?'✅ التطبيق مثبّت على جهازك':'📲 ثبّت تطبيق عدستي')+'</button>';
     card.querySelector('button').addEventListener('click', doInstall);
     return card;
   }
@@ -65,13 +65,13 @@
   function showSteps(){
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var steps = isIOS
-      ? '<li>دوس زر <strong>المشاركة </strong> تحت في سفاري.</li><li>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>دوس <strong>«إضافة»</strong>، هتلاقي أيقونة عدستي على شاشتك.</li>'
-     : '<li>افتح الموقع من متصفح <strong>كروم</strong>.</li><li>دوس على <strong>⋮</strong> فوق على الشمال/اليمين.</li><li>اختار <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>أكّد التثبيت، هتلاقي أيقونة عدستي على شاشتك.</li>';
+      ? '<li>دوس زر <strong>المشاركة ⬆️</strong> تحت في سفاري.</li><li>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>دوس <strong>«إضافة»</strong>، هتلاقي أيقونة عدستي على شاشتك.</li>'
+      : '<li>افتح الموقع من متصفح <strong>كروم</strong>.</li><li>دوس على <strong>⋮</strong> فوق على الشمال/اليمين.</li><li>اختار <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li><li>أكّد التثبيت، هتلاقي أيقونة عدستي على شاشتك.</li>';
     var modal = document.createElement('div');
     modal.className = 'adasti-install-modal';
     modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
-    modal.innerHTML = '<div class="adasti-install-box"><h3> تثبيت تطبيق عدستي</h3><ol>'+steps+'</ol>'+
-      '<button type="button" class="adasti-install-close">تمام، فهمت </button></div>';
+    modal.innerHTML = '<div class="adasti-install-box"><h3>📲 تثبيت تطبيق عدستي</h3><ol>'+steps+'</ol>'+
+      '<button type="button" class="adasti-install-close">تمام، فهمت ✅</button></div>';
     function close(){ modal.remove(); }
     modal.addEventListener('click', function(e){ if(e.target===modal) close(); });
     modal.querySelector('.adasti-install-close').addEventListener('click', close);
@@ -117,7 +117,7 @@
     }).then(function(r){return r.ok?r.json():null;}).then(function(rows){
       if(timer)clearTimeout(timer);
       if(!rows)return true; /* معرفناش نتأكد وانت مسجل: ما نعدّش */
-      return!!(rows[0]&&rows[0].is_admin);
+      return !!(rows[0]&&rows[0].is_admin);
     }).catch(function(){if(timer)clearTimeout(timer);return true;});
   }
   isAdminVisit().then(function(admin){
@@ -146,13 +146,13 @@
   window.addEventListener('appinstalled', function(){
     standalone = true;
     countInstall();
-    document.querySelectorAll('.adasti-install-btn').forEach(function(b){ b.textContent = ' التطبيق مثبّت على جهازك'; });
+    document.querySelectorAll('.adasti-install-btn').forEach(function(b){ b.textContent = '✅ التطبيق مثبّت على جهازك'; });
   });
 
   function place(){
     /* أعلى قسم «المزيد» في الرئيسية */
     var more = document.getElementById('more');
-    if (more &&!more.querySelector('.adasti-install-card')) {
+    if (more && !more.querySelector('.adasti-install-card')) {
       more.insertBefore(makeCard(), more.firstChild);
     }
     /* الفوتر في كل الصفحات، أو قبل الشريط السفلي لو مفيش فوتر */
