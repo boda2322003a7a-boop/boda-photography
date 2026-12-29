@@ -1,5 +1,5 @@
 {
- "background_color": "#f7f5f0",
+ "background_color": "#060503",
  "categories": [
   "education",
   "photo"
@@ -27,6 +27,6 @@
  "scope": "./",
  "short_name": "عدستي",
  "start_url": "./index.html",
- "theme_color": "#f7f5f0",
+ "theme_color": "#060503",
  "id": "./index.html"
 }
