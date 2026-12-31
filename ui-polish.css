@@ -1,0 +1,118 @@
+/* عدستي — UI polish layer (2026-12-31)
+   Vanilla equivalents of: Affect UI, NumberFlow, Magic UI, Liquid Glass,
+   dnd kit, Bézier easing, Motion, React Bits, Animate UI.
+   Identity unchanged: royal blue + champagne gold. */
+:root{
+ --ease-out:cubic-bezier(.22,1,.36,1);          /* Bézier: smooth decel */
+ --ease-spring:cubic-bezier(.34,1.56,.64,1);    /* Bézier/Motion: spring overshoot */
+ --ease-inout:cubic-bezier(.65,0,.35,1);
+ --ease-snap:cubic-bezier(.2,.9,.25,1.2);
+ --glass:linear-gradient(150deg,rgba(20,52,84,.72),rgba(5,18,34,.78));
+ --glass-line:rgba(150,205,245,.35);
+}
+/* ---------- React Bits: living aurora background (very light) ---------- */
+.ui-aurora{position:fixed;inset:-20% -10% auto;height:70vh;z-index:0;pointer-events:none;opacity:.5;
+ background:
+  radial-gradient(38rem 22rem at 18% 8%,rgba(22,143,224,.20),transparent 65%),
+  radial-gradient(30rem 20rem at 86% 16%,rgba(243,191,67,.13),transparent 65%),
+  radial-gradient(26rem 18rem at 55% 0%,rgba(98,201,255,.12),transparent 65%);
+ filter:blur(6px);animation:uiAurora 16s var(--ease-inout) infinite alternate}
+@keyframes uiAurora{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,2.5%,0) scale(1.06)}}
+/* React Bits: animated gold gradient text */
+.hero h1 .gold-line,.hero h1 em{
+ background:linear-gradient(100deg,#ffe39a,#f3bf43 35%,#fff3c4 50%,#efb52d 65%,#ffe39a);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;animation:uiShineText 5.5s linear infinite}
+@keyframes uiShineText{to{background-position:-220% 0}}
+/* ---------- Liquid Glass: nav, drawer, search, cards ---------- */
+.bottom-nav,.topnav,.drawer,.searchbar{
+ background:var(--glass)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+ border:1px solid var(--glass-line)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),
+  0 14px 34px rgba(0,0,0,.5),0 0 22px rgba(22,143,224,.14)!important}
+.bottom-nav{border-color:rgba(243,191,67,.55)!important}
+.card,.path-card,.sec-card,.feat-card,.tool-card,.sim,.price-card,.quiz-q,.folder-card{
+ position:relative;transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .3s}
+/* Magic UI spotlight: gold glow follows the finger/cursor */
+.card::before,.path-card::before,.sec-card::before,.tool-card::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(16rem circle at var(--mx,50%) var(--my,50%),rgba(243,191,67,.14),transparent 60%);
+ transition:opacity .35s}
+.card:hover::before,.path-card:hover::before,.sec-card:hover::before,.tool-card:hover::before{opacity:1}
+@media(hover:hover){
+ .card:hover,.path-card:hover,.sec-card:hover,.feat-card:hover{transform:translateY(-3px)}
+}
+/* ---------- Motion + Animate UI: springy presses, elastic buttons ---------- */
+.btn,.chip-btn,.filter-chips button,.quiz-opts button,.bottom-nav button,.drawer nav a{
+ transition:transform .35s var(--ease-spring),box-shadow .3s var(--ease-out),background .25s,color .25s!important;
+ -webkit-tap-highlight-color:transparent}
+.btn:active,.chip-btn:active,.filter-chips button:active,.quiz-opts button:active{transform:scale(.955)}
+.bottom-nav button:active{transform:scale(.92)}
+.bottom-nav button.active .ic{display:inline-block;animation:uiPop .5s var(--ease-spring)}
+@keyframes uiPop{0%{transform:scale(.6) translateY(3px)}60%{transform:scale(1.22) translateY(-2px)}100%{transform:scale(1)}}
+/* Motion layout: reveal on scroll with stagger (class added by JS only) */
+.ui-reveal{opacity:0;transform:translateY(18px) scale(.985)}
+.ui-reveal.ui-in{opacity:1;transform:none;transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0ms)}
+/* ---------- Magic UI: scroll progress + copy button morph ---------- */
+#uiProgress{position:fixed;top:0;right:0;height:3px;width:0;z-index:200;border-radius:0 0 0 4px;
+ background:linear-gradient(90deg,#168fe0,#62c9ff,#f3bf43);box-shadow:0 0 10px rgba(243,191,67,.55)}
+.ui-copy-btn{display:inline-flex;align-items:center;gap:8px;margin:10px auto 4px;padding:11px 22px;border-radius:999px;
+ font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#ffe39a;
+ background:var(--glass);border:1.5px solid rgba(243,191,67,.6);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ transition:transform .35s var(--ease-spring),background .3s,color .3s}
+.ui-copy-btn:active{transform:scale(.95)}
+.ui-copy-btn.done{background:linear-gradient(145deg,#fff0b4,#f3bf43);color:#111a25}
+.ui-copy-btn .ui-check{display:inline-block;transition:transform .4s var(--ease-spring)}
+.ui-copy-btn.done .ui-check{transform:scale(1.35) rotate(-8deg)}
+/* ---------- NumberFlow: rolling tabular numbers ---------- */
+.folder-count,.quiz-bigscore,.quiz-score,[data-numberflow]{font-variant-numeric:tabular-nums}
+.ui-num{display:inline-block;animation:uiNumRoll .55s var(--ease-out)}
+@keyframes uiNumRoll{from{transform:translateY(45%);opacity:0;filter:blur(2px)}to{transform:none;opacity:1;filter:none}}
+/* quiz progress bar: springy fill + shine */
+.quiz-bar i{transition:width .9s var(--ease-spring)!important;position:relative;overflow:hidden}
+.quiz-bar i::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+ animation:uiBarShine 1.6s var(--ease-inout) infinite}
+@keyframes uiBarShine{from{transform:translateX(120%)}to{transform:translateX(-120%)}}
+/* ---------- Animate UI: elastic toggles, sliders, loading ---------- */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:999px;flex:0 0 auto;
+ background:rgba(98,201,255,.18);border:1.5px solid rgba(98,201,255,.5);position:relative;cursor:pointer;
+ vertical-align:middle;transition:background .3s,border-color .3s}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;
+ background:linear-gradient(145deg,#fff,#cfe6f7);box-shadow:0 2px 6px rgba(0,0,0,.45);
+ transition:transform .45s var(--ease-spring)}
+input[type=checkbox]:checked{background:linear-gradient(145deg,#ffe39a,#f3bf43);border-color:#ffe7a0}
+input[type=checkbox]:checked::after{transform:translateX(-19px)}
+html[dir=ltr] input[type=checkbox]:checked::after{transform:translateX(19px)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;
+ background:linear-gradient(90deg,rgba(22,143,224,.55),rgba(243,191,67,.75));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff6d8,#f3bf43 60%,#c98f14);border:2px solid #ffe7a0;
+ box-shadow:0 3px 10px rgba(0,0,0,.5),0 0 12px rgba(243,191,67,.4);cursor:pointer;transition:transform .3s var(--ease-spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f3bf43;border:2px solid #ffe7a0}
+.ui-loading{position:relative;pointer-events:none;opacity:.85}
+.ui-loading::after{content:"";position:absolute;inset-inline-end:14px;top:50%;width:18px;height:18px;margin-top:-9px;
+ border-radius:50%;border:2.5px solid rgba(255,227,154,.3);border-top-color:#ffe39a;animation:uiSpin .7s linear infinite}
+@keyframes uiSpin{to{transform:rotate(360deg)}}
+/* skeleton shimmer while images load (Affect UI) */
+img.ui-skel{background:linear-gradient(100deg,#0a2037 40%,#14365a 50%,#0a2037 60%);background-size:220% 100%;
+ animation:uiSkel 1.4s linear infinite}
+@keyframes uiSkel{to{background-position:-220% 0}}
+/* ---------- dnd kit equivalent: drag states ---------- */
+.feat-row{cursor:grab;scrollbar-width:none}
+.feat-row::-webkit-scrollbar{display:none}
+.ui-dragging{opacity:.92;transform:scale(1.04) rotate(-1deg)!important;z-index:5;
+ box-shadow:0 22px 44px rgba(0,0,0,.65),0 0 24px rgba(243,191,67,.35)!important;transition:none!important}
+.ui-drag-hint{font-size:12.5px;color:#9fc3dd;text-align:center;margin:2px 0 8px;opacity:.85}
+/* ---------- Affect UI: polished focus, selection, scrollbar ---------- */
+:focus-visible{outline:2.5px solid #f3bf43;outline-offset:3px;border-radius:10px}
+::selection{background:rgba(243,191,67,.85);color:#111a25}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+ .ui-aurora,.hero h1 .gold-line,.hero h1 em,.quiz-bar i::after,img.ui-skel{animation:none!important}
+ .ui-reveal{opacity:1;transform:none}
+ *{transition-duration:.01ms!important}
+}
